@@ -112,18 +112,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <aside className="hidden md:flex flex-col w-64 glass-panel border-y-0 border-l-0 border-r border-white/5 z-20">
         <SidebarContent />
       </aside>
-
       {/* Mobile Nav */}
       <div className="md:hidden fixed top-0 left-0 right-0 h-16 glass-panel z-30 flex items-center justify-between px-4 border-b border-white/5">
         <div className="flex items-center gap-2">
           <img src={`${import.meta.env.BASE_URL}images/falcon_logo.jpeg`} alt="Falcon" className="w-6 h-6 rounded" />
           <span className="font-display font-bold">FALCON</span>
         </div>
-        <button onClick={() => setMobileOpen(true)} className="p-2 text-white">
+        <button onClick={() => setMobileOpen(true)} className="p-2 border-t-[#131a2b] border-r-[#131a2b] border-b-[#131a2b] border-l-[#131a2b] text-[#26388e]">
           <Menu className="w-6 h-6" />
         </button>
       </div>
-
       {/* Mobile Sidebar Modal */}
       <AnimatePresence>
         {mobileOpen && (
@@ -149,7 +147,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </>
         )}
       </AnimatePresence>
-
       {/* Main Content */}
       <main className="flex-1 flex flex-col overflow-hidden relative pt-16 md:pt-0 bg-background">
         {/* Subtle diagonal speed lines watermark */}
