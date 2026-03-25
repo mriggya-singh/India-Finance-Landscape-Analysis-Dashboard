@@ -20,7 +20,6 @@ export default function Overview() {
   
   // Aggregate SCB Total Credit
   const totalCredit = data.scb_aggregate.reduce((acc, row) => acc + row.credit, 0);
-  const totalAdvances = data.scb_aggregate.reduce((acc, row) => acc + row.credit, 0); // simplistic weight
   const systemGnpa = kpisData.system_gnpa || 2.8;
   
   // Derived Top 10 Banks
@@ -34,6 +33,7 @@ export default function Overview() {
       value: formatCurrency(kpisData.cc_cards_mn || latestCC?.cards, 'mn'), 
       icon: CreditCard, 
       trend: `${kpisData.cc_yoy > 0 ? '+' : ''}${kpisData.cc_yoy || 7.7}% YoY`, 
+      positive: (kpisData.cc_yoy || 7.7) > 0,
       color: "border-l-navy"
     },
     { 
@@ -49,6 +49,7 @@ export default function Overview() {
       value: formatCurrency(kpisData.upi_vol_bn || latestUPI?.vol, 'bn'), 
       icon: Activity, 
       trend: `${kpisData.upi_vol_yoy > 0 ? '+' : ''}${kpisData.upi_vol_yoy || 27}% YoY`, 
+      positive: (kpisData.upi_vol_yoy || 27) > 0,
       color: "border-l-teal"
     },
     { 
@@ -56,6 +57,7 @@ export default function Overview() {
       value: formatCurrency(kpisData.upi_val_lcr || latestUPI?.value, 'lcr'), 
       icon: Activity, 
       trend: `${kpisData.upi_val_yoy > 0 ? '+' : ''}${kpisData.upi_val_yoy || 22}% YoY`, 
+      positive: (kpisData.upi_val_yoy || 22) > 0,
       color: "border-l-success"
     },
     { 
@@ -63,6 +65,7 @@ export default function Overview() {
       value: formatPercent(kpisData.repo_rate || latestMacro?.repo), 
       icon: Landmark, 
       trend: "Unchanged", 
+      positive: null,
       color: "border-l-navy"
     },
     { 
@@ -78,6 +81,7 @@ export default function Overview() {
       value: formatCurrency(kpisData.total_scb_credit_lcr || totalCredit, 'lcr'), 
       icon: Landmark, 
       trend: "+15% YoY", 
+      positive: true,
       color: "border-l-teal"
     },
     { 
@@ -85,6 +89,7 @@ export default function Overview() {
       value: kpisData.digital_payments_index?.toString() || "418.7", 
       icon: Activity, 
       trend: "+12.6% YoY", 
+      positive: true,
       color: "border-l-success"
     },
   ];
@@ -120,7 +125,7 @@ export default function Overview() {
               </div>
               <div className="flex items-baseline justify-between mt-1">
                 <h3 className="text-2xl font-display font-bold text-navy">{kpi.value}</h3>
-                <span className={`text-xs font-semibold ${kpi.positive || kpi.trend.startsWith('+') ? 'text-success' : kpi.trend === 'Unchanged' ? 'text-muted-foreground' : 'text-danger'}`}>
+                <span className={`text-xs font-semibold ${kpi.positive === true ? 'text-success' : kpi.positive === false ? 'text-danger' : 'text-muted-foreground'}`}>
                   {kpi.trend}
                 </span>
               </div>
@@ -177,7 +182,7 @@ export default function Overview() {
         {/* Top 10 Banks by Cards */}
         <Card className="shadow-sm">
           <CardHeader>
-            <CardTitle className="text-lg font-display font-semibold text-[#003087]">Top 10 Banks by Cards in Force</CardTitle>
+            <CardTitle>Top 10 Banks by Cards in Force</CardTitle>
           </CardHeader>
           <CardContent className="h-[400px]">
             <ResponsiveContainer width="100%" height="100%">
