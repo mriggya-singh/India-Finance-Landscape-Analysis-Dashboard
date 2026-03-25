@@ -83,14 +83,19 @@ export default function Banks() {
             columns={[
               { header: "Bank", cell: row => (
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full" style={{ backgroundColor: row.color }} />
+                  <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: row.color }} />
                   <span className="font-medium text-foreground">{row.name}</span>
                 </div>
               ) },
               { header: "Tier", accessorKey: "tier" },
               { header: "Cards (Mn)", cell: row => formatCurrency(row.cards, 'mn') },
+              { header: "Cards YoY", cell: row => {
+                const g = row.cardsGrowthYoy;
+                return <span className={`font-semibold ${g > 0 ? 'text-success' : 'text-danger'}`}>{g > 0 ? '+' : ''}{g?.toFixed(1)}%</span>;
+              } },
+              { header: "Outstanding (₹ Cr)", cell: row => row.outstanding ? <span className="font-medium">{row.outstanding.toLocaleString('en-IN')}</span> : '-' },
               { header: "Spend Share", cell: row => formatPercent(row.spendShare) },
-              { header: "Spend/Card", cell: row => formatCurrency(row.spendCard, 'none') },
+              { header: "Spend/Card (₹)", cell: row => formatCurrency(row.spendCard, 'none') },
               { header: "GNPA %", cell: row => {
                   let colorClass = "text-success";
                   if (row.npa >= 3.5 && row.npa <= 5.5) colorClass = "text-warning";
@@ -98,8 +103,8 @@ export default function Banks() {
                   return <span className={colorClass + " font-bold"}>{formatPercent(row.npa)}</span>;
               } },
               { header: "Trend", cell: row => (
-                  <span className={row.trend === 'up' ? 'text-success font-bold text-lg' : 'text-danger font-bold text-lg'}>
-                    {row.trend === 'up' ? '↑' : '↓'}
+                  <span className={row.trend === 'up' ? 'text-success font-bold text-lg' : row.trend === 'down' ? 'text-danger font-bold text-lg' : 'text-muted-foreground font-bold text-lg'}>
+                    {row.trend === 'up' ? '↑' : row.trend === 'down' ? '↓' : '→'}
                   </span>
               ) }
             ]} 

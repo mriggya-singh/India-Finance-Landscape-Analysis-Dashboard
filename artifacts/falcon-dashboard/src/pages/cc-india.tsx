@@ -83,6 +83,27 @@ export default function CCIndia() {
         </Card>
       </div>
 
+      {/* Outstanding Balance + Avg Ticket Size */}
+      <Card>
+        <CardHeader>
+          <CardTitle>CC Outstanding Balance &amp; Avg Ticket Size</CardTitle>
+        </CardHeader>
+        <CardContent className="h-[320px]">
+          <ResponsiveContainer width="100%" height="100%">
+            <ComposedChart data={data.cc_monthly} margin={{ top: 10, right: 20, left: 10, bottom: 20 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.07)" vertical={false} />
+              <XAxis dataKey="m" stroke="#999" tick={{ fill: '#555', fontSize: 11 }} angle={-45} textAnchor="end" />
+              <YAxis yAxisId="left" stroke="#999" tick={{ fill: '#555', fontSize: 12 }} tickFormatter={(v) => `${v/1000}k`} label={{ value: '₹ Cr', angle: -90, position: 'insideLeft', style: { fill: '#888', fontSize: 11 } }} />
+              <YAxis yAxisId="right" orientation="right" stroke="#999" tick={{ fill: '#555', fontSize: 12 }} domain={[3000, 4500]} label={{ value: '₹/txn', angle: 90, position: 'insideRight', style: { fill: '#888', fontSize: 11 } }} />
+              <Tooltip contentStyle={customTooltipStyle} formatter={(val: any, name: string) => name.includes('Outstanding') ? `₹${Number(val).toLocaleString('en-IN')} Cr` : `₹${Number(val).toLocaleString('en-IN')}`} />
+              <Legend verticalAlign="top" height={36} />
+              <Area yAxisId="left" type="monotone" dataKey="outstanding" name="Outstanding (₹ Cr)" fill="hsl(var(--navy))" stroke="hsl(var(--navy))" fillOpacity={0.15} strokeWidth={2} dot={false} />
+              <Line yAxisId="right" type="monotone" dataKey="ats" name="Avg Ticket Size (₹)" stroke="hsl(var(--warning))" strokeWidth={2.5} dot={{ r: 3 }} />
+            </ComposedChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
+
       <Card>
         <CardHeader>
           <CardTitle>Monthly Statistics (24M)</CardTitle>
@@ -94,11 +115,13 @@ export default function CCIndia() {
             columns={[
               { header: "Month", cell: row => <div className="font-medium">{row.m}</div> },
               { header: "Cards (Mn)", cell: row => formatCurrency(row.cards, 'mn') },
-              { header: "Total Spends (Cr)", cell: row => formatCurrency(row.spends, 'cr') },
-              { header: "PoS (Cr)", cell: row => formatCurrency(row.pos, 'cr') },
-              { header: "E-com (Cr)", cell: row => formatCurrency(row.ecom, 'cr') },
-              { header: "Volume (Mn)", cell: row => formatCurrency(row.vol, 'mn') },
-              { header: "Source", cell: row => <SourceBadge src={row.src} /> }
+              { header: "Total Spends (₹ Cr)", cell: row => formatCurrency(row.spends, 'cr') },
+              { header: "Outstanding (₹ Cr)", cell: row => row.outstanding ? <span className="font-medium">{row.outstanding.toLocaleString('en-IN')}</span> : '-' },
+              { header: "Avg Ticket (₹)", cell: row => row.ats ? <span>{row.ats.toLocaleString('en-IN')}</span> : '-' },
+              { header: "PoS (₹ Cr)", cell: row => formatCurrency(row.pos, 'cr') },
+              { header: "E-com (₹ Cr)", cell: row => formatCurrency(row.ecom, 'cr') },
+              { header: "Volume (Mn txn)", cell: row => formatCurrency(row.vol, 'mn') },
+              { header: "Src", cell: row => <SourceBadge src={row.src} /> }
             ]} 
           />
         </CardContent>

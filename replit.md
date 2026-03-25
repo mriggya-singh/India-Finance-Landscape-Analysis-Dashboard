@@ -50,13 +50,13 @@ A full-stack internal intelligence tool for Falcon Fintech's CEO to monitor Indi
 - **Theme**: Falcon Navy/Blue — dark navy sidebar, midblue accents
 
 **7 Dashboard Tabs:**
-1. Overview — 8 KPI tiles, CC spends chart, UPI volume chart, top banks bar, SCB credit/deposits
-2. CC India — Dual-axis 24-month chart, stacked area chart, sortable table, bank tier filter
-3. UPI & Payments — Dual-axis 24-month chart, doughnut market share chart, data table with YoY
-4. Banks (CC Scorecards) — Bubble chart, bank scorecard table with GNPA colour coding
+1. Overview — 8 KPI tiles (CC Cards, Spends, Outstanding, UPI Vol/Val, Repo, G-Sec, Credit Growth), CC/UPI charts, banks bar, SCB credit/deposits
+2. CC India — Dual-axis 24M chart, stacked area chart, outstanding+ATS chart, full stats table (incl. outstanding, avg ticket size)
+3. UPI & Payments — Dual-axis 24M chart, VPT trend chart, doughnut market share, data table (incl. value/txn, YoY)
+4. Banks (CC Scorecards) — Bubble chart, scorecard table (incl. Cards YoY Growth, Outstanding ₹ Cr), tier filter
 5. SFB Banking Metrics — Grouped bar charts, full table, insight box
 6. SCB Aggregate (RBI) — Horizontal grouped bar, NIM/ROA bar, summary table, credit growth trend
-7. Macro & Regulatory — Three-line macro chart, quarterly table, regulatory timeline
+7. Macro & Regulatory — GDP/CPI/Repo chart, Credit Growth/G-Sec/INR/USD chart, full quarterly table (7 columns), regulatory timeline
 
 **API Routes:**
 - `GET /api/data` — all dashboard data combined
@@ -64,13 +64,13 @@ A full-stack internal intelligence tool for Falcon Fintech's CEO to monitor Indi
 - `POST /api/refresh?token=<DASH_TOKEN>` — manual refresh trigger
 
 **Data Files** (in `artifacts/api-server/data/`):
-- `cc_monthly.json` — 24 months CC data (Mar-24 to Feb-26)
-- `upi_monthly.json` — 24 months UPI data
-- `banks.json` — 17 banks across 5 tiers
-- `sfb_banking.json` — 6 SFBs
-- `scb_aggregate.json` — 6 SCB bank groups
-- `macro.json` — 11 quarters Q1FY24–Q3FY26
-- `meta.json` — last updated / next update timestamps
+- `cc_monthly.json` — 24M CC data (Mar-24–Feb-26): cards, spends, pos, ecom, vol, outstanding, ats
+- `upi_monthly.json` — 24M UPI data: vol, value, vpt (value per transaction ₹)
+- `banks.json` — 17 banks: cards, spendShare, npa, spendCard, outstanding, cardsGrowthYoy
+- `sfb_banking.json` — 6 SFBs: loans, deposits, casa, gnpa, nim, roa, branches
+- `scb_aggregate.json` — 6 SCB groups: credit, deposits, creditGrowth, gnpa, crar, nim, roa
+- `macro.json` — 11 quarters Q1FY24–Q3FY26: gdp, cpi, repo, creditGrowth, gsec10y, inrUsd
+- `meta.json` — timestamps, 187 data points, KPIs incl. outstanding, gsec10y, inr_usd, credit_growth_yoy
 
 **Environment Variables:**
 - `DASH_TOKEN` — token for /api/refresh endpoint protection

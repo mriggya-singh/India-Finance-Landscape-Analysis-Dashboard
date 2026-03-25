@@ -4,7 +4,7 @@ import { formatCurrency, formatPercent } from "@/lib/utils";
 import { 
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend, LineChart, Line, CartesianGrid, Cell
 } from "recharts";
-import { CreditCard, Activity, Landmark, TrendingUp } from "lucide-react";
+import { CreditCard, Activity, Landmark, TrendingUp, DollarSign, BarChart2 } from "lucide-react";
 
 export default function Overview() {
   const { data } = useGetDashboardData();
@@ -45,50 +45,50 @@ export default function Overview() {
       color: "border-l-midblue"
     },
     { 
-      title: "UPI Vol", 
-      value: formatCurrency(kpisData.upi_vol_bn || latestUPI?.vol, 'bn'), 
-      icon: Activity, 
-      trend: `${kpisData.upi_vol_yoy > 0 ? '+' : ''}${kpisData.upi_vol_yoy || 27}% YoY`, 
-      positive: (kpisData.upi_vol_yoy || 27) > 0,
+      title: "CC Outstanding Balance", 
+      value: formatCurrency(kpisData.cc_outstanding_cr || latestCC?.outstanding, 'cr'), 
+      icon: CreditCard, 
+      trend: "+17.5% YoY",
+      positive: true,
       color: "border-l-teal"
     },
     { 
-      title: "UPI Value", 
+      title: "UPI Vol (Feb-26)", 
+      value: formatCurrency(kpisData.upi_vol_bn || latestUPI?.vol, 'bn'), 
+      icon: Activity, 
+      trend: `+${kpisData.upi_vol_yoy || 27}% YoY`, 
+      positive: true,
+      color: "border-l-success"
+    },
+    { 
+      title: "UPI Value (Feb-26)", 
       value: formatCurrency(kpisData.upi_val_lcr || latestUPI?.value, 'lcr'), 
       icon: Activity, 
-      trend: `${kpisData.upi_val_yoy > 0 ? '+' : ''}${kpisData.upi_val_yoy || 22}% YoY`, 
-      positive: (kpisData.upi_val_yoy || 22) > 0,
-      color: "border-l-success"
+      trend: `+${kpisData.upi_val_yoy || 22}% YoY`, 
+      positive: true,
+      color: "border-l-navy"
     },
     { 
       title: "Repo Rate", 
       value: formatPercent(kpisData.repo_rate || latestMacro?.repo), 
       icon: Landmark, 
-      trend: "Unchanged", 
+      trend: "-125bps since Feb-25",
       positive: null,
-      color: "border-l-navy"
-    },
-    { 
-      title: "System GNPA %", 
-      value: formatPercent(systemGnpa), 
-      icon: TrendingUp, 
-      trend: "-10bps", 
-      positive: true,
       color: "border-l-midblue"
     },
     { 
-      title: "Total SCB Credit", 
-      value: formatCurrency(kpisData.total_scb_credit_lcr || totalCredit, 'lcr'), 
-      icon: Landmark, 
-      trend: "+15% YoY", 
-      positive: true,
+      title: "10Y G-Sec Yield", 
+      value: formatPercent(kpisData.gsec10y || latestMacro?.gsec10y), 
+      icon: BarChart2, 
+      trend: `INR/USD: ₹${kpisData.inr_usd || latestMacro?.inrUsd || 87.3}`, 
+      positive: null,
       color: "border-l-teal"
     },
     { 
-      title: "Digital Payments Index", 
-      value: kpisData.digital_payments_index?.toString() || "418.7", 
-      icon: Activity, 
-      trend: "+12.6% YoY", 
+      title: "System Credit Growth", 
+      value: formatPercent(kpisData.credit_growth_yoy || latestMacro?.creditGrowth), 
+      icon: TrendingUp, 
+      trend: "GNPA: " + formatPercent(systemGnpa),
       positive: true,
       color: "border-l-success"
     },

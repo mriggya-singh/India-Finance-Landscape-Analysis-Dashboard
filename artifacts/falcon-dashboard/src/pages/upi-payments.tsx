@@ -98,6 +98,25 @@ export default function UPIPayments() {
         </Card>
       </div>
 
+      {/* Value per Transaction Trend */}
+      <Card>
+        <CardHeader>
+          <CardTitle>UPI Value per Transaction Trend (₹)</CardTitle>
+        </CardHeader>
+        <CardContent className="h-[280px]">
+          <ResponsiveContainer width="100%" height="100%">
+            <ComposedChart data={data.upi_monthly} margin={{ top: 10, right: 20, left: 10, bottom: 20 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.07)" vertical={false} />
+              <XAxis dataKey="m" stroke="#999" tick={{ fill: '#555', fontSize: 11 }} angle={-45} textAnchor="end" />
+              <YAxis domain={[1100, 1600]} stroke="#999" tick={{ fill: '#555', fontSize: 12 }} tickFormatter={(v) => `₹${v}`} />
+              <Tooltip contentStyle={customTooltipStyle} formatter={(val: any) => [`₹${Number(val).toLocaleString('en-IN')}`, 'Value per Txn']} />
+              <Bar dataKey="vpt" name="Value/Txn (₹)" fill="hsl(var(--teal))" opacity={0.2} radius={[2, 2, 0, 0]} />
+              <Line type="monotone" dataKey="vpt" name="Value/Txn Trend" stroke="hsl(var(--primary))" strokeWidth={3} dot={{ r: 3, fill: 'hsl(var(--primary))' }} activeDot={{ r: 5 }} />
+            </ComposedChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
+
       <Card>
         <CardHeader>
           <CardTitle>UPI Monthly Statistics (24M)</CardTitle>
@@ -108,14 +127,15 @@ export default function UPIPayments() {
             data={tableData} 
             columns={[
               { header: "Month", cell: row => <div className="font-medium">{row.m}</div> },
-              { header: "Volume (Bn)", cell: row => formatCurrency(row.vol, 'bn') },
-              { header: "Value (L Cr)", cell: row => formatCurrency(row.value, 'lcr') },
-              { header: "YoY Growth", cell: row => (
+              { header: "Volume (Bn txn)", cell: row => formatCurrency(row.vol, 'bn') },
+              { header: "Value (₹ L Cr)", cell: row => formatCurrency(row.value, 'lcr') },
+              { header: "Value/Txn (₹)", cell: row => row.vpt ? <span className="font-medium">{row.vpt.toLocaleString('en-IN')}</span> : '-' },
+              { header: "YoY Vol Growth", cell: row => (
                 row.yoy !== null 
-                  ? <span className={row.yoy > 0 ? "text-success" : "text-danger"}>{formatPercent(row.yoy)}</span> 
+                  ? <span className={`font-semibold ${row.yoy > 0 ? "text-success" : "text-danger"}`}>{formatPercent(row.yoy)}</span> 
                   : <span className="text-muted-foreground">N/A</span>
               )},
-              { header: "Source", cell: row => <SourceBadge src={row.src} /> }
+              { header: "Src", cell: row => <SourceBadge src={row.src} /> }
             ]} 
           />
         </CardContent>

@@ -47,13 +47,13 @@ export default function MacroRegulatory() {
         <div className="lg:col-span-2 space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Macro Indicators (Quarterly)</CardTitle>
+              <CardTitle>GDP, CPI &amp; Repo Rate (Quarterly)</CardTitle>
             </CardHeader>
-            <CardContent className="h-[400px]">
+            <CardContent className="h-[340px]">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={data.macro} margin={{ top: 20, right: 20, left: 0, bottom: 10 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.07)" vertical={false} />
-                  <XAxis dataKey="qtr" stroke="#666" tick={{ fill: '#888', fontSize: 12 }} />
+                  <XAxis dataKey="qtr" stroke="#666" tick={{ fill: '#888', fontSize: 11 }} />
                   <YAxis stroke="#666" tick={{ fill: '#888', fontSize: 12 }} />
                   <Tooltip contentStyle={customTooltipStyle} />
                   <Legend verticalAlign="top" height={36} />
@@ -67,7 +67,28 @@ export default function MacroRegulatory() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Quarterly Macro Data</CardTitle>
+              <CardTitle>Credit Growth, G-Sec 10Y &amp; INR/USD</CardTitle>
+            </CardHeader>
+            <CardContent className="h-[340px]">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={data.macro} margin={{ top: 20, right: 50, left: 0, bottom: 10 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.07)" vertical={false} />
+                  <XAxis dataKey="qtr" stroke="#666" tick={{ fill: '#888', fontSize: 11 }} />
+                  <YAxis yAxisId="left" stroke="#666" tick={{ fill: '#888', fontSize: 12 }} />
+                  <YAxis yAxisId="right" orientation="right" stroke="#888" tick={{ fill: '#888', fontSize: 12 }} domain={[80, 92]} />
+                  <Tooltip contentStyle={customTooltipStyle} />
+                  <Legend verticalAlign="top" height={36} />
+                  <Line yAxisId="left" type="monotone" dataKey="creditGrowth" name="Credit Growth %" stroke="hsl(var(--navy))" strokeWidth={3} dot={{ r: 4 }} activeDot={{ r: 6 }} />
+                  <Line yAxisId="left" type="monotone" dataKey="gsec10y" name="G-Sec 10Y %" stroke="hsl(var(--midblue))" strokeWidth={2} strokeDasharray="5 5" dot={{ r: 4 }} />
+                  <Line yAxisId="right" type="monotone" dataKey="inrUsd" name="INR/USD (RHS)" stroke="hsl(var(--warning))" strokeWidth={2} dot={{ r: 3 }} />
+                </LineChart>
+              </ResponsiveContainer>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Quarterly Macro Data (Full)</CardTitle>
             </CardHeader>
             <CardContent>
               <DataTable 
@@ -75,9 +96,12 @@ export default function MacroRegulatory() {
                 data={data.macro} 
                 columns={[
                   { header: "Quarter", cell: row => <span className="font-bold">{row.qtr}</span> },
-                  { header: "GDP YoY", cell: row => formatPercent(row.gdp) },
-                  { header: "CPI", cell: row => formatPercent(row.cpi) },
-                  { header: "Repo Rate", cell: row => formatPercent(row.repo) }
+                  { header: "GDP YoY %", cell: row => formatPercent(row.gdp) },
+                  { header: "CPI %", cell: row => formatPercent(row.cpi) },
+                  { header: "Repo %", cell: row => formatPercent(row.repo) },
+                  { header: "Credit Growth %", cell: row => row.creditGrowth ? <span className="font-medium text-navy">{row.creditGrowth.toFixed(1)}%</span> : '-' },
+                  { header: "G-Sec 10Y %", cell: row => row.gsec10y ? <span>{row.gsec10y.toFixed(2)}%</span> : '-' },
+                  { header: "INR/USD", cell: row => row.inrUsd ? <span>₹{row.inrUsd.toFixed(1)}</span> : '-' },
                 ]} 
               />
             </CardContent>

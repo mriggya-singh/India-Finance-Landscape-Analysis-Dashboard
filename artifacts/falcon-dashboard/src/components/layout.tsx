@@ -78,8 +78,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
       <div className="p-4 border-t border-sidebar-border bg-sidebar-accent/50">
         {data?.meta ? (
-          <div className="text-xs text-muted-foreground space-y-1">
-            <div className="flex justify-between items-center text-white/80">
+          <div className="text-xs text-sidebar-foreground/60 space-y-1">
+            <div className="flex justify-between items-center text-sidebar-foreground/80">
               <span className="font-semibold text-[10px] uppercase tracking-wider">Status</span>
               <button 
                 onClick={handleRefresh} 
@@ -87,14 +87,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 className="p-1 hover:bg-white/10 rounded-md transition-colors"
                 title="Trigger Refresh"
               >
-                <RefreshCw className={cn("w-3.5 h-3.5", refreshMutation.isPending && "animate-spin")} />
+                <RefreshCw className={cn("w-3.5 h-3.5 text-sidebar-foreground/60", refreshMutation.isPending && "animate-spin")} />
               </button>
             </div>
-            <p>Updated: <span className="text-white">{data.meta.last_updated}</span></p>
-            <p>Next: <span className="text-white">{data.meta.next_update}</span></p>
-            <div className="mt-3 pt-3 border-t border-white/5 flex items-center justify-between">
-              <span className="text-[10px] uppercase">Data Points</span>
-              <span className="bg-white/10 text-white px-2 py-0.5 rounded text-[10px] font-bold">{data.meta.data_points}</span>
+            <p>Updated: <span className="text-sidebar-foreground font-medium">{data.meta.last_updated}</span></p>
+            <p>Next: <span className="text-sidebar-foreground font-medium">{data.meta.next_update}</span></p>
+            <div className="mt-3 pt-3 border-t border-sidebar-border flex items-center justify-between">
+              <span className="text-[10px] uppercase tracking-wide">Data Points</span>
+              <span className="bg-sidebar-primary text-sidebar-primary-foreground px-2 py-0.5 rounded text-[10px] font-bold">{data.meta.data_points}</span>
             </div>
           </div>
         ) : (
@@ -114,7 +114,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* Mobile Nav */}
       <div className="md:hidden fixed top-0 left-0 right-0 h-16 glass-panel z-30 flex items-center justify-between px-4 border-b border-white/5">
         <div className="flex items-center gap-2">
-          <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Falcon" className="w-6 h-6" />
+          <img src={`${import.meta.env.BASE_URL}images/falcon_logo.jpeg`} alt="Falcon" className="w-6 h-6 rounded" />
           <span className="font-display font-bold">FALCON</span>
         </div>
         <button onClick={() => setMobileOpen(true)} className="p-2 text-white">
