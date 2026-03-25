@@ -44,58 +44,75 @@
 
 :root {
   /* Falcon Deep Navy Theme */
-  --background: 220 62% 9%; /* #091326 */
-  --foreground: 210 40% 98%;
+  --background: 210 25% 98%;
+  --foreground: 220 40% 12%;
   
-  --card: 218 53% 13%; /* #0F1E3A */
-  --card-foreground: 210 40% 98%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 40% 12%;
   
-  --popover: 218 53% 13%;
-  --popover-foreground: 210 40% 98%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 40% 12%;
   
-  --primary: 209 59% 45%; /* #2E75B6 */
+  --primary: 213 59% 45%;
   --primary-foreground: 0 0% 100%;
   
-  --secondary: 197 68% 32%; /* #1A6B8A */
-  --secondary-foreground: 0 0% 100%;
+  --secondary: 215 25% 95%;
+  --secondary-foreground: 220 40% 20%;
   
-  --muted: 218 53% 20%;
-  --muted-foreground: 215 20% 75%;
+  --muted: 215 20% 96%;
+  --muted-foreground: 215 15% 45%;
   
-  --accent: 197 68% 32%;
+  --accent: 199 68% 31%;
   --accent-foreground: 0 0% 100%;
   
-  --destructive: 0 100% 45%;
+  --destructive: 0 74% 38%;
   --destructive-foreground: 0 0% 100%;
   
-  --border: 218 40% 22%;
-  --input: 218 40% 22%;
-  --ring: 209 59% 45%;
+  --border: 215 20% 88%;
+  --input: 215 20% 85%;
+  --ring: 213 59% 45%;
 
   /* Semantic Colors */
-  --navy: 218 53% 26%; /* #1F3864 */
-  --midblue: 209 59% 45%; /* #2E75B6 */
-  --teal: 197 68% 32%; /* #1A6B8A */
-  --success: 148 59% 35%; /* #1D7044 */
-  --warning: 38 90% 55%; /* #F4B942 */
-  --danger: 0 85% 45%; /* #C00000 */
-  --insight: 45 40% 15%; /* Dark gold bg */
-  --insight-fg: 45 90% 70%; /* Light gold fg */
+  --navy: 220 47% 24%;
+  --midblue: 213 59% 45%;
+  --teal: 199 68% 31%;
+  --success: 145 57% 28%;
+  --warning: 35 90% 61%;
+  --danger: 0 74% 38%;
+  --insight: 45 40% 95%;
+  --insight-fg: 45 90% 20%;
+
+  /* Sidebar */
+  --sidebar: 220 47% 24%;
+  --sidebar-foreground: 0 0% 96%;
+  --sidebar-border: 220 47% 18%;
+  --sidebar-primary: 213 59% 45%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 220 47% 30%;
+  --sidebar-accent-foreground: 0 0% 96%;
+  --sidebar-ring: 213 59% 45%;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 hsl(215 40% 20% / 0.06), 0 1px 4px 0 hsl(215 40% 20% / 0.04);
+  --shadow: 0 2px 4px 0 hsl(215 40% 20% / 0.08), 0 1px 8px 0 hsl(215 40% 20% / 0.06);
+  --shadow-md: 0 4px 6px 0 hsl(215 40% 20% / 0.08), 0 2px 12px 0 hsl(215 40% 20% / 0.06);
+  --shadow-lg: 0 8px 16px 0 hsl(215 40% 20% / 0.1), 0 4px 24px 0 hsl(215 40% 20% / 0.08);
+
+  /* Charts */
+  --chart-1: 220 47% 24%;
+  --chart-2: 213 59% 45%;
+  --chart-3: 199 68% 31%;
+  --chart-4: 145 57% 28%;
+  --chart-5: 35 90% 61%;
 }
 
 @layer base {
   body {
     @apply bg-background text-foreground font-sans antialiased selection:bg-primary/30 selection:text-primary-foreground;
-    /* Subtle background grid pattern for premium feel */
-    background-image: 
-      linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
-    background-size: 40px 40px;
-    background-attachment: fixed;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display tracking-tight text-white;
+    @apply font-display tracking-tight text-foreground font-semibold;
   }
 }
 
@@ -113,5 +130,5 @@
 
 /* Glassmorphism utilities */
 .glass-panel {
-  @apply bg-card/70 backdrop-blur-xl border border-white/5 shadow-2xl shadow-black/40;
+  @apply bg-card border border-border shadow-sm;
 }

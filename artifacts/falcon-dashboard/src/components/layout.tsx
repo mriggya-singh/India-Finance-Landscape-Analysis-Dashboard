@@ -37,11 +37,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   const SidebarContent = () => (
     <>
-      <div className="p-6 flex items-center gap-3 border-b border-white/5">
-        <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Falcon" className="w-8 h-8 object-contain rounded-md" />
-        <div>
-          <h2 className="font-display font-bold text-lg leading-none tracking-wide text-white">FALCON</h2>
-          <p className="text-[10px] text-teal uppercase tracking-widest mt-1 font-semibold">Intelligence</p>
+      <div className="p-6 flex flex-col gap-2 border-b border-sidebar-border">
+        <div className="flex items-center gap-3">
+          <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Falcon" className="w-8 h-8 object-contain rounded-md bg-white p-0.5" />
+          <div>
+            <h2 className="font-display font-bold text-lg leading-none tracking-wide text-white">FALCON</h2>
+            <p className="text-[10px] text-teal uppercase tracking-widest mt-1 font-semibold">Intelligence</p>
+          </div>
+        </div>
+        <div className="flex items-center justify-center gap-1 mt-2 opacity-50">
+          <div className="h-px bg-white/20 flex-1" />
+          <div className="w-1 h-1 bg-white rotate-45" />
+          <div className="w-1.5 h-1.5 bg-white rotate-45" />
+          <div className="w-1 h-1 bg-white rotate-45" />
+          <div className="h-px bg-white/20 flex-1" />
         </div>
       </div>
       
@@ -54,12 +63,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 className={cn(
                   "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 font-medium group cursor-pointer",
                   isActive 
-                    ? "bg-primary/10 text-primary border border-primary/20 shadow-[0_0_15px_rgba(46,117,182,0.15)]" 
-                    : "text-muted-foreground hover:text-white hover:bg-white/5 border border-transparent"
+                    ? "bg-white text-sidebar-background border border-transparent shadow-sm" 
+                    : "text-sidebar-foreground/70 hover:text-white hover:bg-white/10 border border-transparent"
                 )}
                 onClick={() => setMobileOpen(false)}
               >
-                <item.icon className={cn("w-5 h-5 transition-transform group-hover:scale-110", isActive ? "text-primary" : "text-muted-foreground group-hover:text-white")} />
+                <item.icon className={cn("w-5 h-5 transition-transform group-hover:scale-110", isActive ? "text-sidebar-background" : "text-sidebar-foreground/70 group-hover:text-white")} />
                 {item.label}
               </div>
             </Link>
@@ -67,7 +76,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         })}
       </div>
 
-      <div className="p-4 border-t border-white/5 bg-black/10">
+      <div className="p-4 border-t border-sidebar-border bg-sidebar-accent/50">
         {data?.meta ? (
           <div className="text-xs text-muted-foreground space-y-1">
             <div className="flex justify-between items-center text-white/80">
@@ -140,19 +149,24 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </AnimatePresence>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col overflow-hidden relative pt-16 md:pt-0">
-        {/* Top ambient glow */}
-        <div className="absolute top-0 left-1/4 w-1/2 h-64 bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
+      <main className="flex-1 flex flex-col overflow-hidden relative pt-16 md:pt-0 bg-background">
+        {/* Subtle diagonal speed lines watermark */}
+        <div 
+          className="absolute top-0 right-0 w-full h-full pointer-events-none opacity-[0.03] z-0"
+          style={{
+            backgroundImage: `repeating-linear-gradient(45deg, transparent, transparent 10px, hsl(var(--navy)) 10px, hsl(var(--navy)) 12px)`
+          }}
+        />
+        
+        {/* Thin Navy Top Strip */}
+        <div className="hidden md:flex h-10 w-full bg-navy items-center px-6 z-10 shadow-sm shrink-0">
+          <p className="text-white text-xs font-semibold tracking-widest uppercase opacity-90">
+            India Fintech & Payments Landscape Analysis | Macro Dashboard
+          </p>
+        </div>
         
         <div className="flex-1 overflow-y-auto p-4 md:p-8 z-10">
-          <div className="max-w-7xl mx-auto">
-            {/* Header Title */}
-            <div className="hidden md:flex items-center gap-2 mb-8 px-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-              <p className="text-xs font-semibold tracking-widest uppercase text-muted-foreground">
-                India Fintech & Payments Landscape Analysis | Macro Dashboard
-              </p>
-            </div>
+          <div className="max-w-7xl mx-auto space-y-6">
             
             {isLoading ? (
               <div className="flex flex-col items-center justify-center h-64 space-y-4">

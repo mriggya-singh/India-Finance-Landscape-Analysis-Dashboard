@@ -181,7 +181,7 @@ export function PageHeader({ title, description, actions }: { title: string, des
       className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8"
     >
       <div>
-        <h1 className="text-3xl font-display font-bold text-white bg-clip-text text-transparent bg-gradient-to-r from-white to-white/60">
+        <h1 className="text-3xl font-display font-bold bg-clip-text bg-gradient-to-r from-white to-white/60 text-[#213359]">
           {title}
         </h1>
         {description && <p className="text-muted-foreground mt-1">{description}</p>}

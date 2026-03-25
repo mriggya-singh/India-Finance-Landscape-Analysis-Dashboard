@@ -1,8 +1,8 @@
 [
-  {"group":"SBI Group","banks":1,"credit":42.5,"deposits":54.8,"creditGrowth":14.2,"depositGrowth":11.8,"gnpa":2.8,"crar":14.6,"nim":3.3,"roa":1.0},
-  {"group":"Nationalised Banks","banks":11,"credit":38.2,"deposits":48.6,"creditGrowth":12.8,"depositGrowth":10.4,"gnpa":4.1,"crar":15.2,"nim":3.0,"roa":0.8},
-  {"group":"Private Sector Banks","banks":21,"credit":55.0,"deposits":65.0,"creditGrowth":18.5,"depositGrowth":17.0,"gnpa":2.2,"crar":17.5,"nim":4.1,"roa":1.8},
-  {"group":"Foreign Banks","banks":46,"credit":8.4,"deposits":7.2,"creditGrowth":8.6,"depositGrowth":6.2,"gnpa":1.8,"crar":18.9,"nim":3.8,"roa":1.6},
-  {"group":"Small Finance Banks","banks":12,"credit":4.2,"deposits":3.8,"creditGrowth":22.4,"depositGrowth":24.6,"gnpa":3.6,"crar":19.2,"nim":8.9,"roa":1.1},
-  {"group":"Payment Banks","banks":6,"credit":0.0,"deposits":2.4,"creditGrowth":0.0,"depositGrowth":18.2,"gnpa":0.0,"crar":0.0,"nim":0.0,"roa":0.2}
+  {"group":"SBI Group","banks":1,"credit":38,"deposits":50,"creditGrowth":14.5,"depositGrowth":12.0,"gnpa":2.4,"crar":14.2,"nim":3.2,"roa":1.1},
+  {"group":"Nationalised Banks","banks":11,"credit":60,"deposits":80,"creditGrowth":13.2,"depositGrowth":11.5,"gnpa":4.5,"crar":14.8,"nim":2.9,"roa":0.8},
+  {"group":"Private Sector Banks","banks":21,"credit":55,"deposits":65,"creditGrowth":18.5,"depositGrowth":17.0,"gnpa":2.2,"crar":17.5,"nim":4.1,"roa":1.8},
+  {"group":"Foreign Banks","banks":46,"credit":6,"deposits":6,"creditGrowth":8.0,"depositGrowth":7.5,"gnpa":2.8,"crar":20.0,"nim":3.5,"roa":1.5},
+  {"group":"Small Finance Banks","banks":12,"credit":2.5,"deposits":2.2,"creditGrowth":22.0,"depositGrowth":25.0,"gnpa":2.9,"crar":19.5,"nim":8.0,"roa":1.6},
+  {"group":"Payment Banks","banks":6,"credit":0,"deposits":0.8,"creditGrowth":0,"depositGrowth":45.0,"gnpa":0,"crar":35.0,"nim":0,"roa":0.3}
 ]

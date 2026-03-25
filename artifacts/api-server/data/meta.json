@@ -1,5 +1,22 @@
 {
   "last_updated": "25 Mar 2026",
   "next_update": "04 Apr 2026",
-  "data_points": 120
+  "data_points": 120,
+  "sources": "RBI, NPCI, Bank Filings, PwC",
+  "kpis": {
+    "cc_cards_mn": 117.7,
+    "cc_spends_cr": 177000,
+    "cc_yoy": 7.7,
+    "cc_spends_mom": -11.5,
+    "upi_vol_bn": 20.39,
+    "upi_val_lcr": 26.84,
+    "upi_vol_yoy": 27,
+    "upi_val_yoy": 22,
+    "repo_rate": 5.25,
+    "cpi": 2.75,
+    "gdp_fy26e": 6.8,
+    "system_gnpa": 2.8,
+    "total_scb_credit_lcr": 161.5,
+    "digital_payments_index": 418.7
+  }
 }

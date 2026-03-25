@@ -1,8 +1,8 @@
 [
-  {"name":"AU SFB (Univ.)","loans":97000,"deposits":89000,"casa":25,"gnpa":1.9,"nim":5.8,"roa":1.8,"branches":1200,"focus":"Diversified"},
-  {"name":"Equitas SFB","loans":35800,"deposits":31200,"casa":22,"gnpa":3.8,"nim":8.4,"roa":1.2,"branches":920,"focus":"Microfinance/SME"},
-  {"name":"Ujjivan SFB","loans":28600,"deposits":25400,"casa":18,"gnpa":2.9,"nim":9.1,"roa":2.1,"branches":750,"focus":"Microfinance"},
-  {"name":"Jana SFB","loans":22100,"deposits":19800,"casa":15,"gnpa":6.2,"nim":10.3,"roa":0.4,"branches":610,"focus":"Microfinance"},
-  {"name":"ESAF SFB","loans":18400,"deposits":16100,"casa":12,"gnpa":7.8,"nim":10.8,"roa":-0.2,"branches":780,"focus":"Microfinance"},
-  {"name":"Suryoday SFB","loans":9200,"deposits":7800,"casa":14,"gnpa":4.5,"nim":9.6,"roa":1.1,"branches":580,"focus":"Microfinance"}
+  {"name":"AU SFB (Univ.)","loans":97000,"deposits":89000,"casa":25,"gnpa":1.9,"nim":5.8,"roa":1.8,"branches":1200,"focus":"Diversified (Vehicle, SME, Retail CC, Home Loans)"},
+  {"name":"Equitas SFB","loans":35000,"deposits":32000,"casa":32,"gnpa":2.9,"nim":7.8,"roa":1.6,"branches":900,"focus":"Vehicle Finance + Micro Loans"},
+  {"name":"Ujjivan SFB","loans":33000,"deposits":32000,"casa":22,"gnpa":2.8,"nim":9.0,"roa":2.1,"branches":760,"focus":"JLG Microfinance (Urban/Semi-Urban)"},
+  {"name":"Jana SFB","loans":23000,"deposits":21000,"casa":14,"gnpa":2.5,"nim":8.2,"roa":0.9,"branches":760,"focus":"JLG Microfinance + MSME"},
+  {"name":"ESAF SFB","loans":20000,"deposits":18000,"casa":12,"gnpa":6.5,"nim":9.8,"roa":0.5,"branches":700,"focus":"Kerala/TN MFI Book"},
+  {"name":"Suryoday SFB","loans":10500,"deposits":9200,"casa":18,"gnpa":3.2,"nim":9.5,"roa":0.8,"branches":590,"focus":"Affordable Housing + Microfinance"}
 ]

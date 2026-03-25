@@ -1,13 +1,13 @@
 [
-  {"qtr":"Q1FY24","gdp":8.2,"cpi":4.6,"repo":6.50},
-  {"qtr":"Q2FY24","gdp":7.6,"cpi":5.2,"repo":6.50},
-  {"qtr":"Q3FY24","gdp":8.4,"cpi":5.7,"repo":6.50},
+  {"qtr":"Q1FY24","gdp":8.2,"cpi":4.8,"repo":6.50},
+  {"qtr":"Q2FY24","gdp":8.1,"cpi":4.9,"repo":6.50},
+  {"qtr":"Q3FY24","gdp":8.4,"cpi":5.1,"repo":6.50},
   {"qtr":"Q4FY24","gdp":7.8,"cpi":4.9,"repo":6.50},
-  {"qtr":"Q1FY25","gdp":6.7,"cpi":4.8,"repo":6.50},
+  {"qtr":"Q1FY25","gdp":6.7,"cpi":4.5,"repo":6.50},
   {"qtr":"Q2FY25","gdp":5.4,"cpi":5.5,"repo":6.50},
-  {"qtr":"Q3FY25","gdp":6.2,"cpi":4.2,"repo":6.50},
-  {"qtr":"Q4FY25","gdp":7.0,"cpi":3.9,"repo":6.25},
-  {"qtr":"Q1FY26","gdp":7.2,"cpi":3.6,"repo":6.00},
-  {"qtr":"Q2FY26","gdp":6.8,"cpi":3.8,"repo":6.00},
-  {"qtr":"Q3FY26","gdp":6.6,"cpi":4.0,"repo":6.25}
+  {"qtr":"Q3FY25","gdp":6.4,"cpi":5.2,"repo":6.50},
+  {"qtr":"Q4FY25E","gdp":7.0,"cpi":4.5,"repo":6.25},
+  {"qtr":"Q1FY26E","gdp":6.8,"cpi":4.2,"repo":6.00},
+  {"qtr":"Q2FY26E","gdp":7.2,"cpi":4.0,"repo":5.75},
+  {"qtr":"Q3FY26","gdp":6.6,"cpi":4.0,"repo":5.25}
 ]
