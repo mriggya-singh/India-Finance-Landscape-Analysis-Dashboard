@@ -53,11 +53,11 @@ export default function UPIPayments() {
               <ComposedChart data={data.upi_monthly} margin={{ top: 10, right: 10, left: 10, bottom: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.07)" vertical={false} />
                 <XAxis dataKey="m" stroke="#999" tick={{ fill: '#555', fontSize: 11 }} angle={-45} textAnchor="end" />
-                <YAxis yAxisId="left" stroke="hsl(var(--success))" tick={{ fill: 'hsl(var(--success))', fontSize: 12 }} />
+                <YAxis yAxisId="left" stroke="hsl(var(--success))" tick={{ fill: 'hsl(var(--success))', fontSize: 12 }} tickFormatter={(v) => `${(v*100).toFixed(0)}`} />
                 <YAxis yAxisId="right" orientation="right" stroke="hsl(var(--primary))" tick={{ fill: 'hsl(var(--primary))', fontSize: 12 }} />
                 <Tooltip contentStyle={customTooltipStyle} />
                 <Legend verticalAlign="top" height={36} />
-                <Bar yAxisId="left" dataKey="vol" name="Volume (Bn)" fill="hsl(var(--success))" radius={[2, 2, 0, 0]} opacity={0.3} />
+                <Bar yAxisId="left" dataKey="vol" name="Volume (Cr txn)" fill="hsl(var(--success))" radius={[2, 2, 0, 0]} opacity={0.3} />
                 <Line yAxisId="right" type="monotone" dataKey="value" name="Value (L Cr)" stroke="hsl(var(--primary))" strokeWidth={3} dot={false} />
               </ComposedChart>
             </ResponsiveContainer>
@@ -127,7 +127,7 @@ export default function UPIPayments() {
             data={tableData} 
             columns={[
               { header: "Month", cell: row => <div className="font-medium">{row.m}</div> },
-              { header: "Volume (Bn txn)", cell: row => formatCurrency(row.vol, 'bn') },
+              { header: "Volume (Cr txn)", cell: row => formatCurrency(row.vol, 'cr_bn') },
               { header: "Value (₹ L Cr)", cell: row => formatCurrency(row.value, 'lcr') },
               { header: "Value/Txn (₹)", cell: row => row.vpt ? <span className="font-medium">{row.vpt.toLocaleString('en-IN')}</span> : '-' },
               { header: "YoY Vol Growth", cell: row => (

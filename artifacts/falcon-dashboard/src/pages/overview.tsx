@@ -30,7 +30,7 @@ export default function Overview() {
   const kpis = [
     { 
       title: "CC Cards in Force", 
-      value: formatCurrency(kpisData.cc_cards_mn || latestCC?.cards, 'mn'), 
+      value: formatCurrency(kpisData.cc_cards_mn || latestCC?.cards, 'cr_mn'), 
       icon: CreditCard, 
       trend: `${kpisData.cc_yoy > 0 ? '+' : ''}${kpisData.cc_yoy || 7.7}% YoY`, 
       positive: (kpisData.cc_yoy || 7.7) > 0,
@@ -54,7 +54,7 @@ export default function Overview() {
     },
     { 
       title: "UPI Vol (Feb-26)", 
-      value: formatCurrency(kpisData.upi_vol_bn || latestUPI?.vol, 'bn'), 
+      value: formatCurrency(kpisData.upi_vol_bn || latestUPI?.vol, 'cr_bn'), 
       icon: Activity, 
       trend: `+${kpisData.upi_vol_yoy || 27}% YoY`, 
       positive: true,
@@ -169,9 +169,9 @@ export default function Overview() {
               <LineChart data={last6UPI} margin={{ top: 10, right: 10, left: 10, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
                 <XAxis dataKey="m" stroke="hsl(var(--muted-foreground))" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} />
-                <YAxis stroke="hsl(var(--muted-foreground))" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} />
-                <Tooltip contentStyle={customTooltipStyle} />
-                <Line type="monotone" dataKey="vol" name="Volume (Bn)" stroke="hsl(var(--success))" strokeWidth={3} dot={{ r: 4, fill: 'hsl(var(--success))', strokeWidth: 2 }} activeDot={{ r: 6 }} />
+                <YAxis stroke="hsl(var(--muted-foreground))" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} tickFormatter={(v) => `${(v*100).toFixed(0)}`} />
+                <Tooltip contentStyle={customTooltipStyle} formatter={(v: any) => [`${(Number(v)*100).toFixed(0)} Cr`, 'Volume']} />
+                <Line type="monotone" dataKey="vol" name="Volume (Cr txn)" stroke="hsl(var(--success))" strokeWidth={3} dot={{ r: 4, fill: 'hsl(var(--success))', strokeWidth: 2 }} activeDot={{ r: 6 }} />
               </LineChart>
             </ResponsiveContainer>
           </CardContent>
@@ -188,10 +188,10 @@ export default function Overview() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart layout="vertical" data={top10Banks} margin={{ top: 0, right: 20, left: 40, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" horizontal={true} vertical={false} />
-                <XAxis type="number" stroke="hsl(var(--muted-foreground))" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} />
+                <XAxis type="number" stroke="hsl(var(--muted-foreground))" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} tickFormatter={(v) => `${(v/10).toFixed(0)}`} />
                 <YAxis type="category" dataKey="name" stroke="hsl(var(--muted-foreground))" tick={{ fill: 'hsl(var(--foreground))', fontSize: 12, fontWeight: 500 }} width={80} />
                 <Tooltip contentStyle={customTooltipStyle} cursor={{ fill: 'hsl(var(--muted))' }} />
-                <Bar dataKey="cards" name="Cards (Mn)" radius={[0, 4, 4, 0]}>
+                <Bar dataKey="cards" name="Cards (Cr)" radius={[0, 4, 4, 0]}>
                   {top10Banks.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={entry.color || 'hsl(var(--navy))'} />
                   ))}

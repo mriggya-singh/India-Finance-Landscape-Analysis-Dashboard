@@ -41,12 +41,12 @@ export default function CCIndia() {
               <ComposedChart data={data.cc_monthly} margin={{ top: 10, right: 10, left: 10, bottom: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.07)" vertical={false} />
                 <XAxis dataKey="m" stroke="#999" tick={{ fill: '#555', fontSize: 11 }} angle={-45} textAnchor="end" />
-                <YAxis yAxisId="left" stroke="hsl(var(--primary))" tick={{ fill: 'hsl(var(--primary))', fontSize: 12 }} />
-                <YAxis yAxisId="right" orientation="right" stroke="hsl(var(--warning))" tick={{ fill: 'hsl(var(--warning))', fontSize: 12 }} />
+                <YAxis yAxisId="left" stroke="hsl(var(--primary))" tick={{ fill: 'hsl(var(--primary))', fontSize: 12 }} tickFormatter={(v) => `${(v/10).toFixed(0)}`} />
+                <YAxis yAxisId="right" orientation="right" stroke="hsl(var(--warning))" tick={{ fill: 'hsl(var(--warning))', fontSize: 12 }} tickFormatter={(v) => `${(v/10).toFixed(0)}`} />
                 <Tooltip contentStyle={customTooltipStyle} />
                 <Legend verticalAlign="top" height={36} />
-                <Bar yAxisId="left" dataKey="cards" name="Cards (Mn)" fill="hsl(var(--primary))" radius={[2, 2, 0, 0]} opacity={0.3} />
-                <Line yAxisId="right" type="monotone" dataKey="vol" name="Volume (Mn)" stroke="hsl(var(--warning))" strokeWidth={3} dot={false} />
+                <Bar yAxisId="left" dataKey="cards" name="Cards (Cr)" fill="hsl(var(--primary))" radius={[2, 2, 0, 0]} opacity={0.3} />
+                <Line yAxisId="right" type="monotone" dataKey="vol" name="Volume (Cr txn)" stroke="hsl(var(--warning))" strokeWidth={3} dot={false} />
               </ComposedChart>
             </ResponsiveContainer>
           </CardContent>
@@ -114,13 +114,13 @@ export default function CCIndia() {
             data={data.cc_monthly} 
             columns={[
               { header: "Month", cell: row => <div className="font-medium">{row.m}</div> },
-              { header: "Cards (Mn)", cell: row => formatCurrency(row.cards, 'mn') },
+              { header: "Cards (Cr)", cell: row => formatCurrency(row.cards, 'cr_mn') },
               { header: "Total Spends (₹ Cr)", cell: row => formatCurrency(row.spends, 'cr') },
               { header: "Outstanding (₹ Cr)", cell: row => row.outstanding ? <span className="font-medium">{row.outstanding.toLocaleString('en-IN')}</span> : '-' },
               { header: "Avg Ticket (₹)", cell: row => row.ats ? <span>{row.ats.toLocaleString('en-IN')}</span> : '-' },
               { header: "PoS (₹ Cr)", cell: row => formatCurrency(row.pos, 'cr') },
               { header: "E-com (₹ Cr)", cell: row => formatCurrency(row.ecom, 'cr') },
-              { header: "Volume (Mn txn)", cell: row => formatCurrency(row.vol, 'mn') },
+              { header: "Volume (Cr txn)", cell: row => formatCurrency(row.vol, 'cr_mn') },
               { header: "Src", cell: row => <SourceBadge src={row.src} /> }
             ]} 
           />

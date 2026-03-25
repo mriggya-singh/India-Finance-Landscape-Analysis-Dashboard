@@ -5,22 +5,24 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatCurrency(value: number, type: 'cr' | 'lcr' | 'bn' | 'mn' = 'cr') {
+export function formatCurrency(value: number, type: 'cr' | 'lcr' | 'bn' | 'mn' | 'cr_mn' | 'cr_bn' | 'none' = 'cr') {
   if (value === undefined || value === null) return '-';
   
-  const formatter = new Intl.NumberFormat('en-IN', {
-    maximumFractionDigits: 1,
+  const fmt = (v: number, digits = 1) => new Intl.NumberFormat('en-IN', {
+    maximumFractionDigits: digits,
     minimumFractionDigits: 0,
-  });
+  }).format(v);
 
-  const formatted = formatter.format(value);
-  
   switch(type) {
-    case 'cr': return `₹${formatted} Cr`;
-    case 'lcr': return `₹${formatted} L Cr`;
-    case 'bn': return `${formatted} Bn`;
-    case 'mn': return `${formatted} Mn`;
-    default: return `₹${formatted}`;
+    case 'cr':     return `₹${fmt(value)} Cr`;
+    case 'lcr':    return `₹${fmt(value)} L Cr`;
+    case 'bn':     return `${fmt(value)} Bn`;
+    case 'mn':     return `${fmt(value)} Mn`;
+    // Mn → Cr: 1 Crore = 10 Million, so divide by 10
+    case 'cr_mn':  return `${fmt(value / 10, 2)} Cr`;
+    // Bn → Cr: 1 Billion = 100 Crore, so multiply by 100
+    case 'cr_bn':  return `${fmt(value * 100, 0)} Cr`;
+    default:       return `₹${fmt(value)}`;
   }
 }
 

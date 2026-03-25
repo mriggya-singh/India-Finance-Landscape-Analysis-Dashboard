@@ -29,7 +29,7 @@ export default function Banks() {
       return (
         <div style={customTooltipStyle} className="p-3">
           <p className="font-bold text-foreground border-b border-border pb-1 mb-2">{data.name}</p>
-          <p className="text-sm text-muted-foreground">Cards: <span className="text-foreground font-medium">{formatCurrency(data.cards, 'mn')}</span></p>
+          <p className="text-sm text-muted-foreground">Cards: <span className="text-foreground font-medium">{formatCurrency(data.cards, 'cr_mn')}</span></p>
           <p className="text-sm text-muted-foreground">GNPA: <span className={data.npa > 5.5 ? 'text-danger' : data.npa > 3.5 ? 'text-warning' : 'text-success'}>{formatPercent(data.npa)}</span></p>
           <p className="text-sm text-muted-foreground">Spend Share: <span className="text-foreground font-medium">{formatPercent(data.spendShare)}</span></p>
         </div>
@@ -54,8 +54,8 @@ export default function Banks() {
           <ResponsiveContainer width="100%" height="100%">
             <ScatterChart margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.07)" />
-              <XAxis type="number" dataKey="cards" name="Cards in Force (Mn)" stroke="#666" tick={{ fill: '#888', fontSize: 12 }}>
-                <text x="50%" y="15" textAnchor="middle" fill="#888" fontSize={12} dy={20}>Cards in Force (Mn)</text>
+              <XAxis type="number" dataKey="cards" name="Cards in Force (Cr)" stroke="#666" tick={{ fill: '#888', fontSize: 12 }} tickFormatter={(v) => `${(v/10).toFixed(0)}`}>
+                <text x="50%" y="15" textAnchor="middle" fill="#888" fontSize={12} dy={20}>Cards in Force (Cr)</text>
               </XAxis>
               <YAxis type="number" dataKey="npa" name="GNPA %" stroke="#666" tick={{ fill: '#888', fontSize: 12 }}>
                 <text x="-250" y="-30" transform="rotate(-90)" textAnchor="middle" fill="#888" fontSize={12}>GNPA %</text>
@@ -88,7 +88,7 @@ export default function Banks() {
                 </div>
               ) },
               { header: "Tier", accessorKey: "tier" },
-              { header: "Cards (Mn)", cell: row => formatCurrency(row.cards, 'mn') },
+              { header: "Cards (Cr)", cell: row => formatCurrency(row.cards, 'cr_mn') },
               { header: "Cards YoY", cell: row => {
                 const g = row.cardsGrowthYoy;
                 return <span className={`font-semibold ${g > 0 ? 'text-success' : 'text-danger'}`}>{g > 0 ? '+' : ''}{g?.toFixed(1)}%</span>;
