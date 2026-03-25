@@ -177,7 +177,7 @@ export default function Overview() {
         {/* Top 10 Banks by Cards */}
         <Card className="shadow-sm">
           <CardHeader>
-            <CardTitle>Top 10 Banks by Cards in Force</CardTitle>
+            <CardTitle className="text-lg font-display font-semibold text-[#003087]">Top 10 Banks by Cards in Force</CardTitle>
           </CardHeader>
           <CardContent className="h-[400px]">
             <ResponsiveContainer width="100%" height="100%">
