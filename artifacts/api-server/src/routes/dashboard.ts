@@ -3,6 +3,7 @@ import { readFileSync } from "fs";
 import { resolve } from "path";
 import { fileURLToPath } from "url";
 import { dirname } from "path";
+import { runDataRefresh } from "../lib/data-fetcher.js";
 
 // DATA_DIR: resolve relative to this file's location so it works regardless of cwd.
 // In dev:  __filename → .../artifacts/api-server/src/routes/dashboard.ts  → ../../data
@@ -53,28 +54,41 @@ router.get("/status", (_req, res) => {
   );
 });
 
-router.post("/refresh", (req, res) => {
+router.post("/refresh", async (req, res) => {
   const token = req.query["token"] as string | undefined;
   if (!token || token !== DASH_TOKEN) {
     res.status(401).json({ error: "Unauthorized" });
     return;
   }
-  // In production this would trigger actual data refresh
-  // For now, update the meta timestamp
-  const meta = {
-    last_updated: new Date().toLocaleDateString("en-GB", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    }),
-    next_update: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toLocaleDateString("en-GB", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    }),
-    data_points: 120,
-  };
-  res.json({ success: true, message: "Refresh triggered. Meta updated.", meta });
+
+  try {
+    console.log("[dashboard] /api/refresh triggered — fetching live data from NPCI & RBI...");
+    const report = await runDataRefresh();
+
+    console.log(
+      `[dashboard] Refresh complete: ${report.updates.length} update(s), ` +
+      `${report.warnings.length} warning(s), ${report.errors.length} error(s).`,
+    );
+
+    res.json({
+      success: report.success,
+      message: report.success
+        ? `Refresh complete. ${report.updates.length} data point(s) updated from official sources.`
+        : `Refresh finished with errors. Check the errors array for details.`,
+      timestamp: report.timestamp,
+      sources: report.sources,
+      updates: report.updates,
+      warnings: report.warnings,
+      errors: report.errors,
+    });
+  } catch (err) {
+    console.error("[dashboard] Refresh failed:", err);
+    res.status(500).json({
+      success: false,
+      message: "Internal error during refresh.",
+      error: (err as Error).message,
+    });
+  }
 });
 
 export default router;

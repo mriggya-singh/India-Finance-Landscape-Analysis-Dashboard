@@ -1,6 +1,6 @@
 {
   "last_updated": "25 Mar 2026",
-  "next_update": "04 Apr 2026",
+  "next_update": "24 Apr 2026",
   "data_points": 187,
   "sources": "RBI, NPCI, Bank Filings, PwC",
   "kpis": {
@@ -15,7 +15,7 @@
     "upi_val_yoy": 22,
     "upi_vpt": 1316,
     "repo_rate": 5.25,
-    "cpi": 4.0,
+    "cpi": 4,
     "gdp_fy26e": 6.6,
     "gsec10y": 6.75,
     "inr_usd": 87.3,
@@ -23,5 +23,45 @@
     "total_scb_credit_lcr": 161.5,
     "digital_payments_index": 418.7,
     "credit_growth_yoy": 15.5
+  },
+  "refresh_log": {
+    "run_at": "2026-03-25T11:43:13.323Z",
+    "updates": 0,
+    "sources": [
+      {
+        "name": "NPCI UPI Product Statistics",
+        "status": "manual_required"
+      },
+      {
+        "name": "RBI ATMView (CC/Card data)",
+        "status": "ok"
+      }
+    ],
+    "warnings": 1,
+    "errors": 0
+  },
+  "rbi_atmview_latest_xlsx": "https://rbidocs.rbi.org.in/rdocs/ATM/DOCs/ATMFEBRUARY2026041480995D57437F9DD1D9987E494405.XLSX",
+  "rbi_atmview_latest_pdf": "https://rbidocs.rbi.org.in/rdocs/ATM/PDFs/ATMFEBRUARY2026041480995D57437F9DD1D9987E494405.PDF",
+  "rbi_atmview_latest_month": "February - 2026",
+  "data_sources": {
+    "upi_monthly": {
+      "authority": "NPCI — npci.org.in/product/upi/product-statistics",
+      "notes": "JS-rendered SPA. Must be verified via headless browser or manual lookup.",
+      "verified_to": "Feb-2026"
+    },
+    "cc_cards": {
+      "authority": "RBI ATMView — rbi.org.in/Scripts/ATMView.aspx",
+      "notes": "Download monthly XLSX. Key columns: Credit Cards Outstanding by bank.",
+      "verified_to": "Feb-2026"
+    },
+    "repo_rate": {
+      "authority": "RBI Monetary Policy Committee press releases — rbi.org.in",
+      "notes": "Check latest MPC decision press release for policy repo rate."
+    },
+    "scb_loans": {
+      "authority": "RBI Annual Report / bank investor presentations (quarterly earnings)",
+      "notes": "Manual update required from published results.",
+      "verified_to": "Q3FY26"
+    }
   }
 }
