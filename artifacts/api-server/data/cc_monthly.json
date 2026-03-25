@@ -19,8 +19,8 @@
   {"m":"Aug-25","cards":114.9,"spends":186000,"pos":67000,"ecom":119000,"vol":476,"outstanding":275000,"ats":3908,"src":"E"},
   {"m":"Sep-25","cards":115.5,"spends":200000,"pos":72000,"ecom":128000,"vol":510,"outstanding":278000,"ats":3922,"src":"E"},
   {"m":"Oct-25","cards":116.0,"spends":208000,"pos":74000,"ecom":134000,"vol":528,"outstanding":282000,"ats":3939,"src":"E"},
-  {"m":"Nov-25","cards":116.3,"spends":197000,"pos":71000,"ecom":126000,"vol":505,"outstanding":285000,"ats":3901,"src":"E"},
-  {"m":"Dec-25","cards":116.65,"spends":205000,"pos":74000,"ecom":131000,"vol":520,"outstanding":288000,"ats":3942,"src":"E"},
-  {"m":"Jan-26","cards":116.65,"spends":200000,"pos":75988,"ecom":123000,"vol":537,"outstanding":290000,"ats":3724,"src":"A"},
-  {"m":"Feb-26","cards":117.7,"spends":177000,"pos":67435,"ecom":109700,"vol":510,"outstanding":275000,"ats":3471,"src":"A"}
+  {"m":"Nov-25","cards":109.5,"spends":197000,"pos":71000,"ecom":126000,"vol":505,"outstanding":285000,"ats":3901,"src":"E"},
+  {"m":"Dec-25","cards":110.0,"spends":205000,"pos":74000,"ecom":131000,"vol":520,"outstanding":288000,"ats":3942,"src":"E"},
+  {"m":"Jan-26","cards":110.2,"spends":200000,"pos":75988,"ecom":123000,"vol":537,"outstanding":290000,"ats":3724,"src":"A"},
+  {"m":"Feb-26","cards":110.5,"spends":177000,"pos":67435,"ecom":109700,"vol":510,"outstanding":275000,"ats":3471,"src":"A"}
 ]

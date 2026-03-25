@@ -1,9 +1,9 @@
 [
-  {"tier":"Tier-1","name":"HDFC Bank","cards":26.3,"spendShare":28.4,"npa":1.9,"spendCard":19200,"outstanding":75600,"cardsGrowthYoy":5.5,"trend":"up","color":"#003087"},
-  {"tier":"Tier-1","name":"SBI Cards","cards":21.6,"spendShare":17.6,"npa":4.5,"spendCard":13600,"outstanding":47700,"cardsGrowthYoy":2.0,"trend":"down","color":"#4169E1"},
+  {"tier":"Tier-1","name":"HDFC Bank","cards":21.5,"spendShare":28.4,"npa":1.9,"spendCard":19200,"outstanding":75600,"cardsGrowthYoy":5.5,"trend":"up","color":"#003087"},
+  {"tier":"Tier-1","name":"SBI Cards","cards":19.5,"spendShare":17.6,"npa":3.24,"spendCard":13600,"outstanding":47700,"cardsGrowthYoy":2.0,"trend":"down","color":"#4169E1"},
   {"tier":"Tier-1","name":"ICICI Bank","cards":18.9,"spendShare":20.0,"npa":1.72,"spendCard":18700,"outstanding":54000,"cardsGrowthYoy":12.5,"trend":"up","color":"#FF6600"},
-  {"tier":"Tier-1","name":"Axis Bank","cards":15.9,"spendShare":10.7,"npa":2.8,"spendCard":15900,"outstanding":28900,"cardsGrowthYoy":8.0,"trend":"up","color":"#8B0000"},
-  {"tier":"Mid-Size","name":"Kotak Mahindra","cards":5.2,"spendShare":4.8,"npa":1.9,"spendCard":17200,"outstanding":13000,"cardsGrowthYoy":6.5,"trend":"up","color":"#DC143C"},
+  {"tier":"Tier-1","name":"Axis Bank","cards":14.4,"spendShare":10.7,"npa":2.8,"spendCard":15900,"outstanding":28900,"cardsGrowthYoy":8.0,"trend":"up","color":"#8B0000"},
+  {"tier":"Mid-Size","name":"Kotak Mahindra","cards":5.0,"spendShare":4.8,"npa":1.9,"spendCard":17200,"outstanding":13000,"cardsGrowthYoy":6.5,"trend":"up","color":"#DC143C"},
   {"tier":"Mid-Size","name":"IndusInd Bank","cards":4.2,"spendShare":4.2,"npa":4.3,"spendCard":13900,"outstanding":11000,"cardsGrowthYoy":-3.0,"trend":"down","color":"#FF8C00"},
   {"tier":"Mid-Size","name":"RBL Bank","cards":3.8,"spendShare":2.9,"npa":5.7,"spendCard":9800,"outstanding":7500,"cardsGrowthYoy":-8.5,"trend":"down","color":"#228B22"},
   {"tier":"Mid-Size","name":"Yes Bank","cards":1.6,"spendShare":1.2,"npa":2.5,"spendCard":10500,"outstanding":3200,"cardsGrowthYoy":15.0,"trend":"up","color":"#006400"},

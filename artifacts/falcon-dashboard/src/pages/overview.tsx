@@ -70,7 +70,7 @@ export default function Overview() {
     },
     { 
       title: "Repo Rate", 
-      value: formatPercent(kpisData.repo_rate || latestMacro?.repo), 
+      value: kpisData.repo_rate != null ? `${kpisData.repo_rate}%` : formatPercent(latestMacro?.repo), 
       icon: Landmark, 
       trend: "-125bps since Feb-25",
       positive: null,

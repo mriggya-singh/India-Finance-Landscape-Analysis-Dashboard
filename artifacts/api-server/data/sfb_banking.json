@@ -1,5 +1,5 @@
 [
-  {"name":"AU SFB (Univ.)","loans":97000,"deposits":89000,"casa":25,"gnpa":1.9,"nim":5.8,"roa":1.8,"branches":1200,"focus":"Diversified (Vehicle, SME, Retail CC, Home Loans)"},
+  {"name":"AU SFB (Univ.)","loans":79000,"deposits":81000,"casa":25,"gnpa":1.9,"nim":5.8,"roa":1.8,"branches":1200,"focus":"Diversified (Vehicle, SME, Retail CC, Home Loans)"},
   {"name":"Equitas SFB","loans":35000,"deposits":32000,"casa":32,"gnpa":2.9,"nim":7.8,"roa":1.6,"branches":900,"focus":"Vehicle Finance + Micro Loans"},
   {"name":"Ujjivan SFB","loans":33000,"deposits":32000,"casa":22,"gnpa":2.8,"nim":9.0,"roa":2.1,"branches":760,"focus":"JLG Microfinance (Urban/Semi-Urban)"},
   {"name":"Jana SFB","loans":23000,"deposits":21000,"casa":14,"gnpa":2.5,"nim":8.2,"roa":0.9,"branches":760,"focus":"JLG Microfinance + MSME"},

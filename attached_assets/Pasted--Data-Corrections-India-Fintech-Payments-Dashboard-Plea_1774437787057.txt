@@ -1,0 +1,88 @@
+# Data Corrections — India Fintech & Payments Dashboard
+**Please apply the following corrections to the database/seed data. These are accuracy fixes based on Q3FY26 (Dec 2025) actuals.**
+
+---
+
+## 1. SCB Universe — Bank Loan Book Sizes
+The `scb_full` dataset has incorrect gross advance figures for several banks. Please update with the corrected values below (all figures in ₹ Crore):
+
+| Bank | Current (Wrong) | Correct | Notes |
+|------|----------------|---------|-------|
+| State Bank of India | 3,150,000 | 4,050,000 | Q3FY26 gross advances ~₹40.5 L Cr |
+| ICICI Bank | 1,900,000 | 1,400,000 | Q3FY26 gross advances ~₹14 L Cr |
+| Kotak Mahindra Bank | 1,020,000 | 440,000 | Q3FY26 gross advances ~₹4.4 L Cr |
+| IndusInd Bank | 680,000 | 360,000 | Q3FY26 gross advances ~₹3.6 L Cr |
+| IDFC FIRST Bank | 450,000 | 240,000 | Q3FY26 gross advances ~₹2.4 L Cr |
+| Bandhan Bank | 380,000 | 240,000 | Q3FY26 gross advances ~₹2.4 L Cr |
+
+The following are already correct and should NOT be changed:
+- HDFC Bank (2,650,000), Axis Bank (1,050,000), BoB (1,050,000), PNB (1,100,000), Canara (950,000), Union (850,000), Indian Bank (650,000), Federal Bank (250,000), SBI (once corrected above)
+
+---
+
+## 2. SBI Cards — CC GNPA Rate
+In the `banks` dataset, SBI Cards GNPA is currently set to `4.5`. This is incorrect.
+
+**Change:** `"npa": 4.5` → `"npa": 3.24` for SBI Cards
+
+Also update the quarterly NPA trend array `q_npa` for SBI Cards (if it exists) to reflect:
+- Q1FY25: 3.15, Q2FY25: 3.22, Q3FY25: 3.18, Q4FY25: 3.10, Q1FY26: 3.20, Q2FY26: 3.22, Q3FY26: 3.24
+
+---
+
+## 3. Repo Rate — KPI Display
+The Overview KPI tile shows Repo Rate as `5.3%`. The correct current rate is **5.25%**.
+
+**Change:** Wherever the repo rate KPI value is hardcoded or fetched from the macro data, ensure it displays `5.25` (not `5.3`). The macro data table already has the correct value of `5.25` for Q3FY26 — the KPI tile just needs to pull from there instead of being rounded up.
+
+---
+
+## 4. AU SFB — Loan Book
+In the `sfb_banking` dataset, AU Small Finance Bank (now a Universal Bank) has loans listed as `97,000` Cr. The correct figure is **~79,000 Cr** (net advances, Q3FY26).
+
+**Change:** `"loans": 97000` → `"loans": 79000` for AU SFB
+
+Also update deposits proportionally: `"deposits": 89000` → `"deposits": 81000`
+
+---
+
+## 5. CC Cards in Force — Individual Bank Counts
+The `banks` dataset stores individual bank credit card counts in Mn (millions). The current figures are overstated by roughly 15–25% for the top issuers. Please update the `cards` field and `q_cards` array for the following banks:
+
+| Bank | Current (Mn) | Corrected (Mn) | Latest Quarter (Q3FY26) |
+|------|-------------|----------------|-------------------------|
+| HDFC Bank | 26.26 | 21.5 | Q3FY26 cards in force |
+| SBI Cards | 21.97 | 19.5 | Q3FY26 per SBI Cards Ltd disclosures |
+| Axis Bank | 15.89 | 14.4 | Q3FY26 cards in force |
+| Kotak Mahindra | 5.50 | 5.0 | Q3FY26 |
+
+ICICI Bank (18.91), RBL (3.8), IndusInd (4.2), Yes Bank (1.6), IDFC FIRST (2.5) are broadly in range and do not need material changes.
+
+Update the `q_cards` arrays to reflect a smooth glide path toward the corrected final quarter value. Keep the same directional trend (up/flat/down) as currently shown.
+
+---
+
+## 6. Total System CC Cards KPI
+Once bank-level corrections are applied, recalculate the total system cards figure in `cc_monthly` for recent months. The corrected Feb-26 total should be approximately **110.5 Mn** (shown as **11.05 Cr** in the KPI), not 11.77 Cr. Update the last 4 entries in `cc_monthly.cards`:
+
+| Month | Current | Corrected |
+|-------|---------|-----------|
+| Nov-25 | 116.65 | 109.5 |
+| Dec-25 | 116.65 | 110.0 |
+| Jan-26 | 116.65 | 110.2 |
+| Feb-26 | 117.70 | 110.5 |
+
+The YoY growth label on the KPI should then update to **+1.3% YoY** (from Feb-25's 109.1 Mn).
+
+---
+
+## Summary of Priority
+Apply in this order:
+1. **SCB Universe loan sizes** — biggest factual errors, most visible in SCB Universe tab
+2. **SBI Cards GNPA** — publicly disclosed figure, easy to verify
+3. **Repo Rate KPI** — cosmetic but used in CEO-level overview
+4. **Bank CC card counts** — corrects the Banks (CC) tab totals
+5. **Total system cards** — flows from bank corrections
+6. **AU SFB loans** — corrects SFB Metrics tab
+
+No changes needed to: UPI series, NBFC data, PSU bank loan figures (BoB, PNB, Canara, Union, Indian Bank), macro GDP/CPI trend series, or the regulatory events timeline.
