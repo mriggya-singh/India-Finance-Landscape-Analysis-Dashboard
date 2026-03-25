@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  /* Falcon Theme Colors */
+  --color-navy: hsl(var(--navy));
+  --color-midblue: hsl(var(--midblue));
+  --color-teal: hsl(var(--teal));
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-danger: hsl(var(--danger));
+  --color-insight: hsl(var(--insight));
+  --color-insight-fg: hsl(var(--insight-fg));
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+}
+
+:root {
+  /* Falcon Deep Navy Theme */
+  --background: 220 62% 9%; /* #091326 */
+  --foreground: 210 40% 98%;
+  
+  --card: 218 53% 13%; /* #0F1E3A */
+  --card-foreground: 210 40% 98%;
+  
+  --popover: 218 53% 13%;
+  --popover-foreground: 210 40% 98%;
+  
+  --primary: 209 59% 45%; /* #2E75B6 */
+  --primary-foreground: 0 0% 100%;
+  
+  --secondary: 197 68% 32%; /* #1A6B8A */
+  --secondary-foreground: 0 0% 100%;
+  
+  --muted: 218 53% 20%;
+  --muted-foreground: 215 20% 75%;
+  
+  --accent: 197 68% 32%;
+  --accent-foreground: 0 0% 100%;
+  
+  --destructive: 0 100% 45%;
+  --destructive-foreground: 0 0% 100%;
+  
+  --border: 218 40% 22%;
+  --input: 218 40% 22%;
+  --ring: 209 59% 45%;
+
+  /* Semantic Colors */
+  --navy: 218 53% 26%; /* #1F3864 */
+  --midblue: 209 59% 45%; /* #2E75B6 */
+  --teal: 197 68% 32%; /* #1A6B8A */
+  --success: 148 59% 35%; /* #1D7044 */
+  --warning: 38 90% 55%; /* #F4B942 */
+  --danger: 0 85% 45%; /* #C00000 */
+  --insight: 45 40% 15%; /* Dark gold bg */
+  --insight-fg: 45 90% 70%; /* Light gold fg */
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/30 selection:text-primary-foreground;
+    /* Subtle background grid pattern for premium feel */
+    background-image: 
+      linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-white;
+  }
+}
+
+/* Custom scrollbar for data tables */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-background/50 rounded-full;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full hover:bg-muted-foreground/50 transition-colors;
+}
+
+/* Glassmorphism utilities */
+.glass-panel {
+  @apply bg-card/70 backdrop-blur-xl border border-white/5 shadow-2xl shadow-black/40;
+}

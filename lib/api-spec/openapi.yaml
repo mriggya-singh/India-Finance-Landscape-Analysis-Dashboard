@@ -1,22 +1,22 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: India Fintech & Payments Dashboard API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: dashboard
+    description: Dashboard data
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +24,55 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /data:
+    get:
+      operationId: getDashboardData
+      tags: [dashboard]
+      summary: Get all dashboard data
+      responses:
+        "200":
+          description: All dashboard data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardData"
+  /status:
+    get:
+      operationId: getStatus
+      tags: [dashboard]
+      summary: Get data freshness status
+      responses:
+        "200":
+          description: Status info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DataStatus"
+  /refresh:
+    post:
+      operationId: triggerRefresh
+      tags: [dashboard]
+      summary: Manually trigger data refresh
+      parameters:
+        - in: query
+          name: token
+          schema:
+            type: string
+          required: true
+      responses:
+        "200":
+          description: Refresh triggered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RefreshResult"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +83,185 @@ components:
       required:
         - status
 
+    CCMonthlyRow:
+      type: object
+      properties:
+        m:
+          type: string
+        cards:
+          type: number
+        spends:
+          type: number
+        pos:
+          type: number
+        ecom:
+          type: number
+        vol:
+          type: number
+        src:
+          type: string
+      required: [m, cards, spends, pos, ecom, vol, src]
+
+    UPIMonthlyRow:
+      type: object
+      properties:
+        m:
+          type: string
+        vol:
+          type: number
+        value:
+          type: number
+        src:
+          type: string
+      required: [m, vol, value, src]
+
+    BankRow:
+      type: object
+      properties:
+        tier:
+          type: string
+        name:
+          type: string
+        cards:
+          type: number
+        spendShare:
+          type: number
+        npa:
+          type: number
+        spendCard:
+          type: number
+        trend:
+          type: string
+        color:
+          type: string
+      required: [tier, name, cards, spendShare, npa, spendCard, trend, color]
+
+    SFBRow:
+      type: object
+      properties:
+        name:
+          type: string
+        loans:
+          type: number
+        deposits:
+          type: number
+        casa:
+          type: number
+        gnpa:
+          type: number
+        nim:
+          type: number
+        roa:
+          type: number
+        branches:
+          type: number
+        focus:
+          type: string
+      required: [name, loans, deposits, casa, gnpa, nim, roa, branches, focus]
+
+    SCBRow:
+      type: object
+      properties:
+        group:
+          type: string
+        banks:
+          type: number
+        credit:
+          type: number
+        deposits:
+          type: number
+        creditGrowth:
+          type: number
+        depositGrowth:
+          type: number
+        gnpa:
+          type: number
+        crar:
+          type: number
+        nim:
+          type: number
+        roa:
+          type: number
+      required: [group, banks, credit, deposits, creditGrowth, depositGrowth, gnpa, crar, nim, roa]
+
+    MacroRow:
+      type: object
+      properties:
+        qtr:
+          type: string
+        gdp:
+          type: number
+        cpi:
+          type: number
+        repo:
+          type: number
+      required: [qtr, gdp, cpi, repo]
+
+    MetaInfo:
+      type: object
+      properties:
+        last_updated:
+          type: string
+        next_update:
+          type: string
+        data_points:
+          type: number
+      required: [last_updated, next_update, data_points]
+
+    DashboardData:
+      type: object
+      properties:
+        cc_monthly:
+          type: array
+          items:
+            $ref: "#/components/schemas/CCMonthlyRow"
+        upi_monthly:
+          type: array
+          items:
+            $ref: "#/components/schemas/UPIMonthlyRow"
+        banks:
+          type: array
+          items:
+            $ref: "#/components/schemas/BankRow"
+        sfb_banking:
+          type: array
+          items:
+            $ref: "#/components/schemas/SFBRow"
+        scb_aggregate:
+          type: array
+          items:
+            $ref: "#/components/schemas/SCBRow"
+        macro:
+          type: array
+          items:
+            $ref: "#/components/schemas/MacroRow"
+        meta:
+          $ref: "#/components/schemas/MetaInfo"
+      required: [cc_monthly, upi_monthly, banks, sfb_banking, scb_aggregate, macro, meta]
+
+    DataStatus:
+      type: object
+      properties:
+        last_updated:
+          type: string
+        next_update:
+          type: string
+        data_points:
+          type: number
+      required: [last_updated, next_update, data_points]
+
+    RefreshResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required: [success, message]
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]

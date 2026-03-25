@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "India Fintech & Payments Dashboard"
+version = "1.0.0"
+id = "artifacts/falcon-dashboard"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23930
+
+[services.development]
+run = "pnpm --filter @workspace/falcon-dashboard run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/falcon-dashboard", "run", "build" ]
+publicDir = "artifacts/falcon-dashboard/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23930"
+BASE_PATH = "/"

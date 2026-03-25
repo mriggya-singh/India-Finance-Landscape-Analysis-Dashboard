@@ -1,0 +1,8 @@
+[
+  {"name":"AU SFB (Univ.)","loans":97000,"deposits":89000,"casa":25,"gnpa":1.9,"nim":5.8,"roa":1.8,"branches":1200,"focus":"Diversified"},
+  {"name":"Equitas SFB","loans":35800,"deposits":31200,"casa":22,"gnpa":3.8,"nim":8.4,"roa":1.2,"branches":920,"focus":"Microfinance/SME"},
+  {"name":"Ujjivan SFB","loans":28600,"deposits":25400,"casa":18,"gnpa":2.9,"nim":9.1,"roa":2.1,"branches":750,"focus":"Microfinance"},
+  {"name":"Jana SFB","loans":22100,"deposits":19800,"casa":15,"gnpa":6.2,"nim":10.3,"roa":0.4,"branches":610,"focus":"Microfinance"},
+  {"name":"ESAF SFB","loans":18400,"deposits":16100,"casa":12,"gnpa":7.8,"nim":10.8,"roa":-0.2,"branches":780,"focus":"Microfinance"},
+  {"name":"Suryoday SFB","loans":9200,"deposits":7800,"casa":14,"gnpa":4.5,"nim":9.6,"roa":1.1,"branches":580,"focus":"Microfinance"}
+]

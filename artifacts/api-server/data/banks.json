@@ -1,0 +1,19 @@
+[
+  {"tier":"Tier-1","name":"HDFC Bank","cards":26.26,"spendShare":28.4,"npa":1.9,"spendCard":19200,"trend":"up","color":"#003087"},
+  {"tier":"Tier-1","name":"SBI Cards","cards":19.40,"spendShare":18.2,"npa":3.2,"spendCard":13100,"trend":"down","color":"#4169E1"},
+  {"tier":"Tier-1","name":"ICICI Bank","cards":17.85,"spendShare":17.8,"npa":2.1,"spendCard":17600,"trend":"up","color":"#FF6600"},
+  {"tier":"Tier-1","name":"Axis Bank","cards":13.20,"spendShare":12.4,"npa":2.6,"spendCard":16500,"trend":"up","color":"#8B0000"},
+  {"tier":"Mid-Size","name":"Kotak Mahindra","cards":5.82,"spendShare":5.4,"npa":1.8,"spendCard":16300,"trend":"up","color":"#DC143C"},
+  {"tier":"Mid-Size","name":"RBL Bank","cards":4.61,"spendShare":3.6,"npa":4.2,"spendCard":10900,"trend":"down","color":"#228B22"},
+  {"tier":"Mid-Size","name":"IndusInd Bank","cards":3.87,"spendShare":3.2,"npa":2.4,"spendCard":14500,"trend":"stable","color":"#FF8C00"},
+  {"tier":"Mid-Size","name":"Yes Bank","cards":1.12,"spendShare":0.7,"npa":5.8,"spendCard":8700,"trend":"up","color":"#006400"},
+  {"tier":"Mid-Size","name":"IDFC FIRST","cards":2.34,"spendShare":1.8,"npa":1.9,"spendCard":10700,"trend":"up","color":"#800080"},
+  {"tier":"SFB","name":"AU SFB","cards":0.95,"spendShare":0.6,"npa":1.9,"spendCard":8800,"trend":"up","color":"#2E75B6"},
+  {"tier":"SFB","name":"Equitas SFB","cards":0.08,"spendShare":0.04,"npa":3.8,"spendCard":7000,"trend":"stable","color":"#1A6B8A"},
+  {"tier":"Old Private","name":"Federal Bank","cards":1.68,"spendShare":1.2,"npa":2.3,"spendCard":12500,"trend":"up","color":"#6B3A2A"},
+  {"tier":"Old Private","name":"Karnataka Bank","cards":0.34,"spendShare":0.2,"npa":3.6,"spendCard":8200,"trend":"stable","color":"#4A235A"},
+  {"tier":"PSU","name":"Bank of Baroda","cards":1.45,"spendShare":0.9,"npa":3.8,"spendCard":8600,"trend":"stable","color":"#B8860B"},
+  {"tier":"PSU","name":"Union Bank","cards":0.78,"spendShare":0.4,"npa":5.2,"spendCard":7100,"trend":"down","color":"#2F4F4F"},
+  {"tier":"PSU","name":"Canara Bank","cards":0.52,"spendShare":0.3,"npa":4.9,"spendCard":8000,"trend":"stable","color":"#556B2F"},
+  {"tier":"PSU","name":"Punjab National Bank","cards":0.43,"spendShare":0.2,"npa":6.2,"spendCard":6500,"trend":"down","color":"#8B4513"}
+]

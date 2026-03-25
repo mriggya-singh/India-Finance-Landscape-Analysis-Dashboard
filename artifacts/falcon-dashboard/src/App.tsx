@@ -1,0 +1,56 @@
+import { Switch, Route, Router as WouterRouter } from "wouter";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { Layout } from "@/components/layout";
+
+// Pages
+import Overview from "@/pages/overview";
+import CCIndia from "@/pages/cc-india";
+import UPIPayments from "@/pages/upi-payments";
+import Banks from "@/pages/banks";
+import SFBMetrics from "@/pages/sfb-metrics";
+import SCBAggregate from "@/pages/scb-aggregate";
+import MacroRegulatory from "@/pages/macro-regulatory";
+import NotFound from "@/pages/not-found";
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      refetchOnWindowFocus: false,
+      staleTime: 5 * 60 * 1000, // 5 minutes
+    },
+  },
+});
+
+function Router() {
+  return (
+    <Layout>
+      <Switch>
+        <Route path="/" component={Overview} />
+        <Route path="/cc-india" component={CCIndia} />
+        <Route path="/upi" component={UPIPayments} />
+        <Route path="/banks" component={Banks} />
+        <Route path="/sfb" component={SFBMetrics} />
+        <Route path="/scb" component={SCBAggregate} />
+        <Route path="/macro" component={MacroRegulatory} />
+        <Route component={NotFound} />
+      </Switch>
+    </Layout>
+  );
+}
+
+function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+          <Router />
+        </WouterRouter>
+        <Toaster />
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+}
+
+export default App;

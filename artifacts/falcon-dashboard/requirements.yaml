@@ -1,0 +1,16 @@
+packages:
+  "recharts": "Data visualization for dual-axis, stacked, and bubble charts"
+  "framer-motion": "Smooth page transitions and micro-interactions"
+  "lucide-react": "Beautiful consistent iconography"
+  "date-fns": "Date formatting and manipulation"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility function to efficiently merge Tailwind CSS classes"
+
+images:
+  - path: "artifacts/falcon-dashboard/public/images/logo.png"
+    description: "Minimal premium geometric falcon eagle mark logo in bright cyan and white on transparent background, sleek corporate fintech style"
+    aspect_ratio: "1:1"
+
+notes:
+  - API data is imported directly from @workspace/api-client-react using useGetDashboardData
+  - Assuming recharts is available for complex visualization
