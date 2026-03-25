@@ -46,7 +46,7 @@ export default function UPIPayments() {
         {/* Dual Axis Line Chart */}
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>UPI Trajectory: Volume vs Value</CardTitle>
+            <CardTitle className="text-lg font-display font-semibold text-[#213359]">UPI Trajectory: Volume vs Value</CardTitle>
           </CardHeader>
           <CardContent className="h-[350px]">
             <ResponsiveContainer width="100%" height="100%">
