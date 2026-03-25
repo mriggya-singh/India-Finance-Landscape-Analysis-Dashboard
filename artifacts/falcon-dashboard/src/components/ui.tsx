@@ -1,13 +1,21 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
-import { Download } from "lucide-react";
+import { Download, ChevronsUpDown } from "lucide-react";
 import { exportToCSV } from "@/lib/utils";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/components/ui/table";
 
 // CARD
 export function Card({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn("glass-panel rounded-2xl overflow-hidden", className)} {...props}>
+    <div className={cn("glass-panel rounded-2xl overflow-hidden bg-card border border-border shadow-sm", className)} {...props}>
       {children}
     </div>
   );
@@ -15,7 +23,7 @@ export function Card({ className, children, ...props }: React.HTMLAttributes<HTM
 
 export function CardHeader({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn("px-6 py-5 border-b border-white/5", className)} {...props}>
+    <div className={cn("px-6 py-5 border-b border-border/50", className)} {...props}>
       {children}
     </div>
   );
@@ -23,7 +31,7 @@ export function CardHeader({ className, children, ...props }: React.HTMLAttribut
 
 export function CardTitle({ className, children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
-    <h3 className={cn("text-lg font-display font-semibold text-white", className)} {...props}>
+    <h3 className={cn("text-lg font-display font-semibold text-foreground", className)} {...props}>
       {children}
     </h3>
   );
@@ -42,11 +50,11 @@ export function Badge({
   className, variant = 'default', children, ...props 
 }: React.HTMLAttributes<HTMLSpanElement> & { variant?: 'default' | 'success' | 'warning' | 'danger' | 'outline' }) {
   const variants = {
-    default: "bg-primary/20 text-primary-foreground border-primary/30",
-    success: "bg-success/20 text-green-400 border-success/30",
-    warning: "bg-warning/20 text-amber-400 border-warning/30",
-    danger: "bg-danger/20 text-red-400 border-danger/30",
-    outline: "bg-transparent text-muted-foreground border-white/10"
+    default: "bg-primary/10 text-primary border-primary/20",
+    success: "bg-success/10 text-success border-success/20",
+    warning: "bg-warning/10 text-warning border-warning/20",
+    danger: "bg-danger/10 text-danger border-danger/20",
+    outline: "bg-transparent text-muted-foreground border-border"
   };
   
   return (
@@ -59,27 +67,38 @@ export function Badge({
 // SOURCE BADGE (E/A)
 export function SourceBadge({ src, className }: { src: string, className?: string }) {
   if (src === 'A') {
-    return <span className={cn("inline-flex items-center justify-center w-5 h-5 rounded bg-muted/50 text-white text-[10px] font-bold border border-white/10", className)}>A</span>;
+    return <span className={cn("inline-flex items-center justify-center px-1.5 h-5 rounded-full bg-navy text-white text-[10px] font-bold border border-navy shadow-sm", className)}>A</span>;
   }
-  return <span className={cn("inline-flex items-center justify-center w-5 h-5 rounded bg-warning/20 text-amber-400 text-[10px] font-bold border border-warning/30", className)}>E</span>;
+  return <span className={cn("inline-flex items-center justify-center px-1.5 h-5 rounded-full bg-warning text-navy text-[10px] font-bold border border-warning shadow-sm", className)}>E</span>;
 }
 
 // BUTTON
-export const Button = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'outline' | 'ghost' }>(
-  ({ className, variant = 'primary', ...props }, ref) => {
+export const Button = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'sm' | 'default' | 'lg', size?: 'default' | 'sm' | 'lg' | 'icon' }>(
+  ({ className, variant = 'primary', size = 'default', ...props }, ref) => {
     const variants = {
-      primary: "bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/20",
-      secondary: "bg-secondary hover:bg-secondary/90 text-white shadow-lg shadow-secondary/20",
-      outline: "bg-transparent border border-white/10 hover:bg-white/5 text-white",
-      ghost: "bg-transparent hover:bg-white/5 text-muted-foreground hover:text-white"
+      primary: "bg-primary hover:bg-primary/90 text-white shadow-sm",
+      secondary: "bg-secondary hover:bg-secondary/90 text-secondary-foreground shadow-sm",
+      outline: "bg-transparent border border-border hover:bg-muted text-foreground",
+      ghost: "bg-transparent hover:bg-muted text-muted-foreground hover:text-foreground",
+      default: "bg-primary hover:bg-primary/90 text-white shadow-sm",
+      sm: "bg-primary hover:bg-primary/90 text-white shadow-sm",
+      lg: "bg-primary hover:bg-primary/90 text-white shadow-sm",
+    };
+
+    const sizes = {
+      default: "h-10 px-4 py-2",
+      sm: "h-9 rounded-md px-3",
+      lg: "h-11 rounded-md px-8",
+      icon: "h-10 w-10",
     };
 
     return (
       <button
         ref={ref}
         className={cn(
-          "inline-flex items-center justify-center rounded-xl px-4 py-2 font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-50 disabled:pointer-events-none active:scale-95",
-          variants[variant],
+          "inline-flex items-center justify-center rounded-xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 disabled:pointer-events-none ring-offset-background",
+          variants[variant as keyof typeof variants] || variants.primary,
+          sizes[size as keyof typeof sizes] || sizes.default,
           className
         )}
         {...props}
@@ -104,8 +123,8 @@ export function FilterPills({
           className={cn(
             "px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 border",
             value === opt 
-              ? "bg-primary text-white border-primary shadow-lg shadow-primary/20" 
-              : "bg-card/50 text-muted-foreground border-white/5 hover:bg-white/5 hover:text-white"
+              ? "bg-navy text-white border-navy shadow-sm" 
+              : "bg-card text-muted-foreground border-border hover:bg-muted hover:text-foreground"
           )}
         >
           {opt}
@@ -121,6 +140,7 @@ export interface ColumnDef<T> {
   accessorKey?: keyof T;
   cell?: (row: T) => React.ReactNode;
   className?: string;
+  sortable?: boolean;
 }
 
 export function DataTable<T extends Record<string, any>>({ 
@@ -131,43 +151,44 @@ export function DataTable<T extends Record<string, any>>({
   return (
     <div className={cn("w-full space-y-4", className)}>
       <div className="flex justify-end">
-        <Button variant="outline" size="sm" onClick={() => exportToCSV(data, filename)} className="h-8 text-xs">
+        <Button variant="outline" size="sm" onClick={() => exportToCSV(data, filename)} className="text-xs">
           <Download className="w-3.5 h-3.5 mr-2" />
           CSV
         </Button>
       </div>
-      <div className="w-full overflow-x-auto rounded-xl border border-white/5 bg-card/30">
-        <table className="w-full text-sm text-left">
-          <thead className="text-xs text-muted-foreground uppercase bg-white/[0.02] border-b border-white/5">
-            <tr>
-              {columns.map((col, i) => (
-                <th key={i} className={cn("px-6 py-4 font-semibold tracking-wider", col.className)}>
+      <Table>
+        <TableHeader>
+          <TableRow>
+            {columns.map((col, i) => (
+              <TableHead key={i} className={cn("font-semibold tracking-wider", col.className)}>
+                <div className="flex items-center gap-1">
                   {col.header}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-white/5">
-            {data.length === 0 ? (
-              <tr>
-                <td colSpan={columns.length} className="px-6 py-8 text-center text-muted-foreground">
-                  No data available
-                </td>
-              </tr>
-            ) : (
-              data.map((row, i) => (
-                <tr key={i} className="hover:bg-white/[0.02] transition-colors">
-                  {columns.map((col, j) => (
-                    <td key={j} className={cn("px-6 py-4 whitespace-nowrap", col.className)}>
-                      {col.cell ? col.cell(row) : (row[col.accessorKey as keyof T] as React.ReactNode)}
-                    </td>
-                  ))}
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
+                  <ChevronsUpDown className="w-3 h-3 opacity-50" />
+                </div>
+              </TableHead>
+            ))}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {data.length === 0 ? (
+            <TableRow>
+              <TableCell colSpan={columns.length} className="py-8 text-center text-muted-foreground">
+                No data available
+              </TableCell>
+            </TableRow>
+          ) : (
+            data.map((row, i) => (
+              <TableRow key={i}>
+                {columns.map((col, j) => (
+                  <TableCell key={j} className={cn("whitespace-nowrap", col.className)}>
+                    {col.cell ? col.cell(row) : (row[col.accessorKey as keyof T] as React.ReactNode)}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))
+          )}
+        </TableBody>
+      </Table>
     </div>
   );
 }
@@ -181,7 +202,7 @@ export function PageHeader({ title, description, actions }: { title: string, des
       className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8"
     >
       <div>
-        <h1 className="text-3xl font-display font-bold bg-clip-text bg-gradient-to-r from-white to-white/60 text-[#213359]">
+        <h1 className="text-3xl font-display font-semibold text-navy">
           {title}
         </h1>
         {description && <p className="text-muted-foreground mt-1">{description}</p>}

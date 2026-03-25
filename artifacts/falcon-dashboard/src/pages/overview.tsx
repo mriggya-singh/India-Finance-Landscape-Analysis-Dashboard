@@ -34,7 +34,7 @@ export default function Overview() {
       value: formatCurrency(kpisData.cc_cards_mn || latestCC?.cards, 'mn'), 
       icon: CreditCard, 
       trend: `${kpisData.cc_yoy > 0 ? '+' : ''}${kpisData.cc_yoy || 7.7}% YoY`, 
-      color: "border-l-navy"
+      color: "border-t-navy"
     },
     { 
       title: "CC Monthly Spends", 
@@ -42,28 +42,28 @@ export default function Overview() {
       icon: CreditCard, 
       trend: `${kpisData.cc_spends_mom > 0 ? '+' : ''}${kpisData.cc_spends_mom || -11.5}% MoM`, 
       positive: (kpisData.cc_spends_mom || -11.5) > 0,
-      color: "border-l-midblue"
+      color: "border-t-midblue"
     },
     { 
       title: "UPI Vol", 
       value: formatCurrency(kpisData.upi_vol_bn || latestUPI?.vol, 'bn'), 
       icon: Activity, 
       trend: `${kpisData.upi_vol_yoy > 0 ? '+' : ''}${kpisData.upi_vol_yoy || 27}% YoY`, 
-      color: "border-l-teal"
+      color: "border-t-teal"
     },
     { 
       title: "UPI Value", 
       value: formatCurrency(kpisData.upi_val_lcr || latestUPI?.value, 'lcr'), 
       icon: Activity, 
       trend: `${kpisData.upi_val_yoy > 0 ? '+' : ''}${kpisData.upi_val_yoy || 22}% YoY`, 
-      color: "border-l-success"
+      color: "border-t-success"
     },
     { 
       title: "Repo Rate", 
       value: formatPercent(kpisData.repo_rate || latestMacro?.repo), 
       icon: Landmark, 
       trend: "Unchanged", 
-      color: "border-l-navy"
+      color: "border-t-navy"
     },
     { 
       title: "System GNPA %", 
@@ -71,21 +71,21 @@ export default function Overview() {
       icon: TrendingUp, 
       trend: "-10bps", 
       positive: true,
-      color: "border-l-midblue"
+      color: "border-t-midblue"
     },
     { 
       title: "Total SCB Credit", 
       value: formatCurrency(kpisData.total_scb_credit_lcr || totalCredit, 'lcr'), 
       icon: Landmark, 
       trend: "+15% YoY", 
-      color: "border-l-teal"
+      color: "border-t-teal"
     },
     { 
       title: "Digital Payments Index", 
       value: kpisData.digital_payments_index?.toString() || "418.7", 
       icon: Activity, 
       trend: "+12.6% YoY", 
-      color: "border-l-success"
+      color: "border-t-success"
     },
   ];
 
