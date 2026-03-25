@@ -13,10 +13,10 @@ export default function MacroRegulatory() {
 
   const customTooltipStyle = {
     backgroundColor: 'hsl(var(--card))',
-    border: '1px solid rgba(255,255,255,0.1)',
+    border: '1px solid hsl(var(--border))',
     borderRadius: '8px',
-    color: '#fff',
-    boxShadow: '0 10px 25px -5px rgba(0,0,0,0.5)'
+    color: 'hsl(var(--foreground))',
+    boxShadow: 'var(--shadow-md)'
   };
 
   const timelineEvents = [
@@ -52,7 +52,7 @@ export default function MacroRegulatory() {
             <CardContent className="h-[400px]">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={data.macro} margin={{ top: 20, right: 20, left: 0, bottom: 10 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.07)" vertical={false} />
                   <XAxis dataKey="qtr" stroke="#666" tick={{ fill: '#888', fontSize: 12 }} />
                   <YAxis stroke="#666" tick={{ fill: '#888', fontSize: 12 }} />
                   <Tooltip contentStyle={customTooltipStyle} />
@@ -86,11 +86,11 @@ export default function MacroRegulatory() {
 
         <div className="lg:col-span-1">
           <Card className="h-full">
-            <CardHeader className="sticky top-0 bg-card/95 backdrop-blur z-10 border-b border-white/5">
+            <CardHeader className="sticky top-0 bg-card/95 backdrop-blur z-10 border-b border-border">
               <CardTitle>Regulatory Timeline</CardTitle>
             </CardHeader>
             <CardContent className="p-6 relative">
-              <div className="absolute left-[39px] top-6 bottom-6 w-0.5 bg-white/10" />
+              <div className="absolute left-[39px] top-6 bottom-6 w-0.5 bg-border" />
               <div className="space-y-8 relative">
                 {timelineEvents.map((event, i) => (
                   <div key={i} className="flex gap-4 items-start group">
@@ -101,7 +101,7 @@ export default function MacroRegulatory() {
                         {event.type === 'rbi' ? <Landmark className="w-5 h-5" /> : <ShieldCheck className="w-5 h-5" />}
                       </div>
                     </div>
-                    <div className="pt-1.5 pb-2 border-b border-white/5 w-full">
+                    <div className="pt-1.5 pb-2 border-b border-border w-full">
                       <div className="flex items-center gap-2 mb-1">
                         <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${
                           event.type === 'rbi' ? 'bg-danger/20 text-red-400' : 'bg-success/20 text-green-400'
@@ -110,7 +110,7 @@ export default function MacroRegulatory() {
                         </span>
                         <span className="text-xs text-muted-foreground font-mono">{event.date}</span>
                       </div>
-                      <p className="text-sm font-medium text-white/90 leading-snug group-hover:text-white transition-colors">{event.label}</p>
+                      <p className="text-sm font-medium text-foreground leading-snug">{event.label}</p>
                     </div>
                   </div>
                 ))}

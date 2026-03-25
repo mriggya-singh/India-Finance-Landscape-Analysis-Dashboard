@@ -12,10 +12,10 @@ export default function SCBAggregate() {
 
   const customTooltipStyle = {
     backgroundColor: 'hsl(var(--card))',
-    border: '1px solid rgba(255,255,255,0.1)',
+    border: '1px solid hsl(var(--border))',
     borderRadius: '8px',
-    color: '#fff',
-    boxShadow: '0 10px 25px -5px rgba(0,0,0,0.5)'
+    color: 'hsl(var(--foreground))',
+    boxShadow: 'var(--shadow-md)'
   };
 
   // Calculate totals
@@ -62,10 +62,10 @@ export default function SCBAggregate() {
           <CardContent className="h-[400px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart layout="vertical" data={data.scb_aggregate} margin={{ top: 20, right: 30, left: 40, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" horizontal={true} vertical={false} />
-                <XAxis type="number" stroke="#666" tick={{ fill: '#888', fontSize: 12 }} />
-                <YAxis type="category" dataKey="group" stroke="#666" tick={{ fill: '#ccc', fontSize: 11 }} width={100} />
-                <Tooltip contentStyle={customTooltipStyle} cursor={{ fill: 'rgba(255,255,255,0.05)' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.07)" horizontal={true} vertical={false} />
+                <XAxis type="number" stroke="#999" tick={{ fill: '#555', fontSize: 12 }} />
+                <YAxis type="category" dataKey="group" stroke="#999" tick={{ fill: '#555', fontSize: 11 }} width={100} />
+                <Tooltip contentStyle={customTooltipStyle} cursor={{ fill: 'rgba(0,0,0,0.04)' }} />
                 <Legend verticalAlign="top" height={36} wrapperStyle={{ fontSize: 12 }} />
                 <Bar dataKey="credit" name="Credit (L Cr)" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
                 <Bar dataKey="deposits" name="Deposits (L Cr)" fill="hsl(var(--teal))" radius={[0, 4, 4, 0]} />
@@ -82,10 +82,10 @@ export default function SCBAggregate() {
           <CardContent className="h-[400px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.scb_aggregate} margin={{ top: 20, right: 10, left: 10, bottom: 40 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-                <XAxis dataKey="group" stroke="#666" tick={{ fill: '#ccc', fontSize: 11 }} angle={-45} textAnchor="end" height={60} />
-                <YAxis stroke="#666" tick={{ fill: '#888', fontSize: 12 }} />
-                <Tooltip contentStyle={customTooltipStyle} cursor={{ fill: 'rgba(255,255,255,0.05)' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.07)" vertical={false} />
+                <XAxis dataKey="group" stroke="#999" tick={{ fill: '#555', fontSize: 11 }} angle={-45} textAnchor="end" height={60} />
+                <YAxis stroke="#999" tick={{ fill: '#555', fontSize: 12 }} />
+                <Tooltip contentStyle={customTooltipStyle} cursor={{ fill: 'rgba(0,0,0,0.04)' }} />
                 <Legend verticalAlign="top" height={36} wrapperStyle={{ fontSize: 12 }} />
                 <Bar dataKey="nim" name="NIM %" fill="hsl(var(--success))" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="roa" name="ROA %" fill="hsl(var(--warning))" radius={[4, 4, 0, 0]} />
@@ -128,7 +128,7 @@ export default function SCBAggregate() {
             filename="Credit_Growth_Trend"
             data={growthTrend} 
             columns={[
-              { header: "Financial Year", cell: row => <span className="font-bold text-white">{row.fy}</span> },
+              { header: "Financial Year", cell: row => <span className="font-bold text-foreground">{row.fy}</span> },
               { header: "System Credit (L Cr)", cell: row => formatCurrency(row.credit, 'none') },
               { header: "System Deposits (L Cr)", cell: row => formatCurrency(row.deposit, 'none') },
               { header: "YoY/CAGR", cell: row => <span className="text-primary font-medium">{row.cagr}</span> }

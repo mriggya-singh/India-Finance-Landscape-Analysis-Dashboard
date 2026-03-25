@@ -12,10 +12,10 @@ export default function UPIPayments() {
 
   const customTooltipStyle = {
     backgroundColor: 'hsl(var(--card))',
-    border: '1px solid rgba(255,255,255,0.1)',
+    border: '1px solid hsl(var(--border))',
     borderRadius: '8px',
-    color: '#fff',
-    boxShadow: '0 10px 25px -5px rgba(0,0,0,0.5)'
+    color: 'hsl(var(--foreground))',
+    boxShadow: 'var(--shadow-md)'
   };
 
   const marketShareData = [
@@ -51,8 +51,8 @@ export default function UPIPayments() {
           <CardContent className="h-[350px]">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={data.upi_monthly} margin={{ top: 10, right: 10, left: 10, bottom: 20 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-                <XAxis dataKey="m" stroke="#666" tick={{ fill: '#888', fontSize: 11 }} angle={-45} textAnchor="end" />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.07)" vertical={false} />
+                <XAxis dataKey="m" stroke="#999" tick={{ fill: '#555', fontSize: 11 }} angle={-45} textAnchor="end" />
                 <YAxis yAxisId="left" stroke="hsl(var(--success))" tick={{ fill: 'hsl(var(--success))', fontSize: 12 }} />
                 <YAxis yAxisId="right" orientation="right" stroke="hsl(var(--primary))" tick={{ fill: 'hsl(var(--primary))', fontSize: 12 }} />
                 <Tooltip contentStyle={customTooltipStyle} />
@@ -91,7 +91,7 @@ export default function UPIPayments() {
             </ResponsiveContainer>
             {/* Center Text */}
             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <span className="text-3xl font-display font-bold text-white">NPCI</span>
+              <span className="text-3xl font-display font-bold text-navy">NPCI</span>
               <span className="text-xs text-muted-foreground">Vol Share</span>
             </div>
           </CardContent>

@@ -17,10 +17,10 @@ export default function CCIndia() {
 
   const customTooltipStyle = {
     backgroundColor: 'hsl(var(--card))',
-    border: '1px solid rgba(255,255,255,0.1)',
+    border: '1px solid hsl(var(--border))',
     borderRadius: '8px',
-    color: '#fff',
-    boxShadow: '0 10px 25px -5px rgba(0,0,0,0.5)'
+    color: 'hsl(var(--foreground))',
+    boxShadow: 'var(--shadow-md)'
   };
 
   return (
@@ -39,8 +39,8 @@ export default function CCIndia() {
           <CardContent className="h-[350px]">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={data.cc_monthly} margin={{ top: 10, right: 10, left: 10, bottom: 20 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-                <XAxis dataKey="m" stroke="#666" tick={{ fill: '#888', fontSize: 11 }} angle={-45} textAnchor="end" />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.07)" vertical={false} />
+                <XAxis dataKey="m" stroke="#999" tick={{ fill: '#555', fontSize: 11 }} angle={-45} textAnchor="end" />
                 <YAxis yAxisId="left" stroke="hsl(var(--primary))" tick={{ fill: 'hsl(var(--primary))', fontSize: 12 }} />
                 <YAxis yAxisId="right" orientation="right" stroke="hsl(var(--warning))" tick={{ fill: 'hsl(var(--warning))', fontSize: 12 }} />
                 <Tooltip contentStyle={customTooltipStyle} />
@@ -70,9 +70,9 @@ export default function CCIndia() {
                     <stop offset="95%" stopColor="hsl(var(--teal))" stopOpacity={0.1}/>
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-                <XAxis dataKey="m" stroke="#666" tick={{ fill: '#888', fontSize: 11 }} angle={-45} textAnchor="end" />
-                <YAxis stroke="#666" tick={{ fill: '#888', fontSize: 12 }} tickFormatter={(v) => `${v/1000}k`} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.07)" vertical={false} />
+                <XAxis dataKey="m" stroke="#999" tick={{ fill: '#555', fontSize: 11 }} angle={-45} textAnchor="end" />
+                <YAxis stroke="#999" tick={{ fill: '#555', fontSize: 12 }} tickFormatter={(v) => `${v/1000}k`} />
                 <Tooltip contentStyle={customTooltipStyle} />
                 <Legend verticalAlign="top" height={36} />
                 <Area type="monotone" dataKey="pos" name="PoS Spends (Cr)" stackId="1" stroke="hsl(var(--primary))" fill="url(#colorPos)" />
@@ -117,7 +117,7 @@ export default function CCIndia() {
               { header: "Bank", cell: row => (
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full" style={{ backgroundColor: row.color }} />
-                  <span className="font-medium text-white">{row.name}</span>
+                  <span className="font-medium text-foreground">{row.name}</span>
                 </div>
               ) },
               { header: "Tier", accessorKey: "tier" },

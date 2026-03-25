@@ -39,7 +39,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <>
       <div className="p-6 flex flex-col gap-2 border-b border-sidebar-border">
         <div className="flex items-center gap-3">
-          <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Falcon" className="w-8 h-8 object-contain rounded-md bg-white p-0.5" />
+          <img src={`${import.meta.env.BASE_URL}images/falcon_logo.jpeg`} alt="Falcon" className="w-8 h-8 object-contain rounded-md" />
           <div>
             <h2 className="font-display font-bold text-lg leading-none tracking-wide text-white">FALCON</h2>
             <p className="text-[10px] text-teal uppercase tracking-widest mt-1 font-semibold">Intelligence</p>

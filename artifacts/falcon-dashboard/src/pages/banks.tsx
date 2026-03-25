@@ -17,10 +17,10 @@ export default function Banks() {
 
   const customTooltipStyle = {
     backgroundColor: 'hsl(var(--card))',
-    border: '1px solid rgba(255,255,255,0.1)',
+    border: '1px solid hsl(var(--border))',
     borderRadius: '8px',
-    color: '#fff',
-    boxShadow: '0 10px 25px -5px rgba(0,0,0,0.5)'
+    color: 'hsl(var(--foreground))',
+    boxShadow: 'var(--shadow-md)'
   };
 
   const CustomTooltip = ({ active, payload }: any) => {
@@ -28,10 +28,10 @@ export default function Banks() {
       const data = payload[0].payload;
       return (
         <div style={customTooltipStyle} className="p-3">
-          <p className="font-bold text-white border-b border-white/10 pb-1 mb-2">{data.name}</p>
-          <p className="text-sm text-muted-foreground">Cards: <span className="text-white">{formatCurrency(data.cards, 'mn')}</span></p>
+          <p className="font-bold text-foreground border-b border-border pb-1 mb-2">{data.name}</p>
+          <p className="text-sm text-muted-foreground">Cards: <span className="text-foreground font-medium">{formatCurrency(data.cards, 'mn')}</span></p>
           <p className="text-sm text-muted-foreground">GNPA: <span className={data.npa > 5.5 ? 'text-danger' : data.npa > 3.5 ? 'text-warning' : 'text-success'}>{formatPercent(data.npa)}</span></p>
-          <p className="text-sm text-muted-foreground">Spend Share: <span className="text-white">{formatPercent(data.spendShare)}</span></p>
+          <p className="text-sm text-muted-foreground">Spend Share: <span className="text-foreground font-medium">{formatPercent(data.spendShare)}</span></p>
         </div>
       );
     }
@@ -53,7 +53,7 @@ export default function Banks() {
         <CardContent className="h-[500px]">
           <ResponsiveContainer width="100%" height="100%">
             <ScatterChart margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.07)" />
               <XAxis type="number" dataKey="cards" name="Cards in Force (Mn)" stroke="#666" tick={{ fill: '#888', fontSize: 12 }}>
                 <text x="50%" y="15" textAnchor="middle" fill="#888" fontSize={12} dy={20}>Cards in Force (Mn)</text>
               </XAxis>
@@ -84,7 +84,7 @@ export default function Banks() {
               { header: "Bank", cell: row => (
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full" style={{ backgroundColor: row.color }} />
-                  <span className="font-medium text-white">{row.name}</span>
+                  <span className="font-medium text-foreground">{row.name}</span>
                 </div>
               ) },
               { header: "Tier", accessorKey: "tier" },
