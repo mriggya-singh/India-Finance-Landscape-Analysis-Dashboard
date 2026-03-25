@@ -34,10 +34,12 @@ router.get("/data", (_req, res) => {
   const banks        = loadJson("banks.json",         []);
   const sfb_banking  = loadJson("sfb_banking.json",   []);
   const scb_aggregate= loadJson("scb_aggregate.json", []);
+  const scb_full     = loadJson("scb_full.json",      []);
+  const nbfc         = loadJson("nbfc.json",           []);
   const macro        = loadJson("macro.json",         []);
   const meta         = loadJson("meta.json",          {});
 
-  res.json({ cc_monthly, upi_monthly, banks, sfb_banking, scb_aggregate, macro, meta });
+  res.json({ cc_monthly, upi_monthly, banks, sfb_banking, scb_aggregate, scb_full, nbfc, macro, meta });
 });
 
 router.get("/status", (_req, res) => {

@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   LayoutDashboard, CreditCard, Smartphone, Building2, 
-  Landmark, Activity, Globe, Menu, X, RefreshCw
+  Landmark, Activity, Globe, Menu, X, RefreshCw, Briefcase, List
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useGetDashboardData, useTriggerRefresh } from "@workspace/api-client-react";
@@ -14,7 +14,9 @@ const NAV_ITEMS = [
   { path: "/upi", label: "UPI & Payments", icon: Smartphone },
   { path: "/banks", label: "Banks (CC)", icon: Building2 },
   { path: "/sfb", label: "SFB Metrics", icon: Landmark },
+  { path: "/nbfc", label: "NBFC Watch", icon: Briefcase },
   { path: "/scb", label: "SCB Aggregate", icon: Activity },
+  { path: "/scb-full", label: "SCB Universe", icon: List },
   { path: "/macro", label: "Macro & Regulatory", icon: Globe },
 ];
 

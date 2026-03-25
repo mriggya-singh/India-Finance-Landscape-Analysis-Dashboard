@@ -11,6 +11,8 @@ import UPIPayments from "@/pages/upi-payments";
 import Banks from "@/pages/banks";
 import SFBMetrics from "@/pages/sfb-metrics";
 import SCBAggregate from "@/pages/scb-aggregate";
+import SCBFull from "@/pages/scb-full";
+import NBFCWatch from "@/pages/nbfc-watch";
 import MacroRegulatory from "@/pages/macro-regulatory";
 import NotFound from "@/pages/not-found";
 
@@ -33,6 +35,8 @@ function Router() {
         <Route path="/banks" component={Banks} />
         <Route path="/sfb" component={SFBMetrics} />
         <Route path="/scb" component={SCBAggregate} />
+        <Route path="/scb-full" component={SCBFull} />
+        <Route path="/nbfc" component={NBFCWatch} />
         <Route path="/macro" component={MacroRegulatory} />
         <Route component={NotFound} />
       </Switch>
