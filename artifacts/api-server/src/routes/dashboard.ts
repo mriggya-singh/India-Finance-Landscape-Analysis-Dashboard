@@ -1,32 +1,41 @@
 import { Router, type IRouter } from "express";
 import { readFileSync } from "fs";
 import { resolve } from "path";
+import { fileURLToPath } from "url";
+import { dirname } from "path";
 
-// DATA_DIR: resolve relative to the CWD (the artifact root during dev & production)
-// In dev: CWD is /home/runner/workspace/artifacts/api-server
-// In prod: binary is started from the same directory
-const DATA_DIR = resolve(process.cwd(), "data");
+// DATA_DIR: resolve relative to this file's location so it works regardless of cwd.
+// In dev:  __filename → .../artifacts/api-server/src/routes/dashboard.ts  → ../../data
+// In prod: __filename → .../artifacts/api-server/dist/index.mjs           → ../data
+// We detect which level we're at by checking whether the path contains "/dist/".
+const _thisFile = fileURLToPath(import.meta.url);
+const _thisDir  = dirname(_thisFile);
+const DATA_DIR  = _thisDir.includes("/dist")
+  ? resolve(_thisDir, "..", "data")        // prod: dist/ → ../data
+  : resolve(_thisDir, "..", "..", "data"); // dev: src/routes/ → ../../data
+
 const DASH_TOKEN = process.env["DASH_TOKEN"] ?? "dev-token";
 
-function loadJson(filename: string): unknown {
+function loadJson(filename: string, fallback: unknown = null): unknown {
   try {
     const raw = readFileSync(resolve(DATA_DIR, filename), "utf-8");
     return JSON.parse(raw);
-  } catch {
-    return null;
+  } catch (err) {
+    console.error(`[dashboard] Failed to load ${filename} from ${DATA_DIR}:`, (err as Error).message);
+    return fallback;
   }
 }
 
 const router: IRouter = Router();
 
 router.get("/data", (_req, res) => {
-  const cc_monthly = loadJson("cc_monthly.json");
-  const upi_monthly = loadJson("upi_monthly.json");
-  const banks = loadJson("banks.json");
-  const sfb_banking = loadJson("sfb_banking.json");
-  const scb_aggregate = loadJson("scb_aggregate.json");
-  const macro = loadJson("macro.json");
-  const meta = loadJson("meta.json");
+  const cc_monthly   = loadJson("cc_monthly.json",   []);
+  const upi_monthly  = loadJson("upi_monthly.json",  []);
+  const banks        = loadJson("banks.json",         []);
+  const sfb_banking  = loadJson("sfb_banking.json",   []);
+  const scb_aggregate= loadJson("scb_aggregate.json", []);
+  const macro        = loadJson("macro.json",         []);
+  const meta         = loadJson("meta.json",          {});
 
   res.json({ cc_monthly, upi_monthly, banks, sfb_banking, scb_aggregate, macro, meta });
 });
