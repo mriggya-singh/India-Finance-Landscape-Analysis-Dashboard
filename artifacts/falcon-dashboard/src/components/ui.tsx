@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
-import { Download, ChevronsUpDown } from "lucide-react";
+import { Download, ChevronsUpDown, Search } from "lucide-react";
 import { exportToCSV } from "@/lib/utils";
 import {
   Table,
@@ -148,10 +148,34 @@ export function DataTable<T extends Record<string, any>>({
 }: { 
   columns: ColumnDef<T>[], data: T[], filename?: string, className?: string 
 }) {
+  const [query, setQuery] = React.useState("");
+
+  const firstKey = columns[0]?.accessorKey;
+  const searchLabel = columns[0]?.header ?? "Search";
+
+  const filtered = React.useMemo(() => {
+    if (!query.trim() || !firstKey) return data;
+    const q = query.toLowerCase();
+    return data.filter(row => {
+      const val = row[firstKey as keyof T];
+      return String(val ?? "").toLowerCase().includes(q);
+    });
+  }, [data, query, firstKey]);
+
   return (
-    <div className={cn("w-full space-y-4", className)}>
-      <div className="flex justify-end">
-        <Button variant="outline" size="sm" onClick={() => exportToCSV(data, filename)} className="text-xs">
+    <div className={cn("w-full space-y-3", className)}>
+      <div className="flex items-center justify-between gap-3">
+        <div className="relative flex-1 max-w-xs">
+          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground pointer-events-none" />
+          <input
+            type="text"
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            placeholder={`Search by ${searchLabel}…`}
+            className="w-full h-9 pl-8 pr-3 text-sm rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
+          />
+        </div>
+        <Button variant="outline" size="sm" onClick={() => exportToCSV(data, filename)} className="text-xs shrink-0">
           <Download className="w-3.5 h-3.5 mr-2" />
           CSV
         </Button>
@@ -170,14 +194,14 @@ export function DataTable<T extends Record<string, any>>({
           </TableRow>
         </TableHeader>
         <TableBody>
-          {data.length === 0 ? (
+          {filtered.length === 0 ? (
             <TableRow>
               <TableCell colSpan={columns.length} className="py-8 text-center text-muted-foreground">
-                No data available
+                {query ? `No results for "${query}"` : "No data available"}
               </TableCell>
             </TableRow>
           ) : (
-            data.map((row, i) => (
+            filtered.map((row, i) => (
               <TableRow key={i}>
                 {columns.map((col, j) => (
                   <TableCell key={j} className={cn("whitespace-nowrap", col.className)}>
