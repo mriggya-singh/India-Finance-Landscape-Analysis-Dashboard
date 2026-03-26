@@ -1,0 +1,410 @@
+# Replit Prompt — News Tab + Bank-Level News Section
+
+Add two things:
+1. A **"📰 Market News"** tab in the sidebar navigation (after "Macro & Regulatory")
+2. A **"Latest News"** section at the bottom of each bank landing page (starting with HDFC Bank)
+
+Both pull from the same backend news engine. Auto-refreshes every 6 hours.
+
+---
+
+## Backend — News Fetcher (`news_fetcher.py`)
+
+### Python Dependencies to Add
+```
+feedparser==6.0.11
+python-dateutil==2.9.0
+```
+
+### RSS Feed Sources
+
+Fetch from ALL of the following RSS feeds. Store the raw combined feed in `/data/news_raw.json`, then filter and categorize into `/data/news.json`.
+
+```python
+RSS_FEEDS = [
+    # Economic Times — Banking & Finance
+    {
+        "source": "Economic Times",
+        "url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/rssfeeds/13358259.cms",
+        "category": "Banking"
+    },
+    # Economic Times — Markets
+    {
+        "source": "Economic Times",
+        "url": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
+        "category": "Markets"
+    },
+    # Economic Times — Fintech
+    {
+        "source": "Economic Times",
+        "url": "https://economictimes.indiatimes.com/tech/funding/rssfeeds/78570561.cms",
+        "category": "Fintech"
+    },
+    # Business Standard — Finance
+    {
+        "source": "Business Standard",
+        "url": "https://www.business-standard.com/rss/finance-103.rss",
+        "category": "Finance"
+    },
+    # Business Standard — Banking
+    {
+        "source": "Business Standard",
+        "url": "https://www.business-standard.com/rss/banking-104.rss",
+        "category": "Banking"
+    },
+    # Financial Express — Economy & Finance
+    {
+        "source": "Financial Express",
+        "url": "https://www.financialexpress.com/feed/",
+        "category": "Finance"
+    },
+    # Financial Express — Banking & Finance
+    {
+        "source": "Financial Express",
+        "url": "https://www.financialexpress.com/industry/banking-finance/feed/",
+        "category": "Banking"
+    },
+    # Mint — Money & Finance
+    {
+        "source": "Mint",
+        "url": "https://www.livemint.com/rss/money",
+        "category": "Finance"
+    },
+    # Mint — Companies
+    {
+        "source": "Mint",
+        "url": "https://www.livemint.com/rss/companies",
+        "category": "Corporate"
+    },
+    # CNBC TV18 — Business
+    {
+        "source": "CNBC TV18",
+        "url": "https://www.cnbctv18.com/commonfeeds/v1/cne/rss/business.xml",
+        "category": "Business"
+    },
+    # BQ Prime (Bloomberg Quint India)
+    {
+        "source": "BQ Prime",
+        "url": "https://www.bqprime.com/rss/feeds",
+        "category": "Finance"
+    },
+    # RBI Press Releases (official regulatory feed)
+    {
+        "source": "RBI",
+        "url": "https://www.rbi.org.in/rss/rss.aspx",
+        "category": "Regulation"
+    },
+    # NSE — Company Announcements (for listed banks)
+    {
+        "source": "NSE",
+        "url": "https://www.nseindia.com/api/rss-feed?type=corporate",
+        "category": "Announcements"
+    },
+]
+```
+
+### Keyword Filters
+
+```python
+# Articles MUST contain at least one keyword from this list to be included
+RELEVANCE_KEYWORDS = [
+    # Payments & Digital
+    "UPI", "NPCI", "credit card", "debit card", "payments", "digital payment",
+    "payment gateway", "POS terminal", "merchant payment", "fintech",
+    "mobile banking", "internet banking", "digital banking",
+    # Banking & NBFC
+    "RBI", "repo rate", "GNPA", "NPA", "NIM", "CRAR", "co-lending",
+    "NBFC", "SFB", "small finance bank", "credit growth",
+    "bank licence", "banking regulation", "monetary policy",
+    # Specific banks on dashboard
+    "HDFC Bank", "ICICI Bank", "Axis Bank", "SBI Cards", "Kotak Mahindra",
+    "IndusInd Bank", "RBL Bank", "Yes Bank", "IDFC FIRST", "AU Small Finance",
+    "Federal Bank", "Bank of Baroda", "Punjab National Bank", "Canara Bank",
+    # Lending & Credit
+    "embedded finance", "account aggregator", "open banking", "API banking",
+    "credit line", "prepaid card", "buy now pay later", "BNPL",
+    "co-origination", "loan origination", "digital lending",
+    # Falcon-relevant
+    "banking-as-a-service", "BaaS", "banking infrastructure",
+    "FASTag", "IMPS", "NEFT", "RTGS", "NACH", "e-NACH",
+    "payment aggregator", "payment license", "fintech regulation",
+    "Paytm", "PhonePe", "Razorpay", "BillDesk", "Cashfree",
+]
+
+# Articles tagged as "HDFC News" if they contain any of these
+HDFC_KEYWORDS = [
+    "HDFC Bank", "HDFC", "PayZapp", "SmartHub", "HDFC credit card",
+    "HDFC home loan", "HDFC merger", "Sashidhar Jagdishan"
+]
+
+# Map keywords to category tags shown on the news card
+CATEGORY_TAGS = {
+    "UPI|NPCI|digital payment|payment gateway|POS|merchant payment": "Payments",
+    "RBI|repo rate|monetary policy|bank licence|banking regulation": "Regulation",
+    "credit card|debit card|prepaid card": "Cards",
+    "fintech|BNPL|embedded finance|co-lending|digital lending|BaaS": "Fintech",
+    "NPA|GNPA|NIM|CRAR|credit growth|NBFC": "Banking",
+    "HDFC|ICICI|Axis|Kotak|IndusInd|RBL|Yes Bank|IDFC|AU SFB|Federal|Baroda|PNB|Canara": "Bank News",
+}
+```
+
+### Feed Parsing Logic
+
+```python
+import feedparser
+import json
+import hashlib
+from datetime import datetime, timezone
+from dateutil import parser as dateparser
+
+def fetch_all_news():
+    all_articles = []
+    seen_hashes = set()
+
+    for feed_cfg in RSS_FEEDS:
+        try:
+            feed = feedparser.parse(feed_cfg["url"])
+            for entry in feed.entries[:20]:  # max 20 per feed
+                title = entry.get("title", "").strip()
+                link  = entry.get("link", "").strip()
+                summary = entry.get("summary", entry.get("description", "")).strip()
+                # Strip HTML tags from summary
+                summary = re.sub('<[^<]+?>', '', summary)[:300]
+                published = entry.get("published", entry.get("updated", ""))
+                try:
+                    pub_dt = dateparser.parse(published)
+                    pub_str = pub_dt.strftime("%d %b %Y, %I:%M %p")
+                    pub_ts  = pub_dt.timestamp()
+                except:
+                    pub_str = "Recent"
+                    pub_ts  = datetime.now().timestamp()
+
+                # Relevance filter
+                text_to_check = (title + " " + summary).lower()
+                is_relevant = any(kw.lower() in text_to_check for kw in RELEVANCE_KEYWORDS)
+                if not is_relevant:
+                    continue
+
+                # Deduplicate by title hash
+                title_hash = hashlib.md5(title.encode()).hexdigest()
+                if title_hash in seen_hashes:
+                    continue
+                seen_hashes.add(title_hash)
+
+                # Assign category tag
+                tag = "General"
+                for pattern, label in CATEGORY_TAGS.items():
+                    if any(kw.lower() in text_to_check for kw in pattern.split("|")):
+                        tag = label
+                        break
+
+                # Check if HDFC-specific
+                is_hdfc = any(kw.lower() in text_to_check for kw in HDFC_KEYWORDS)
+
+                all_articles.append({
+                    "id": title_hash,
+                    "title": title,
+                    "source": feed_cfg["source"],
+                    "link": link,
+                    "summary": summary,
+                    "published": pub_str,
+                    "timestamp": pub_ts,
+                    "category": tag,
+                    "feed_category": feed_cfg["category"],
+                    "bank_tags": ["HDFC Bank"] if is_hdfc else [],
+                })
+        except Exception as e:
+            print(f"[news] Failed {feed_cfg['source']}: {e}")
+            continue
+
+    # Sort by timestamp descending (newest first)
+    all_articles.sort(key=lambda x: x["timestamp"], reverse=True)
+
+    # Keep max 100 articles total
+    all_articles = all_articles[:100]
+
+    # Write to data/news.json
+    with open("data/news.json", "w") as f:
+        json.dump({
+            "articles": all_articles,
+            "last_fetched": datetime.now(timezone.utc).isoformat(),
+            "total": len(all_articles)
+        }, f, indent=2)
+
+    print(f"[news] Saved {len(all_articles)} relevant articles")
+    return all_articles
+```
+
+### Schedule in APScheduler
+
+Add to `app.py` — fetch news every **6 hours**:
+```python
+scheduler.add_job(fetch_all_news, 'interval', hours=6, id='news_refresh')
+```
+
+Also run once on startup:
+```python
+fetch_all_news()  # seed news.json on first boot
+```
+
+---
+
+## API Routes to Add
+
+```
+GET /api/news              → returns all news (max 100 articles, sorted newest first)
+GET /api/news?tag=Payments → filter by category tag
+GET /api/news?bank=hdfc-bank → filter articles tagged with that bank
+GET /api/news?limit=10     → limit results
+GET /trigger-news-update   → manual refresh, returns {"status": "ok", "fetched": N}
+```
+
+`/api/news` response format:
+```json
+{
+  "articles": [
+    {
+      "id": "abc123",
+      "title": "RBI cuts repo rate by 25bps to 5.25%",
+      "source": "Economic Times",
+      "link": "https://economictimes.indiatimes.com/...",
+      "summary": "The Reserve Bank of India's Monetary Policy Committee...",
+      "published": "06 Feb 2026, 11:30 AM",
+      "category": "Regulation",
+      "bank_tags": []
+    }
+  ],
+  "last_fetched": "2026-03-25T10:00:00Z",
+  "total": 87
+}
+```
+
+---
+
+## UPDATE 1 — "📰 Market News" Sidebar Tab
+
+### Add to Navigation
+Add **"📰 Market News"** as the 10th item in the sidebar, after "Macro & Regulatory". Route: `/news`
+
+### Page Layout (`/news`)
+
+**Top row:** Last updated timestamp + "Refresh" button (triggers `/trigger-news-update`)
+
+**Filter pills row** (single-select, defaults to "All"):
+`[All] [Regulation] [Payments] [Cards] [Fintech] [Banking] [Bank News]`
+
+**Source filter checkboxes** (collapsible):
+`[✓] ET  [✓] Business Standard  [✓] Financial Express  [✓] Mint  [✓] CNBC TV18  [✓] BQ Prime  [✓] RBI  [✓] NSE`
+
+**News Feed** — vertical card list, responsive 2-column on desktop, 1-column on mobile.
+
+### News Card Design
+
+Each card:
+```
+┌─────────────────────────────────────────────────┐
+│  [REGULATION]           Economic Times  2h ago   │
+│                                                   │
+│  RBI cuts repo rate by 25bps to 5.25%            │
+│  ─────────────────────────────────────────────   │
+│  The Reserve Bank of India's MPC unanimously     │
+│  voted to reduce the repo rate, citing...        │
+│                                                   │
+│  [Read full article →]                           │
+└─────────────────────────────────────────────────┘
+```
+
+Styling:
+- Card background: `#1C1C26`
+- Category pill: coloured badge — Regulation=`#7C3AED` (purple), Payments=`#3B5FE6` (blue), Cards=`#F59E0B` (amber), Fintech=`#34D399` (green), Banking=`#64748B` (gray), Bank News=`#EC4899` (pink)
+- Source + timestamp: small, `#71717A` muted text
+- Title: 16px, `#F4F4F5`, font-weight 600, max 2 lines with ellipsis
+- Summary: 13px, `#A1A1AA`, max 3 lines
+- "Read full article →" link: `#3B5FE6`, opens in new tab (`target="_blank" rel="noopener"`)
+- Hover: subtle border glow `border: 1px solid rgba(59,95,230,0.4)`
+- Card radius: 12px
+
+**"No articles found" state:**
+Show a centered message: *"No articles matched the selected filters. Try broadening your search or check back in a few hours."*
+
+**Loading state:**
+Show 6 skeleton placeholder cards while fetching.
+
+**Pagination:**
+Show 20 articles per page, "Load more" button at bottom (not infinite scroll — CEO users prefer explicit control).
+
+---
+
+## UPDATE 2 — News Section on HDFC Bank Landing Page
+
+Add a **"Latest News"** section at the bottom of the HDFC Bank landing page (`/bank/hdfc-bank`), after Section 9 (Key Ratios Summary Table).
+
+### Section Header
+```
+📰 Latest News — HDFC Bank
+Source: Economic Times · Business Standard · Mint · RBI Releases
+[View all HDFC news →]  (links to /news?bank=hdfc-bank)
+```
+
+### Layout
+Show the **5 most recent articles** tagged with `bank_tags: ["HDFC Bank"]`, in a horizontal scroll row on desktop, vertical stack on mobile.
+
+Use the same news card design as the main news tab, but compact version:
+- No summary text (title + source + timestamp + "Read →" link only)
+- Card width: ~280px horizontal on desktop
+- If fewer than 5 HDFC-tagged articles, fill remaining slots with top Regulation or Payments articles
+
+### Refresh Behaviour
+- News section on bank page re-fetches from `/api/news?bank=hdfc-bank&limit=5` on page load
+- Does NOT trigger a fresh RSS pull — reads from cached `news.json` (updated every 6 hours by scheduler)
+- Show "Updated X hours ago" timestamp from `news.last_fetched`
+
+---
+
+## UPDATE 3 — News Section on All Future Bank Pages
+
+When you build landing pages for other banks, follow the same pattern:
+
+| Bank | `bank_tags` filter keyword |
+|------|--------------------------|
+| HDFC Bank | "HDFC Bank", "HDFC" |
+| ICICI Bank | "ICICI Bank", "ICICI" |
+| Axis Bank | "Axis Bank" |
+| SBI Cards | "SBI Cards", "SBI Card" |
+| Kotak Mahindra | "Kotak Mahindra", "Kotak Bank" |
+| IndusInd Bank | "IndusInd Bank", "IndusInd" |
+| RBL Bank | "RBL Bank" |
+| Yes Bank | "Yes Bank" |
+| IDFC FIRST | "IDFC FIRST", "IDFC First Bank" |
+| AU SFB | "AU Small Finance", "AU Bank" |
+| Federal Bank | "Federal Bank" |
+| Bank of Baroda | "Bank of Baroda", "BoB" |
+| Punjab National Bank | "Punjab National Bank", "PNB" |
+| Canara Bank | "Canara Bank" |
+| Bajaj Finance | "Bajaj Finance" |
+
+Add these keyword lists to `BANK_KEYWORDS` dict in `news_fetcher.py` and update the fetcher to tag articles with any matching bank.
+
+---
+
+## Notes & Guardrails
+
+1. **Always open news links in a new tab** (`target="_blank" rel="noopener noreferrer"`). Never navigate away from the dashboard.
+
+2. **NSE feed note:** NSE's corporate announcements API may require session headers. If it returns a non-XML response, skip it gracefully and log the error — do not crash.
+
+3. **RBI feed note:** RBI's RSS is plain text, not always well-formed XML. Use `feedparser`'s bozo-exception tolerance and always wrap in try/except.
+
+4. **FT (Financial Times):** FT does not offer a free public RSS feed. Do NOT attempt to scrape FT's website. If the user wants FT news, they will need to provide an FT API key separately — add a placeholder in the config for `FT_API_KEY = ""` with a comment explaining this.
+
+5. **Summary truncation:** Strip all HTML tags from feed summaries. Limit to 300 characters. Do not show raw HTML in cards.
+
+6. **Article age:** Show relative time ("2h ago", "1d ago") for articles under 7 days. Show full date for older articles.
+
+7. **Deduplication:** If the same story appears across multiple sources (ET + BS covering the same RBI press release), show only the first occurrence (by timestamp). Hash on article title after lowercasing and stripping punctuation.
+
+8. **Empty state resilience:** If ALL RSS feeds fail (network issue on Replit), show the last successfully cached `news.json` with a banner: *"Live feed unavailable. Showing cached news from [timestamp]."*
+
+9. **Privacy:** Do NOT proxy or cache article content. Only cache titles, summaries, and links. Full articles always load from the original source in a new browser tab.
+
+10. **Falcon-specific tag:** Add one extra category tag `"Falcon-Relevant"` for articles containing: `"co-lending", "banking-as-a-service", "BaaS", "embedded finance", "payment infrastructure", "payment license", "fintech B2B", "credit line on UPI"`. Show these with a gold `#F59E0B` badge. This helps the CEO quickly spot news directly relevant to Falcon's business.

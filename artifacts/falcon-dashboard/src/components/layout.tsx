@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   LayoutDashboard, CreditCard, Smartphone, Building2, 
-  Landmark, Activity, Globe, Menu, X, RefreshCw, Briefcase, List, Wallet, TrendingUp
+  Landmark, Activity, Globe, Menu, X, RefreshCw, Briefcase, List, Wallet, TrendingUp, Newspaper
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useGetDashboardData, useTriggerRefresh } from "@workspace/api-client-react";
@@ -20,6 +20,7 @@ const NAV_ITEMS = [
   { path: "/dc-ppi", label: "DC & PPI", icon: Wallet },
   { path: "/macro", label: "Macro & Regulatory", icon: Globe },
   { path: "/macro-tailwinds", label: "Macro Tailwinds", icon: TrendingUp },
+  { path: "/news", label: "Market News", icon: Newspaper },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {

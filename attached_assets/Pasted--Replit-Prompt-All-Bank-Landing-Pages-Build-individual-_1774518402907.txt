@@ -1,0 +1,1426 @@
+# Replit Prompt — All Bank Landing Pages
+
+Build individual landing pages for every bank on the dashboard, using the same 9-section layout as the HDFC Bank page. Each page lives at `/bank/[slug]` and is clickable from the Banks (CC) table, SFB Metrics table, NBFC Watch table, and SCB Universe table.
+
+---
+
+## Page Template (same for all banks)
+
+Identical 9-section layout as HDFC Bank page:
+1. At a Glance — 6 KPI tiles
+2. Balance Sheet
+3. Asset Quality
+4. Profitability
+5. Capital Adequacy
+6. Credit Cards *(only show for banks with a CC book — hide section entirely if cc_book: false)*
+7. Loan Book Breakdown
+8. Digital & Payments *(fintech-relevant metrics)*
+9. Key Ratios Comparison Table *(bank vs peer group avg vs system avg)*
+10. Latest News *(bottom, pulls from `/api/news?bank=[slug]`)*
+
+For **SBI Cards**: Replace sections 2, 3, 7 with CC-specific equivalents since it is a pure-play credit card company, not a full bank. Show receivables instead of advances, credit costs instead of NIM spread, market share instead of CASA.
+
+For **NBFCs** (Bajaj Finance, Shriram, etc.): Replace "Deposits" with "Borrowings", hide CASA and CRAR sections, show AUM instead of Gross Advances, show Capital Adequacy (Tier 1) instead of CRAR.
+
+For **SFBs**: All sections apply. Section 6 (Credit Cards) should only appear for AU SFB.
+
+---
+
+## Routing
+
+```
+/bank/hdfc-bank          → HDFC Bank (already built)
+/bank/sbi-cards          → SBI Cards
+/bank/icici-bank         → ICICI Bank
+/bank/axis-bank          → Axis Bank
+/bank/kotak-bank         → Kotak Mahindra Bank
+/bank/indusind-bank      → IndusInd Bank
+/bank/rbl-bank           → RBL Bank
+/bank/yes-bank           → Yes Bank
+/bank/idfc-first         → IDFC FIRST Bank
+/bank/au-sfb             → AU Small Finance Bank (Universal)
+/bank/equitas-sfb        → Equitas Small Finance Bank
+/bank/ujjivan-sfb        → Ujjivan Small Finance Bank
+/bank/jana-sfb           → Jana Small Finance Bank
+/bank/esaf-sfb           → ESAF Small Finance Bank
+/bank/suryoday-sfb       → Suryoday Small Finance Bank
+/bank/federal-bank       → Federal Bank
+/bank/bandhan-bank       → Bandhan Bank
+/bank/sbi                → State Bank of India
+/bank/bob                → Bank of Baroda
+/bank/pnb                → Punjab National Bank
+/bank/canara-bank        → Canara Bank
+/bank/union-bank         → Union Bank of India
+/bank/indian-bank        → Indian Bank
+/bank/bank-of-india      → Bank of India
+/bank/bajaj-finance      → Bajaj Finance
+/bank/shriram-finance    → Shriram Finance
+/bank/cholamandalam      → Cholamandalam Investment & Finance
+/bank/muthoot-finance    → Muthoot Finance
+/bank/mahindra-finance   → Mahindra Finance
+```
+
+Make every bank name in every table on the dashboard a hyperlink. Clicking opens the landing page for that bank.
+
+---
+
+## Seed Data — `/data/bank_profiles.json`
+
+Store all bank profile data in a single JSON file. Each entry is keyed by slug. All figures are Q3FY26 (Oct–Dec 2025) actuals unless marked E (estimate).
+
+```json
+{
+  "sbi-cards": {
+    "name": "SBI Cards & Payment Services",
+    "type": "CC Company",
+    "slug": "sbi-cards",
+    "as_of": "Q3FY26",
+    "founded": 1998,
+    "hq": "Gurugram",
+    "note": "Pure-play credit card company — listed on NSE/BSE. Not a bank. Promoted by State Bank of India (69% stake).",
+    "kpis": {
+      "cards_in_force_mn": 19.5,
+      "cc_outstanding_cr": 49000,
+      "gnpa_pct": 3.24,
+      "pat_cr": 383,
+      "roa_pct": 4.2,
+      "capital_adequacy_pct": 19.8
+    },
+    "cc_book": {
+      "cards_mn": 19.5,
+      "market_share_pct": 17.6,
+      "spend_share_pct": 17.6,
+      "monthly_spends_cr": 31200,
+      "outstanding_cr": 49000,
+      "gnpa_pct": 3.24,
+      "nnpa_pct": 1.16,
+      "pcr_pct": 64,
+      "spend_per_card_rs": 14200,
+      "cards_yoy_growth_pct": 3.2,
+      "revolver_rate_pct": 38,
+      "key_products": ["SimplySAVE", "SimplyCLICK", "Cashback", "ELITE", "PRIME"],
+      "co_brand_partners": ["BPCL", "Apollo", "Etihad", "Yatra", "OLA Money"]
+    },
+    "profitability": {
+      "total_revenue_cr": 4482,
+      "nim_implied_pct": 11.5,
+      "credit_cost_pct": 8.2,
+      "cost_to_income_pct": 54,
+      "pat_cr": 383,
+      "roa_pct": 4.2,
+      "roe_pct": 18.0
+    },
+    "digital": {
+      "digital_sourcing_pct": 72,
+      "mobile_app_users_mn": 12,
+      "emi_share_of_spends_pct": 31,
+      "co_brand_cards_pct": 22
+    },
+    "news_keywords": ["SBI Cards", "SBI Card"]
+  },
+
+  "icici-bank": {
+    "name": "ICICI Bank",
+    "type": "Private Bank",
+    "slug": "icici-bank",
+    "as_of": "Q3FY26",
+    "founded": 1994,
+    "hq": "Mumbai",
+    "cc_book": true,
+    "kpis": {
+      "gross_advances_cr": 1404000,
+      "deposits_cr": 1705000,
+      "pat_cr": 11792,
+      "gnpa_pct": 1.96,
+      "crar_pct": 17.2,
+      "nim_pct": 4.25
+    },
+    "balance_sheet": {
+      "total_assets_cr": 2800000,
+      "gross_advances_cr": 1404000,
+      "net_advances_cr": 1365000,
+      "deposits_cr": 1705000,
+      "casa_deposits_cr": 690000,
+      "savings_cr": 497000,
+      "current_cr": 193000,
+      "term_deposits_cr": 1015000,
+      "casa_ratio_pct": 40.5,
+      "net_worth_cr": 232000,
+      "borrowings_cr": 245000,
+      "credit_deposit_ratio_pct": 82.3
+    },
+    "asset_quality": {
+      "gnpa_cr": 27518,
+      "gnpa_pct": 1.96,
+      "nnpa_cr": 5733,
+      "nnpa_pct": 0.42,
+      "pcr_pct": 78.4,
+      "slippage_ratio_pct": 1.8,
+      "credit_cost_pct": 0.38
+    },
+    "profitability": {
+      "nii_cr": 20371,
+      "nim_pct": 4.25,
+      "other_income_cr": 7023,
+      "fee_income_cr": 5500,
+      "operating_expenses_cr": 12200,
+      "cost_to_income_pct": 44.5,
+      "ppop_cr": 15194,
+      "provisions_cr": 1227,
+      "pat_cr": 11792,
+      "roa_pct": 2.35,
+      "roe_pct": 18.0,
+      "yield_on_advances_pct": 10.2,
+      "cost_of_deposits_pct": 4.8,
+      "cost_of_funds_pct": 5.1
+    },
+    "capital": {
+      "crar_pct": 17.2,
+      "tier1_pct": 15.3,
+      "cet1_pct": 15.3,
+      "tier2_pct": 1.9
+    },
+    "credit_cards": {
+      "cards_mn": 18.0,
+      "market_share_pct": 16.3,
+      "spend_share_pct": 20.0,
+      "monthly_spends_cr": 35400,
+      "outstanding_cr": 54000,
+      "cc_gnpa_pct": 1.72,
+      "spend_per_card_rs": 18700,
+      "cards_yoy_growth_pct": 8.5,
+      "key_products": ["Sapphiro", "Rubyx", "Coral", "Amazon Pay ICICI", "MakeMyTrip ICICI"],
+      "co_brand_partners": ["Amazon", "MakeMyTrip", "Manchester United", "HPCL", "Gemstone"]
+    },
+    "loan_mix": {
+      "retail_pct": 54,
+      "wholesale_pct": 46,
+      "home_loans_cr": 380000,
+      "personal_loans_cr": 95000,
+      "auto_loans_cr": 52000,
+      "kisan_credit_card_cr": 28000,
+      "business_banking_cr": 95000,
+      "corporate_cr": 520000
+    },
+    "digital": {
+      "mobile_banking_mau_mn": 25,
+      "imobile_pay_users_mn": 22,
+      "internet_banking_mn": 28,
+      "pos_terminals_mn": 2.8,
+      "merchant_acquiring_share_pct": 14,
+      "digital_loan_pct": 52,
+      "upi_rank_issuer": "Top 3",
+      "account_aggregator_fip": true,
+      "credit_line_on_upi": true,
+      "key_digital_products": ["iMobile Pay", "ICICI STACK", "InstaBIZ", "FD Xtra"]
+    },
+    "peer_comparison": {
+      "nim_peer_avg": 4.1,
+      "gnpa_peer_avg": 2.2,
+      "roa_peer_avg": 1.8,
+      "crar_peer_avg": 17.5,
+      "casa_peer_avg": 38.0
+    },
+    "news_keywords": ["ICICI Bank", "ICICI"]
+  },
+
+  "axis-bank": {
+    "name": "Axis Bank",
+    "type": "Private Bank",
+    "slug": "axis-bank",
+    "as_of": "Q3FY26",
+    "founded": 1993,
+    "hq": "Mumbai",
+    "cc_book": true,
+    "kpis": {
+      "gross_advances_cr": 1012000,
+      "deposits_cr": 1120000,
+      "pat_cr": 6304,
+      "gnpa_pct": 1.46,
+      "crar_pct": 16.5,
+      "nim_pct": 3.93
+    },
+    "balance_sheet": {
+      "total_assets_cr": 1620000,
+      "gross_advances_cr": 1012000,
+      "net_advances_cr": 987000,
+      "deposits_cr": 1120000,
+      "casa_deposits_cr": 470000,
+      "savings_cr": 340000,
+      "current_cr": 130000,
+      "term_deposits_cr": 650000,
+      "casa_ratio_pct": 41.9,
+      "net_worth_cr": 153000,
+      "borrowings_cr": 189000,
+      "credit_deposit_ratio_pct": 90.4
+    },
+    "asset_quality": {
+      "gnpa_cr": 14775,
+      "gnpa_pct": 1.46,
+      "nnpa_cr": 3449,
+      "nnpa_pct": 0.35,
+      "pcr_pct": 76.0,
+      "slippage_ratio_pct": 1.52,
+      "credit_cost_pct": 0.62
+    },
+    "profitability": {
+      "nii_cr": 13599,
+      "nim_pct": 3.93,
+      "other_income_cr": 5801,
+      "fee_income_cr": 4950,
+      "operating_expenses_cr": 10600,
+      "cost_to_income_pct": 54.8,
+      "ppop_cr": 8800,
+      "provisions_cr": 829,
+      "pat_cr": 6304,
+      "roa_pct": 1.80,
+      "roe_pct": 17.5,
+      "yield_on_advances_pct": 10.1,
+      "cost_of_deposits_pct": 4.95,
+      "cost_of_funds_pct": 5.4
+    },
+    "capital": {
+      "crar_pct": 16.5,
+      "tier1_pct": 14.2,
+      "cet1_pct": 14.2,
+      "tier2_pct": 2.3
+    },
+    "credit_cards": {
+      "cards_mn": 14.4,
+      "market_share_pct": 13.1,
+      "spend_share_pct": 10.7,
+      "monthly_spends_cr": 18950,
+      "outstanding_cr": 28900,
+      "cc_gnpa_pct": 1.85,
+      "spend_per_card_rs": 15900,
+      "cards_yoy_growth_pct": 6.3,
+      "key_products": ["Magnus", "Reserve", "Atlas", "Ace", "Flipkart Axis", "Samsung Axis"],
+      "co_brand_partners": ["Flipkart", "Samsung", "Indian Oil", "IOCL", "Air Asia"]
+    },
+    "loan_mix": {
+      "retail_pct": 58,
+      "wholesale_pct": 42,
+      "home_loans_cr": 230000,
+      "personal_loans_cr": 105000,
+      "auto_loans_cr": 48000,
+      "sme_loans_cr": 140000,
+      "corporate_cr": 430000
+    },
+    "digital": {
+      "mobile_banking_mau_mn": 20,
+      "internet_banking_mn": 22,
+      "pos_terminals_mn": 2.1,
+      "digital_loan_pct": 48,
+      "upi_rank_issuer": "Top 5",
+      "account_aggregator_fip": true,
+      "co_lending_active": true,
+      "key_digital_products": ["Axis Mobile", "OPEN by Axis", "Freecharge", "Neo by Axis"]
+    },
+    "news_keywords": ["Axis Bank"]
+  },
+
+  "kotak-bank": {
+    "name": "Kotak Mahindra Bank",
+    "type": "Private Bank",
+    "slug": "kotak-bank",
+    "as_of": "Q3FY26",
+    "founded": 2003,
+    "hq": "Mumbai",
+    "cc_book": true,
+    "kpis": {
+      "gross_advances_cr": 442000,
+      "deposits_cr": 470000,
+      "pat_cr": 4701,
+      "gnpa_pct": 1.50,
+      "crar_pct": 22.1,
+      "nim_pct": 4.93
+    },
+    "balance_sheet": {
+      "total_assets_cr": 730000,
+      "gross_advances_cr": 442000,
+      "net_advances_cr": 432000,
+      "deposits_cr": 470000,
+      "casa_deposits_cr": 202000,
+      "savings_cr": 148000,
+      "current_cr": 54000,
+      "term_deposits_cr": 268000,
+      "casa_ratio_pct": 43.0,
+      "net_worth_cr": 102000,
+      "borrowings_cr": 62000,
+      "credit_deposit_ratio_pct": 94.0
+    },
+    "asset_quality": {
+      "gnpa_cr": 6630,
+      "gnpa_pct": 1.50,
+      "nnpa_cr": 1769,
+      "nnpa_pct": 0.41,
+      "pcr_pct": 74.0,
+      "slippage_ratio_pct": 1.42,
+      "credit_cost_pct": 0.55
+    },
+    "profitability": {
+      "nii_cr": 7196,
+      "nim_pct": 4.93,
+      "other_income_cr": 2600,
+      "fee_income_cr": 1900,
+      "operating_expenses_cr": 5100,
+      "cost_to_income_pct": 52.0,
+      "ppop_cr": 4696,
+      "provisions_cr": 420,
+      "pat_cr": 4701,
+      "roa_pct": 2.50,
+      "roe_pct": 17.0,
+      "yield_on_advances_pct": 11.2,
+      "cost_of_deposits_pct": 4.7,
+      "cost_of_funds_pct": 5.0
+    },
+    "capital": {
+      "crar_pct": 22.1,
+      "tier1_pct": 20.8,
+      "cet1_pct": 20.8,
+      "tier2_pct": 1.3
+    },
+    "credit_cards": {
+      "cards_mn": 5.0,
+      "market_share_pct": 4.5,
+      "spend_share_pct": 4.8,
+      "monthly_spends_cr": 8500,
+      "outstanding_cr": 13000,
+      "cc_gnpa_pct": 1.80,
+      "spend_per_card_rs": 18600,
+      "cards_yoy_growth_pct": 4.2,
+      "key_products": ["811", "White Reserve", "League Platinum", "PVR Kotak"],
+      "co_brand_partners": ["PVR INOX", "Myntra", "Indigo (6E Rewards)"]
+    },
+    "digital": {
+      "mobile_banking_mau_mn": 18,
+      "internet_banking_mn": 20,
+      "pos_terminals_mn": 0.8,
+      "digital_loan_pct": 45,
+      "key_digital_products": ["Kotak 811", "Kotak Neo", "Kotak Pay"],
+      "note": "RBI directed Kotak to freeze new digital customer onboarding in Apr 2024 due to IT concerns. Lifted in Nov 2024."
+    },
+    "news_keywords": ["Kotak Mahindra", "Kotak Bank"]
+  },
+
+  "indusind-bank": {
+    "name": "IndusInd Bank",
+    "type": "Private Bank",
+    "slug": "indusind-bank",
+    "as_of": "Q3FY26",
+    "founded": 1994,
+    "hq": "Mumbai",
+    "cc_book": true,
+    "alert": "IndusInd disclosed accounting discrepancies in its derivatives book in Mar 2025 (~₹1,530 Cr impact). Under-going regulatory review. Management change underway.",
+    "kpis": {
+      "gross_advances_cr": 356000,
+      "deposits_cr": 407000,
+      "pat_cr": 1402,
+      "gnpa_pct": 2.25,
+      "crar_pct": 16.8,
+      "nim_pct": 4.18
+    },
+    "balance_sheet": {
+      "total_assets_cr": 548000,
+      "gross_advances_cr": 356000,
+      "net_advances_cr": 347000,
+      "deposits_cr": 407000,
+      "casa_deposits_cr": 149000,
+      "savings_cr": 93000,
+      "current_cr": 56000,
+      "term_deposits_cr": 258000,
+      "casa_ratio_pct": 36.6,
+      "net_worth_cr": 53000,
+      "borrowings_cr": 55000,
+      "credit_deposit_ratio_pct": 87.5
+    },
+    "asset_quality": {
+      "gnpa_cr": 8010,
+      "gnpa_pct": 2.25,
+      "nnpa_cr": 2363,
+      "nnpa_pct": 0.68,
+      "pcr_pct": 70.0,
+      "slippage_ratio_pct": 2.1,
+      "credit_cost_pct": 1.84,
+      "mfi_gnpa_pct": 6.5
+    },
+    "profitability": {
+      "nii_cr": 5228,
+      "nim_pct": 4.18,
+      "other_income_cr": 2100,
+      "fee_income_cr": 1800,
+      "operating_expenses_cr": 4400,
+      "cost_to_income_pct": 59.5,
+      "ppop_cr": 2928,
+      "provisions_cr": 1714,
+      "pat_cr": 1402,
+      "roa_pct": 1.40,
+      "roe_pct": 14.8,
+      "yield_on_advances_pct": 10.8,
+      "cost_of_deposits_pct": 5.2,
+      "cost_of_funds_pct": 5.6
+    },
+    "capital": {
+      "crar_pct": 16.8,
+      "tier1_pct": 14.5,
+      "cet1_pct": 14.5,
+      "tier2_pct": 2.3
+    },
+    "credit_cards": {
+      "cards_mn": 4.2,
+      "market_share_pct": 3.8,
+      "spend_share_pct": 4.2,
+      "monthly_spends_cr": 7430,
+      "outstanding_cr": 11000,
+      "cc_gnpa_pct": 4.3,
+      "spend_per_card_rs": 13900,
+      "cards_yoy_growth_pct": -3.4,
+      "key_products": ["Tiger", "Legend", "Pioneer", "Nexxt", "Platinum Aura"]
+    },
+    "news_keywords": ["IndusInd Bank", "IndusInd"]
+  },
+
+  "rbl-bank": {
+    "name": "RBL Bank",
+    "type": "Private Bank",
+    "slug": "rbl-bank",
+    "as_of": "Q3FY26",
+    "founded": 1943,
+    "hq": "Mumbai",
+    "cc_book": true,
+    "note": "CC portfolio is ~35% of total book — unusually high CC concentration vs peers.",
+    "kpis": {
+      "gross_advances_cr": 220000,
+      "deposits_cr": 260000,
+      "pat_cr": 372,
+      "gnpa_pct": 2.92,
+      "crar_pct": 16.5,
+      "nim_pct": 5.4
+    },
+    "balance_sheet": {
+      "total_assets_cr": 380000,
+      "gross_advances_cr": 220000,
+      "net_advances_cr": 213000,
+      "deposits_cr": 260000,
+      "casa_deposits_cr": 85800,
+      "casa_ratio_pct": 33.0,
+      "net_worth_cr": 30000,
+      "credit_deposit_ratio_pct": 84.6
+    },
+    "asset_quality": {
+      "gnpa_cr": 6424,
+      "gnpa_pct": 2.92,
+      "nnpa_cr": 1491,
+      "nnpa_pct": 0.70,
+      "pcr_pct": 76.8,
+      "slippage_ratio_pct": 3.1,
+      "credit_cost_pct": 3.6,
+      "cc_gnpa_pct": 5.7
+    },
+    "profitability": {
+      "nii_cr": 1791,
+      "nim_pct": 5.4,
+      "other_income_cr": 1020,
+      "operating_expenses_cr": 1800,
+      "cost_to_income_pct": 63.2,
+      "ppop_cr": 1011,
+      "provisions_cr": 576,
+      "pat_cr": 372,
+      "roa_pct": 0.90,
+      "roe_pct": 8.5
+    },
+    "capital": {
+      "crar_pct": 16.5,
+      "tier1_pct": 14.8,
+      "cet1_pct": 14.8,
+      "tier2_pct": 1.7
+    },
+    "credit_cards": {
+      "cards_mn": 3.8,
+      "market_share_pct": 3.5,
+      "spend_share_pct": 2.9,
+      "monthly_spends_cr": 5130,
+      "outstanding_cr": 7500,
+      "cc_gnpa_pct": 5.7,
+      "spend_per_card_rs": 9800,
+      "cards_yoy_growth_pct": -8.5,
+      "cc_as_pct_of_total_book": 35
+    },
+    "news_keywords": ["RBL Bank"]
+  },
+
+  "yes-bank": {
+    "name": "Yes Bank",
+    "type": "Private Bank",
+    "slug": "yes-bank",
+    "as_of": "Q3FY26",
+    "founded": 2004,
+    "hq": "Mumbai",
+    "cc_book": true,
+    "note": "Yes Bank was rescued via RBI-led reconstruction in Mar 2020 after near-collapse. SBI holds ~24% stake. Under normalisation — GNPA has recovered to 1.6% from 17%+ in 2020.",
+    "kpis": {
+      "gross_advances_cr": 280000,
+      "deposits_cr": 360000,
+      "pat_cr": 612,
+      "gnpa_pct": 1.6,
+      "crar_pct": 16.1,
+      "nim_pct": 2.6
+    },
+    "balance_sheet": {
+      "total_assets_cr": 480000,
+      "gross_advances_cr": 280000,
+      "net_advances_cr": 273000,
+      "deposits_cr": 360000,
+      "casa_deposits_cr": 108000,
+      "casa_ratio_pct": 30.0,
+      "net_worth_cr": 46000,
+      "credit_deposit_ratio_pct": 77.8
+    },
+    "asset_quality": {
+      "gnpa_cr": 4480,
+      "gnpa_pct": 1.6,
+      "nnpa_cr": 1365,
+      "nnpa_pct": 0.50,
+      "pcr_pct": 69.5,
+      "slippage_ratio_pct": 1.2,
+      "credit_cost_pct": 0.6
+    },
+    "profitability": {
+      "nii_cr": 2200,
+      "nim_pct": 2.6,
+      "other_income_cr": 1400,
+      "operating_expenses_cr": 2400,
+      "cost_to_income_pct": 67.0,
+      "pat_cr": 612,
+      "roa_pct": 0.50,
+      "roe_pct": 5.5
+    },
+    "capital": {
+      "crar_pct": 16.1,
+      "tier1_pct": 13.5,
+      "cet1_pct": 13.5,
+      "tier2_pct": 2.6
+    },
+    "credit_cards": {
+      "cards_mn": 1.6,
+      "spend_share_pct": 1.2,
+      "outstanding_cr": 5600,
+      "cc_gnpa_pct": 2.5,
+      "spend_per_card_rs": 13200,
+      "cards_yoy_growth_pct": 8.1
+    },
+    "news_keywords": ["Yes Bank"]
+  },
+
+  "idfc-first": {
+    "name": "IDFC FIRST Bank",
+    "type": "Private Bank",
+    "slug": "idfc-first",
+    "as_of": "Q3FY26",
+    "founded": 2015,
+    "hq": "Mumbai",
+    "cc_book": true,
+    "note": "Formed from merger of IDFC Bank and Capital First (2018). Known for industry-leading CASA (46%) and zero-fee savings account. MFI book stress impacted FY26 profitability.",
+    "kpis": {
+      "gross_advances_cr": 232000,
+      "deposits_cr": 227000,
+      "pat_cr": 339,
+      "gnpa_pct": 2.0,
+      "crar_pct": 16.5,
+      "nim_pct": 6.4
+    },
+    "balance_sheet": {
+      "total_assets_cr": 350000,
+      "gross_advances_cr": 232000,
+      "net_advances_cr": 226000,
+      "deposits_cr": 227000,
+      "casa_deposits_cr": 104420,
+      "casa_ratio_pct": 46.0,
+      "net_worth_cr": 33000,
+      "credit_deposit_ratio_pct": 102.2
+    },
+    "asset_quality": {
+      "gnpa_cr": 4640,
+      "gnpa_pct": 2.0,
+      "nnpa_cr": 1243,
+      "nnpa_pct": 0.55,
+      "pcr_pct": 73.2,
+      "slippage_ratio_pct": 2.6,
+      "credit_cost_pct": 2.0
+    },
+    "profitability": {
+      "nii_cr": 4893,
+      "nim_pct": 6.4,
+      "other_income_cr": 1600,
+      "operating_expenses_cr": 4200,
+      "cost_to_income_pct": 63.8,
+      "pat_cr": 339,
+      "roa_pct": 0.80,
+      "roe_pct": 8.5
+    },
+    "capital": {
+      "crar_pct": 16.5,
+      "cet1_pct": 14.2,
+      "tier2_pct": 2.3
+    },
+    "credit_cards": {
+      "cards_mn": 2.5,
+      "spend_share_pct": 2.1,
+      "outstanding_cr": 9800,
+      "cc_gnpa_pct": 2.0,
+      "spend_per_card_rs": 14800,
+      "cards_yoy_growth_pct": 13.6,
+      "key_products": ["FIRST Millennia", "FIRST Select", "FIRST Wealth", "LIC IDFC FIRST"]
+    },
+    "digital": {
+      "mobile_banking_mau_mn": 8,
+      "zero_fee_banking": true,
+      "note": "Known for zero-fee banking positioning — no minimum balance, free transfers. Major retail franchise builder."
+    },
+    "news_keywords": ["IDFC FIRST", "IDFC First Bank"]
+  },
+
+  "federal-bank": {
+    "name": "Federal Bank",
+    "type": "Old Private Bank",
+    "slug": "federal-bank",
+    "as_of": "Q3FY26",
+    "founded": 1931,
+    "hq": "Aluva, Kerala",
+    "cc_book": true,
+    "kpis": {
+      "gross_advances_cr": 250000,
+      "deposits_cr": 300000,
+      "pat_cr": 1057,
+      "gnpa_pct": 2.3,
+      "crar_pct": 16.0,
+      "nim_pct": 3.1
+    },
+    "balance_sheet": {
+      "total_assets_cr": 400000,
+      "gross_advances_cr": 250000,
+      "net_advances_cr": 243000,
+      "deposits_cr": 300000,
+      "casa_ratio_pct": 31.0,
+      "net_worth_cr": 28000,
+      "credit_deposit_ratio_pct": 83.3
+    },
+    "asset_quality": {
+      "gnpa_pct": 2.3,
+      "nnpa_pct": 0.61,
+      "pcr_pct": 73.5,
+      "slippage_ratio_pct": 1.4
+    },
+    "profitability": {
+      "nii_cr": 2282,
+      "nim_pct": 3.1,
+      "pat_cr": 1057,
+      "roa_pct": 1.50,
+      "roe_pct": 16.0,
+      "cost_to_income_pct": 55.0
+    },
+    "capital": {
+      "crar_pct": 16.0,
+      "cet1_pct": 13.8
+    },
+    "credit_cards": {
+      "cards_mn": 0.72,
+      "spend_share_pct": 0.6,
+      "outstanding_cr": 2900,
+      "cc_gnpa_pct": 2.8,
+      "spend_per_card_rs": 12000,
+      "cards_yoy_growth_pct": 10.8
+    },
+    "news_keywords": ["Federal Bank"]
+  },
+
+  "bandhan-bank": {
+    "name": "Bandhan Bank",
+    "type": "Private Bank (ex-MFI)",
+    "slug": "bandhan-bank",
+    "as_of": "Q3FY26",
+    "founded": 2015,
+    "hq": "Kolkata",
+    "cc_book": false,
+    "note": "Converted from Bandhan Financial Services MFI in 2015. ~60% of book is still microfinance (EEB segment). Rapidly diversifying into home loans and MSME.",
+    "kpis": {
+      "gross_advances_cr": 240000,
+      "deposits_cr": 420000,
+      "pat_cr": 426,
+      "gnpa_pct": 4.5,
+      "crar_pct": 19.2,
+      "nim_pct": 7.5
+    },
+    "balance_sheet": {
+      "total_assets_cr": 380000,
+      "gross_advances_cr": 240000,
+      "net_advances_cr": 230000,
+      "deposits_cr": 420000,
+      "casa_ratio_pct": 38.0,
+      "net_worth_cr": 42000,
+      "credit_deposit_ratio_pct": 57.1
+    },
+    "asset_quality": {
+      "gnpa_pct": 4.5,
+      "nnpa_pct": 1.1,
+      "pcr_pct": 76.0,
+      "slippage_ratio_pct": 4.2,
+      "mfi_gnpa_pct": 7.2
+    },
+    "profitability": {
+      "nii_cr": 3100,
+      "nim_pct": 7.5,
+      "pat_cr": 426,
+      "roa_pct": 1.80,
+      "roe_pct": 18.5,
+      "cost_to_income_pct": 52.0
+    },
+    "capital": {
+      "crar_pct": 19.2,
+      "cet1_pct": 17.5
+    },
+    "news_keywords": ["Bandhan Bank"]
+  },
+
+  "sbi": {
+    "name": "State Bank of India",
+    "type": "PSU Bank",
+    "slug": "sbi",
+    "as_of": "Q3FY26",
+    "founded": 1955,
+    "hq": "Mumbai",
+    "cc_book": false,
+    "note": "SBI's credit card arm is a separate listed entity — SBI Cards & Payment Services. SBI itself does not issue credit cards directly.",
+    "kpis": {
+      "gross_advances_cr": 4050000,
+      "deposits_cr": 5200000,
+      "pat_cr": 16891,
+      "gnpa_pct": 2.0,
+      "crar_pct": 14.8,
+      "nim_pct": 3.2
+    },
+    "balance_sheet": {
+      "total_assets_cr": 7700000,
+      "gross_advances_cr": 4050000,
+      "net_advances_cr": 3928000,
+      "deposits_cr": 5200000,
+      "casa_ratio_pct": 41.0,
+      "savings_cr": 1720000,
+      "current_cr": 411000,
+      "net_worth_cr": 382000,
+      "credit_deposit_ratio_pct": 77.9
+    },
+    "asset_quality": {
+      "gnpa_cr": 81000,
+      "gnpa_pct": 2.0,
+      "nnpa_cr": 20600,
+      "nnpa_pct": 0.53,
+      "pcr_pct": 74.6,
+      "slippage_ratio_pct": 0.65
+    },
+    "profitability": {
+      "nii_cr": 42500,
+      "nim_pct": 3.2,
+      "other_income_cr": 16000,
+      "operating_expenses_cr": 29000,
+      "cost_to_income_pct": 50.8,
+      "pat_cr": 16891,
+      "roa_pct": 1.1,
+      "roe_pct": 17.5
+    },
+    "capital": {
+      "crar_pct": 14.8,
+      "tier1_pct": 11.2,
+      "cet1_pct": 11.2,
+      "tier2_pct": 3.6
+    },
+    "digital": {
+      "yono_users_mn": 70,
+      "mobile_banking_mau_mn": 60,
+      "note": "YONO (You Only Need One) is SBI's super-app with 70Mn+ registered users — largest digital banking platform in India."
+    },
+    "news_keywords": ["State Bank of India", "SBI"]
+  },
+
+  "bob": {
+    "name": "Bank of Baroda",
+    "type": "PSU Bank",
+    "slug": "bob",
+    "as_of": "Q3FY26",
+    "founded": 1908,
+    "hq": "Vadodara",
+    "cc_book": true,
+    "kpis": {
+      "gross_advances_cr": 1050000,
+      "deposits_cr": 1280000,
+      "pat_cr": 5238,
+      "gnpa_pct": 2.9,
+      "crar_pct": 16.5,
+      "nim_pct": 3.1
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 1050000,
+      "net_advances_cr": 1020000,
+      "deposits_cr": 1280000,
+      "casa_ratio_pct": 37.0,
+      "net_worth_cr": 128000,
+      "credit_deposit_ratio_pct": 82.0
+    },
+    "asset_quality": {
+      "gnpa_pct": 2.9,
+      "nnpa_pct": 0.6,
+      "pcr_pct": 78.5,
+      "slippage_ratio_pct": 1.0
+    },
+    "profitability": {
+      "nii_cr": 11800,
+      "nim_pct": 3.1,
+      "pat_cr": 5238,
+      "roa_pct": 1.2,
+      "roe_pct": 18.0,
+      "cost_to_income_pct": 48.5
+    },
+    "capital": {
+      "crar_pct": 16.5,
+      "cet1_pct": 13.8
+    },
+    "credit_cards": {
+      "cards_mn": 3.8,
+      "spend_share_pct": 3.2,
+      "outstanding_cr": 7900,
+      "cc_gnpa_pct": 6.2,
+      "spend_per_card_rs": 7800,
+      "cards_yoy_growth_pct": 2.5
+    },
+    "news_keywords": ["Bank of Baroda", "BoB"]
+  },
+
+  "pnb": {
+    "name": "Punjab National Bank",
+    "type": "PSU Bank",
+    "slug": "pnb",
+    "as_of": "Q3FY26",
+    "founded": 1894,
+    "hq": "New Delhi",
+    "cc_book": true,
+    "kpis": {
+      "gross_advances_cr": 1000000,
+      "deposits_cr": 1450000,
+      "pat_cr": 4508,
+      "gnpa_pct": 3.9,
+      "crar_pct": 15.2,
+      "nim_pct": 3.0
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 1000000,
+      "net_advances_cr": 964000,
+      "deposits_cr": 1450000,
+      "casa_ratio_pct": 41.0,
+      "net_worth_cr": 122000,
+      "credit_deposit_ratio_pct": 69.0
+    },
+    "asset_quality": {
+      "gnpa_pct": 3.9,
+      "nnpa_pct": 0.4,
+      "pcr_pct": 90.5,
+      "slippage_ratio_pct": 1.1
+    },
+    "profitability": {
+      "nii_cr": 10600,
+      "nim_pct": 3.0,
+      "pat_cr": 4508,
+      "roa_pct": 1.0,
+      "roe_pct": 14.0,
+      "cost_to_income_pct": 51.0
+    },
+    "capital": {
+      "crar_pct": 15.2,
+      "cet1_pct": 11.8
+    },
+    "credit_cards": {
+      "cards_mn": 0.4,
+      "spend_share_pct": 0.2,
+      "outstanding_cr": 900,
+      "cc_gnpa_pct": 6.2,
+      "spend_per_card_rs": 6500,
+      "cards_yoy_growth_pct": -12.0
+    },
+    "news_keywords": ["Punjab National Bank", "PNB"]
+  },
+
+  "canara-bank": {
+    "name": "Canara Bank",
+    "type": "PSU Bank",
+    "slug": "canara-bank",
+    "as_of": "Q3FY26",
+    "founded": 1906,
+    "hq": "Bengaluru",
+    "cc_book": true,
+    "kpis": {
+      "gross_advances_cr": 950000,
+      "deposits_cr": 1200000,
+      "pat_cr": 4104,
+      "gnpa_pct": 3.5,
+      "crar_pct": 16.2,
+      "nim_pct": 2.9
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 950000,
+      "net_advances_cr": 920000,
+      "deposits_cr": 1200000,
+      "casa_ratio_pct": 32.0,
+      "net_worth_cr": 106000,
+      "credit_deposit_ratio_pct": 79.2
+    },
+    "asset_quality": {
+      "gnpa_pct": 3.5,
+      "nnpa_pct": 0.9,
+      "pcr_pct": 74.2
+    },
+    "profitability": {
+      "nii_cr": 9500,
+      "nim_pct": 2.9,
+      "pat_cr": 4104,
+      "roa_pct": 1.1,
+      "roe_pct": 17.0,
+      "cost_to_income_pct": 49.5
+    },
+    "capital": {
+      "crar_pct": 16.2,
+      "cet1_pct": 12.5
+    },
+    "news_keywords": ["Canara Bank"]
+  },
+
+  "au-sfb": {
+    "name": "AU Small Finance Bank (Universal Bank)",
+    "type": "Universal Bank (ex-SFB)",
+    "slug": "au-sfb",
+    "as_of": "Q3FY26",
+    "founded": 1996,
+    "hq": "Jaipur",
+    "cc_book": true,
+    "note": "Received Universal Bank licence from RBI in April 2024 — first SFB to upgrade. Can now open current accounts for large corporates and operate all bank products.",
+    "kpis": {
+      "gross_advances_cr": 81000,
+      "deposits_cr": 81000,
+      "pat_cr": 504,
+      "gnpa_pct": 1.9,
+      "crar_pct": 19.5,
+      "nim_pct": 5.8
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 81000,
+      "net_advances_cr": 79000,
+      "deposits_cr": 81000,
+      "casa_ratio_pct": 25.0,
+      "net_worth_cr": 17000,
+      "credit_deposit_ratio_pct": 97.5,
+      "branches": 1200
+    },
+    "asset_quality": {
+      "gnpa_pct": 1.9,
+      "nnpa_pct": 0.67,
+      "pcr_pct": 65.0,
+      "slippage_ratio_pct": 1.4
+    },
+    "profitability": {
+      "nii_cr": 1780,
+      "nim_pct": 5.8,
+      "pat_cr": 504,
+      "roa_pct": 1.80,
+      "roe_pct": 14.0,
+      "cost_to_income_pct": 62.0
+    },
+    "capital": {
+      "crar_pct": 19.5,
+      "cet1_pct": 17.8
+    },
+    "credit_cards": {
+      "cards_mn": 0.95,
+      "spend_share_pct": 0.8,
+      "outstanding_cr": 3800,
+      "cc_gnpa_pct": 2.5,
+      "spend_per_card_rs": 15200,
+      "cards_yoy_growth_pct": 26.7,
+      "note": "Only SFB/new-age bank with meaningful CC book (~0.95 Mn cards). Growing rapidly in sub-prime + rural premium segments."
+    },
+    "news_keywords": ["AU Small Finance", "AU Bank", "AU SFB"]
+  },
+
+  "equitas-sfb": {
+    "name": "Equitas Small Finance Bank",
+    "type": "Small Finance Bank",
+    "slug": "equitas-sfb",
+    "as_of": "Q3FY26",
+    "founded": 2016,
+    "hq": "Chennai",
+    "cc_book": false,
+    "kpis": {
+      "gross_advances_cr": 31500,
+      "deposits_cr": 29000,
+      "pat_cr": 204,
+      "gnpa_pct": 2.9,
+      "crar_pct": 18.2,
+      "nim_pct": 7.8
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 31500,
+      "net_advances_cr": 30600,
+      "deposits_cr": 29000,
+      "casa_ratio_pct": 32.0,
+      "credit_deposit_ratio_pct": 108.6,
+      "branches": 900
+    },
+    "asset_quality": {
+      "gnpa_pct": 2.9,
+      "nnpa_pct": 0.7,
+      "pcr_pct": 76.0
+    },
+    "profitability": {
+      "nim_pct": 7.8,
+      "pat_cr": 204,
+      "roa_pct": 1.6,
+      "roe_pct": 14.0,
+      "cost_to_income_pct": 65.0
+    },
+    "capital": { "crar_pct": 18.2 },
+    "loan_mix_focus": "Vehicle Finance (CV/2W), Micro & Small Enterprise, Microfinance JLG",
+    "news_keywords": ["Equitas Small Finance", "Equitas SFB", "Equitas Bank"]
+  },
+
+  "ujjivan-sfb": {
+    "name": "Ujjivan Small Finance Bank",
+    "type": "Small Finance Bank",
+    "slug": "ujjivan-sfb",
+    "as_of": "Q3FY26",
+    "founded": 2017,
+    "hq": "Bengaluru",
+    "cc_book": false,
+    "kpis": {
+      "gross_advances_cr": 27500,
+      "deposits_cr": 27000,
+      "pat_cr": 290,
+      "gnpa_pct": 2.8,
+      "crar_pct": 23.2,
+      "nim_pct": 9.0
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 27500,
+      "net_advances_cr": 26700,
+      "deposits_cr": 27000,
+      "casa_ratio_pct": 22.0,
+      "branches": 760
+    },
+    "asset_quality": {
+      "gnpa_pct": 2.8,
+      "nnpa_pct": 0.8,
+      "pcr_pct": 71.0
+    },
+    "profitability": {
+      "nim_pct": 9.0,
+      "pat_cr": 290,
+      "roa_pct": 2.1,
+      "roe_pct": 18.0
+    },
+    "capital": { "crar_pct": 23.2 },
+    "loan_mix_focus": "Urban/semi-urban JLG Microfinance (60%), MSE, Personal Loans",
+    "news_keywords": ["Ujjivan Small Finance", "Ujjivan SFB", "Ujjivan Bank"]
+  },
+
+  "jana-sfb": {
+    "name": "Jana Small Finance Bank",
+    "type": "Small Finance Bank",
+    "slug": "jana-sfb",
+    "as_of": "Q3FY26",
+    "founded": 2018,
+    "hq": "Bengaluru",
+    "cc_book": false,
+    "kpis": {
+      "gross_advances_cr": 23700,
+      "deposits_cr": 21000,
+      "pat_cr": 135,
+      "gnpa_pct": 2.5,
+      "crar_pct": 17.0,
+      "nim_pct": 8.2
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 23700,
+      "net_advances_cr": 23000,
+      "deposits_cr": 21000,
+      "casa_ratio_pct": 14.0,
+      "branches": 760
+    },
+    "asset_quality": { "gnpa_pct": 2.5, "nnpa_pct": 0.75 },
+    "profitability": { "nim_pct": 8.2, "pat_cr": 135, "roa_pct": 0.9 },
+    "capital": { "crar_pct": 17.0 },
+    "loan_mix_focus": "JLG Microfinance + MSME",
+    "news_keywords": ["Jana Small Finance", "Jana SFB", "Jana Bank"]
+  },
+
+  "esaf-sfb": {
+    "name": "ESAF Small Finance Bank",
+    "type": "Small Finance Bank",
+    "slug": "esaf-sfb",
+    "as_of": "Q3FY26",
+    "founded": 2017,
+    "hq": "Thrissur, Kerala",
+    "cc_book": false,
+    "alert": "GNPA at 6.5% — among highest in SFB cohort. Kerala/Tamil Nadu MFI book facing severe over-leveraging stress.",
+    "kpis": {
+      "gross_advances_cr": 20600,
+      "deposits_cr": 18000,
+      "pat_cr": 65,
+      "gnpa_pct": 6.5,
+      "crar_pct": 18.0,
+      "nim_pct": 9.8
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 20600,
+      "net_advances_cr": 20000,
+      "deposits_cr": 18000,
+      "casa_ratio_pct": 12.0,
+      "branches": 700
+    },
+    "asset_quality": { "gnpa_pct": 6.5, "nnpa_pct": 2.1, "pcr_pct": 68.0 },
+    "profitability": { "nim_pct": 9.8, "pat_cr": 65, "roa_pct": 0.5 },
+    "capital": { "crar_pct": 18.0 },
+    "loan_mix_focus": "Microfinance JLG (Kerala/TN focus), Affordable Housing",
+    "news_keywords": ["ESAF Small Finance", "ESAF SFB", "ESAF Bank"]
+  },
+
+  "suryoday-sfb": {
+    "name": "Suryoday Small Finance Bank",
+    "type": "Small Finance Bank",
+    "slug": "suryoday-sfb",
+    "as_of": "Q3FY26",
+    "founded": 2017,
+    "hq": "Mumbai",
+    "cc_book": false,
+    "kpis": {
+      "gross_advances_cr": 10800,
+      "deposits_cr": 9200,
+      "pat_cr": 57,
+      "gnpa_pct": 3.2,
+      "crar_pct": 18.5,
+      "nim_pct": 9.5
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 10800,
+      "net_advances_cr": 10500,
+      "deposits_cr": 9200,
+      "casa_ratio_pct": 18.0,
+      "branches": 590
+    },
+    "asset_quality": { "gnpa_pct": 3.2, "nnpa_pct": 1.1 },
+    "profitability": { "nim_pct": 9.5, "pat_cr": 57, "roa_pct": 0.8 },
+    "capital": { "crar_pct": 18.5 },
+    "loan_mix_focus": "Affordable Housing (50%), Microfinance, MSME",
+    "news_keywords": ["Suryoday Small Finance", "Suryoday SFB", "Suryoday Bank"]
+  },
+
+  "bajaj-finance": {
+    "name": "Bajaj Finance",
+    "type": "NBFC (Deposit-Taking)",
+    "slug": "bajaj-finance",
+    "as_of": "Q3FY26",
+    "founded": 1987,
+    "hq": "Pune",
+    "cc_book": false,
+    "note": "India's largest NBFC by AUM. Consumer and SME lending focus. Also takes fixed deposits (registered NBFC-D).",
+    "kpis": {
+      "aum_cr": 398043,
+      "pat_cr": 4308,
+      "gnpa_pct": 1.12,
+      "nim_pct": 10.2,
+      "roa_pct": 4.5,
+      "roe_pct": 22.0
+    },
+    "balance_sheet": {
+      "aum_cr": 398043,
+      "borrowings_cr": 298000,
+      "net_worth_cr": 85000,
+      "fixed_deposits_cr": 65000,
+      "capital_adequacy_pct": 22.8,
+      "tier1_pct": 21.2
+    },
+    "asset_quality": {
+      "gnpa_pct": 1.12,
+      "nnpa_pct": 0.45,
+      "pcr_pct": 58.0
+    },
+    "profitability": {
+      "nii_cr": 9382,
+      "nim_pct": 10.2,
+      "pat_cr": 4308,
+      "roa_pct": 4.5,
+      "roe_pct": 22.0,
+      "credit_cost_pct": 1.8,
+      "cost_to_income_pct": 34.0
+    },
+    "loan_mix_focus": "Consumer Durables (20%), Personal Loans (25%), 2W/3W (12%), SME (18%), Home Loans (15%), Rural (10%)",
+    "digital": {
+      "app_customers_mn": 85,
+      "emi_card_customers_mn": 42,
+      "co_lending_active": true,
+      "note": "Bajaj Finance EMI Card has 42Mn customers — India's largest consumer finance franchise."
+    },
+    "news_keywords": ["Bajaj Finance", "BFL"]
+  },
+
+  "shriram-finance": {
+    "name": "Shriram Finance",
+    "type": "NBFC",
+    "slug": "shriram-finance",
+    "as_of": "Q3FY26",
+    "kpis": {
+      "aum_cr": 239000,
+      "pat_cr": 2040,
+      "gnpa_pct": 5.6,
+      "nim_pct": 8.7,
+      "roa_pct": 2.7,
+      "roe_pct": 17.2
+    },
+    "balance_sheet": {
+      "aum_cr": 239000,
+      "borrowings_cr": 193000,
+      "net_worth_cr": 51000,
+      "capital_adequacy_pct": 20.5
+    },
+    "asset_quality": { "gnpa_pct": 5.6, "nnpa_pct": 2.9 },
+    "profitability": { "nim_pct": 8.7, "pat_cr": 2040, "roa_pct": 2.7, "roe_pct": 17.2 },
+    "loan_mix_focus": "Used CV/LCV (45%), Gold Loans (18%), Personal/2W (15%), Home Loans (12%)",
+    "news_keywords": ["Shriram Finance", "Shriram Transport", "SHTF"]
+  },
+
+  "cholamandalam": {
+    "name": "Cholamandalam Investment & Finance",
+    "type": "NBFC",
+    "slug": "cholamandalam",
+    "as_of": "Q3FY26",
+    "kpis": {
+      "aum_cr": 175000,
+      "pat_cr": 1126,
+      "gnpa_pct": 3.5,
+      "nim_pct": 7.2,
+      "roa_pct": 2.4,
+      "roe_pct": 20.5
+    },
+    "balance_sheet": {
+      "aum_cr": 175000,
+      "borrowings_cr": 145000,
+      "net_worth_cr": 26000
+    },
+    "asset_quality": { "gnpa_pct": 3.5, "nnpa_pct": 2.4 },
+    "profitability": { "nim_pct": 7.2, "pat_cr": 1126, "roa_pct": 2.4, "roe_pct": 20.5, "credit_growth_yoy_pct": 32 },
+    "loan_mix_focus": "Vehicle Finance (55%), Home Equity (25%), SME (10%), Consumer (10%)",
+    "news_keywords": ["Cholamandalam", "Chola Finance", "CIFC"]
+  },
+
+  "muthoot-finance": {
+    "name": "Muthoot Finance",
+    "type": "NBFC",
+    "slug": "muthoot-finance",
+    "as_of": "Q3FY26",
+    "note": "India's largest gold loan NBFC. 90%+ of loan book is gold-secured loans.",
+    "kpis": {
+      "aum_cr": 110000,
+      "pat_cr": 1561,
+      "gnpa_pct": 2.0,
+      "nim_pct": 11.5,
+      "roa_pct": 5.2,
+      "roe_pct": 23.1
+    },
+    "balance_sheet": {
+      "aum_cr": 110000,
+      "borrowings_cr": 83000,
+      "net_worth_cr": 25000
+    },
+    "asset_quality": { "gnpa_pct": 2.0 },
+    "profitability": { "nim_pct": 11.5, "pat_cr": 1561, "roa_pct": 5.2, "roe_pct": 23.1 },
+    "loan_mix_focus": "Gold Loans (92%), Microfinance (5%), Home Loans (3%)",
+    "news_keywords": ["Muthoot Finance", "Muthoot"]
+  }
+}
+```
+
+---
+
+## Auto-Update Logic for Bank Profiles
+
+Add to `updater.py`:
+
+```python
+def update_bank_profiles():
+    """
+    Quarterly update — runs after each bank's Q results are published.
+    Fetches key financials from NSE corporate filings and updates bank_profiles.json.
+
+    NSE corporate results endpoint:
+    https://www.nseindia.com/api/corporates-financial-results?index=equities&symbol={SYMBOL}
+
+    Symbols for key banks:
+    HDFCBANK, SBIN, ICICIBANK, AXISBANK, KOTAKBANK, INDUSINDBK,
+    RBLBANK, YESBANK, IDFCFIRSTB, FEDERALBNK, BANDHANBNK, AUBANK,
+    PNB, CANBK, BANKBARODA, UNIONBANK, BAJFINANCE, SHRIRAMFIN, CHOLAFIN
+    """
+
+    BANK_SYMBOLS = {
+        "hdfc-bank": "HDFCBANK",
+        "icici-bank": "ICICIBANK",
+        "axis-bank": "AXISBANK",
+        "kotak-bank": "KOTAKBANK",
+        "indusind-bank": "INDUSINDBK",
+        "rbl-bank": "RBLBANK",
+        "yes-bank": "YESBANK",
+        "idfc-first": "IDFCFIRSTB",
+        "federal-bank": "FEDERALBNK",
+        "bandhan-bank": "BANDHANBNK",
+        "au-sfb": "AUBANK",
+        "sbi": "SBIN",
+        "bob": "BANKBARODA",
+        "pnb": "PNB",
+        "canara-bank": "CANBK",
+        "sbi-cards": "SBICARD",
+        "bajaj-finance": "BAJFINANCE",
+        "shriram-finance": "SHRIRAMFIN",
+        "cholamandalam": "CHOLAFIN",
+    }
+
+    # For each bank with a symbol, fetch latest quarterly results
+    # Parse PAT, NII, gross advances from the structured results
+    # Update only the fields that changed — do NOT overwrite manually curated fields
+    # like loan_mix_focus, note, digital, co_brand_partners etc.
+
+    # Only update: pat_cr, gnpa_pct, nim_pct, roa_pct, gross_advances_cr, deposits_cr
+    # Update as_of to current quarter string (e.g. "Q4FY26")
+
+    # Log all updates with before/after values to update_log.txt
+    pass
+```
+
+Schedule quarterly: `scheduler.add_job(update_bank_profiles, 'cron', month='1,4,7,10', day=25, hour=9)`
+*(Runs on the 25th of Jan, Apr, Jul, Oct — approximately when most Q3/Q4/Q1/Q2 results are out)*
+
+---
+
+## Important Implementation Notes
+
+1. **Section 6 (Credit Cards)** — only show if `cc_book: true` in the bank's profile. For banks with `cc_book: false`, replace the section with a note like *"This bank does not have a credit card portfolio."*
+
+2. **Alert banners** — if a bank profile has an `"alert"` field, show a prominent amber warning banner at the top of the page. Currently applies to IndusInd (accounting discrepancy) and ESAF (GNPA stress).
+
+3. **SBI Cards is special** — it has no deposits, no CASA, no CRAR in the traditional bank sense. Replace Sections 2 and 5 with CC-specific balance sheet and capital adequacy metrics.
+
+4. **NBFCs are special** — they have `aum_cr` instead of `gross_advances_cr` and `borrowings_cr` instead of `deposits_cr`. The template should check `type: "NBFC"` and adapt field labels accordingly.
+
+5. **Peer comparison (Section 9)** — use the appropriate peer group:
+   - PSU banks compare against: PSU peer avg
+   - Large private banks (HDFC, ICICI, Axis, Kotak): Private bank avg
+   - Mid-size private: Mid-size avg
+   - SFBs: SFB cohort avg
+   - NBFCs: NBFC peer avg (by segment)
+
+6. **Back navigation** — each bank page has a breadcrumb `← Back to Banks` that returns to whatever table the user came from (use `document.referrer` or a `from` query param).
+
+7. **Data completeness** — some smaller banks (Jana, ESAF, Suryoday, Nainital) have fewer data points. The template should gracefully hide empty sections rather than showing "N/A" across the board — omit the section entirely if all its fields are null.

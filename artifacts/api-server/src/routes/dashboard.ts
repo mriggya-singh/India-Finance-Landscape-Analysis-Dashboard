@@ -4,16 +4,13 @@ import { resolve } from "path";
 import { fileURLToPath } from "url";
 import { dirname } from "path";
 import { runDataRefresh } from "../lib/data-fetcher.js";
+import { fetchAllNews, loadCachedNews } from "../lib/news-fetcher.js";
 
-// DATA_DIR: resolve relative to this file's location so it works regardless of cwd.
-// In dev:  __filename → .../artifacts/api-server/src/routes/dashboard.ts  → ../../data
-// In prod: __filename → .../artifacts/api-server/dist/index.mjs           → ../data
-// We detect which level we're at by checking whether the path contains "/dist/".
 const _thisFile = fileURLToPath(import.meta.url);
 const _thisDir  = dirname(_thisFile);
 const DATA_DIR  = _thisDir.includes("/dist")
-  ? resolve(_thisDir, "..", "data")        // prod: dist/ → ../data
-  : resolve(_thisDir, "..", "..", "data"); // dev: src/routes/ → ../../data
+  ? resolve(_thisDir, "..", "data")
+  : resolve(_thisDir, "..", "..", "data");
 
 const DASH_TOKEN = process.env["DASH_TOKEN"] ?? "dev-token";
 
@@ -48,12 +45,72 @@ router.get("/data", (_req, res) => {
 router.get("/bank/:slug", (req, res) => {
   const { slug } = req.params;
   const safeSlug = slug.replace(/[^a-z0-9-]/g, "");
-  const data = loadJson(`bank_${safeSlug}.json`, null);
-  if (!data) {
-    res.status(404).json({ error: `Bank profile not found: ${safeSlug}` });
+
+  // 1. Try individual file first (e.g. bank_hdfc-bank.json — highly detailed)
+  const individual = loadJson(`bank_${safeSlug}.json`, null);
+  if (individual) {
+    res.json(individual);
     return;
   }
-  res.json(data);
+
+  // 2. Fall back to bank_profiles.json
+  const profiles = loadJson("bank_profiles.json", {}) as Record<string, unknown>;
+  const profile = profiles[safeSlug];
+  if (profile) {
+    res.json(profile);
+    return;
+  }
+
+  res.status(404).json({ error: `Bank profile not found: ${safeSlug}` });
+});
+
+// GET /api/news — returns filtered news articles
+router.get("/news", (req, res) => {
+  const { tag, bank, limit } = req.query as Record<string, string | undefined>;
+  const cached = loadCachedNews();
+
+  let articles = cached.articles;
+
+  if (tag && tag !== "All") {
+    articles = articles.filter(a => a.category === tag);
+  }
+
+  if (bank) {
+    const bankName = bank.split("-").map((w: string) => w[0]?.toUpperCase() + w.slice(1)).join(" ");
+    articles = articles.filter(a =>
+      a.bank_tags.some((t: string) => t.toLowerCase().includes(bank.toLowerCase()) || bankName.toLowerCase().includes(t.toLowerCase()))
+    );
+    // If fewer than desired, fill with top Regulation or Payments articles
+    if (articles.length < 5) {
+      const filler = cached.articles
+        .filter(a => (a.category === "Regulation" || a.category === "Payments") && !articles.find(x => x.id === a.id))
+        .slice(0, 5 - articles.length);
+      articles = [...articles, ...filler];
+    }
+  }
+
+  if (limit) {
+    const n = parseInt(limit, 10);
+    if (!isNaN(n) && n > 0) articles = articles.slice(0, n);
+  }
+
+  res.json({
+    articles,
+    last_fetched: cached.last_fetched,
+    total: articles.length,
+  });
+});
+
+// GET /trigger-news-update — manual refresh
+router.get("/trigger-news-update", async (_req, res) => {
+  try {
+    console.log("[news] Manual refresh triggered…");
+    const result = await fetchAllNews();
+    res.json({ status: "ok", fetched: result.total, last_fetched: result.last_fetched });
+  } catch (err) {
+    console.error("[news] Manual refresh failed:", err);
+    res.status(500).json({ status: "error", error: (err as Error).message });
+  }
 });
 
 router.get("/status", (_req, res) => {
@@ -103,5 +160,19 @@ router.post("/refresh", async (req, res) => {
     });
   }
 });
+
+// Seed news on startup (async, non-blocking)
+setTimeout(() => {
+  const cached = loadCachedNews();
+  if (cached.total === 0) {
+    console.log("[news] Seeding news.json on startup…");
+    fetchAllNews().catch(err => console.error("[news] Seed failed:", err));
+  }
+  // Schedule 6-hourly refresh
+  setInterval(() => {
+    console.log("[news] Scheduled 6-hour refresh…");
+    fetchAllNews().catch(err => console.error("[news] Scheduled refresh failed:", err));
+  }, 6 * 60 * 60 * 1000);
+}, 5000);
 
 export default router;

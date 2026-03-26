@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import { useGetDashboardData } from "@workspace/api-client-react";
 import { Card, CardHeader, CardTitle, CardContent, PageHeader, DataTable } from "@/components/ui";
 import { formatCurrency, formatPercent } from "@/lib/utils";
@@ -5,6 +6,8 @@ import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend, CartesianGrid, Cell
 } from "recharts";
 import { Lightbulb } from "lucide-react";
+
+const bankSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
 export default function SFBMetrics() {
   const { data } = useGetDashboardData();
@@ -96,7 +99,9 @@ export default function SFBMetrics() {
             filename="SFB_Metrics"
             data={tableData} 
             columns={[
-              { header: "Bank", accessorKey: "name", cell: row => <span className="font-bold text-foreground">{row.name}</span> },
+              { header: "Bank", accessorKey: "name", cell: row => (
+                <Link href={`/bank/${bankSlug(row.name)}`} className="font-bold text-foreground hover:text-primary hover:underline underline-offset-2 transition-colors">{row.name}</Link>
+              ) },
               { header: "Loans (Cr)", tooltip: { scope: "Whole bank | Per SFB | ₹ Crore", definition: "Total net advances across ALL loan types — microfinance, vehicle loans, MSME, housing, agriculture. NOT credit card specific. SFBs (except AU) have no CC book.", fintech_note: "SFBs primarily lend to underserved segments. AU is unique in having a universal bank licence since Apr 2024." }, cell: row => formatCurrency(row.loans, 'none') },
               { header: "Deposits (Cr)", tooltip: { scope: "Whole bank | Per SFB | ₹ Crore", definition: "Total customer deposits including savings, current, and fixed deposits. SFBs can take deposits unlike MFIs." }, cell: row => formatCurrency(row.deposits, 'none') },
               { header: "CD Ratio", tooltip: { scope: "Whole bank | Per SFB | %", definition: "Credit-to-Deposit Ratio = Loans ÷ Deposits. Above 100% means the bank is lending more than it takes in deposits — relies on borrowed funds. RBI monitors this for liquidity risk.", fintech_note: "AU at 97.5% is high — near-fully deployed. Leaves little room for rapid loan growth without raising more deposits." }, cell: row => formatPercent(row.cdRatio) },

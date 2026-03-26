@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import { useGetDashboardData } from "@workspace/api-client-react";
 import { Card, CardHeader, CardTitle, CardContent, PageHeader, DataTable } from "@/components/ui";
 import { formatPercent } from "@/lib/utils";
@@ -6,6 +7,8 @@ import {
   ScatterChart, Scatter, ZAxis
 } from "recharts";
 import { Lightbulb } from "lucide-react";
+
+const bankSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
 export default function NBFCWatch() {
   const { data } = useGetDashboardData();
@@ -163,7 +166,7 @@ export default function NBFCWatch() {
               { header: "NBFC", accessorKey: "name", cell: row => (
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: row.color }} />
-                  <span className="font-bold text-foreground">{row.name}</span>
+                  <Link href={`/bank/${bankSlug(row.name)}`} className="font-bold text-foreground hover:text-primary hover:underline underline-offset-2 transition-colors">{row.name}</Link>
                 </div>
               )},
               { header: "AUM (₹ Cr)", tooltip: { scope: "Whole NBFC | ALL loan types | ₹ Crore", definition: "Assets Under Management — the total outstanding loan book of the NBFC across all products (auto, consumer, gold, SME, etc.). Equivalent to 'Loans' for a bank.", fintech_note: "NBFCs cannot take deposits — they fund their loan books through bank loans, NCDs, and securitisation." }, cell: row => <span className="font-medium">{Number(row.aum).toLocaleString('en-IN')}</span> },

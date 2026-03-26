@@ -4,7 +4,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Layout } from "@/components/layout";
 
-// Pages
 import Overview from "@/pages/overview";
 import CCIndia from "@/pages/cc-india";
 import UPIPayments from "@/pages/upi-payments";
@@ -17,13 +16,14 @@ import MacroRegulatory from "@/pages/macro-regulatory";
 import DCAndPPI from "@/pages/dc-ppi";
 import MacroTailwinds from "@/pages/macro-tailwinds";
 import BankDetail from "@/pages/bank-detail";
+import NewsPage from "@/pages/news";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       refetchOnWindowFocus: false,
-      staleTime: 5 * 60 * 1000, // 5 minutes
+      staleTime: 5 * 60 * 1000,
     },
   },
 });
@@ -43,6 +43,7 @@ function Router() {
         <Route path="/macro" component={MacroRegulatory} />
         <Route path="/dc-ppi" component={DCAndPPI} />
         <Route path="/macro-tailwinds" component={MacroTailwinds} />
+        <Route path="/news" component={NewsPage} />
         <Route path="/bank/:slug" component={BankDetail} />
         <Route component={NotFound} />
       </Switch>

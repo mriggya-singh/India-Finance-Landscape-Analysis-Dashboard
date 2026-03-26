@@ -61,12 +61,18 @@ A full-stack internal intelligence tool for Falcon Fintech's CEO to monitor Indi
 9. Macro & Regulatory — GDP/CPI/Repo chart, Credit Growth/G-Sec/INR/USD chart, full quarterly table (7 columns), regulatory timeline
 10. DC & PPI — Digital Commerce and Prepaid Payment Instruments tab
 11. Macro Tailwinds — Structural tailwind driver cards, regulatory timeline
+12. Market News (`/news`) — live RSS aggregation: 12 feeds (ET, Business Standard, FE, Mint, CNBC, BQ Prime, RBI), category filter pills, source checkboxes, dark news cards (`#1C1C26`), pagination, 6-hour auto-refresh
 
 **Bank Landing Pages** (`/bank/:slug`):
-- `bank-detail.tsx` — 9-section landing page: At a Glance KPIs, Balance Sheet, Asset Quality, Profitability trend + P&L, Capital Adequacy, CC Deep-Dive, Loan Book donut, Digital & Payments grid, Peer Comparison table
-- HDFC Bank (`/bank/hdfc-bank`) — LIVE with `bank_hdfc-bank.json`
-- All other banks — show "Coming Soon" gracefully
+- `bank-detail.tsx` — Generic template detects data format: `bank.at_a_glance` → HDFC-specific 9-section page; `bank.kpis` → generic bank/NBFC/CC-company page
+- HDFC Bank (`/bank/hdfc-bank`) — LIVE: `bank_hdfc-bank.json` (full 9-section detail)
+- 28 more banks — LIVE via `bank_profiles.json`: all private/PSU/SFB/NBFC with At a Glance, Balance Sheet, Asset Quality, Profitability, Capital, CC book, Loan Mix, Digital
+- NBFC layout: AUM instead of Advances, Borrowings instead of Deposits, CASA hidden
+- CC Company layout: SBI Cards special rendering with pure CC metrics
+- Alert banners for stressed banks (IndusInd, ESAF), Note banners for context
+- `BankNewsSection` at bottom of ALL bank pages — pulls latest news by bank name
 - `bankSlug()` utility: `name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')`
+- Bank links in: Banks (CC), SFB Metrics, NBFC Watch, SCB Universe tables
 
 **Global MetricTooltip Component** (`components/ui.tsx`):
 - `MetricTooltip` — portal-based, edge-aware, dark (`#1C1C26`) tooltip with `createPortal` to document.body
@@ -78,9 +84,18 @@ A full-stack internal intelligence tool for Falcon Fintech's CEO to monitor Indi
 
 **API Routes:**
 - `GET /api/data` — all dashboard data combined
-- `GET /api/bank/:slug` — individual bank profile (reads `bank_${slug}.json`)
+- `GET /api/bank/:slug` — bank profile: tries `bank_${slug}.json` first, falls back to `bank_profiles.json`
+- `GET /api/news` — filtered news articles (query: `tag=`, `bank=`, `limit=`)
+- `GET /api/trigger-news-update` — manual RSS refresh
 - `GET /api/status` — data freshness status
-- `POST /api/refresh?token=<DASH_TOKEN>` — manual refresh trigger
+- `POST /api/refresh?token=<DASH_TOKEN>` — manual dashboard data refresh
+
+**News System:**
+- `src/lib/news-fetcher.ts` — Node.js RSS service using `rss-parser` npm package
+- 12 RSS feeds: Economic Times (Banking, Markets, Fintech), Business Standard (Finance, Banking), Financial Express, Mint, CNBC TV18, BQ Prime, RBI
+- Keyword filtering for relevance + category assignment (Falcon-Relevant, Regulation, Payments, Cards, Fintech, Banking, Bank News)
+- Auto-seeded on startup (if news.json is empty); 6-hour scheduled refresh via setInterval
+- `rss-parser` installed in `@workspace/api-server`
 
 **Data Files** (in `artifacts/api-server/data/`):
 - `cc_monthly.json` — 24M CC data (Mar-24–Feb-26): cards, spends, pos, ecom, vol, outstanding, ats
@@ -92,7 +107,9 @@ A full-stack internal intelligence tool for Falcon Fintech's CEO to monitor Indi
 - `meta.json` — timestamps, 187 data points, KPIs incl. outstanding, gsec10y, inr_usd, credit_growth_yoy
 - `nbfc.json` — 10 NBFCs: aum, pat, gnpa, nim, roa, roe, creditGrowthYoy, focus
 - `scb_full.json` — 31 SCBs (12 public + 19 private): loans, deposits, gnpa, nim, roa, roe, crar, creditGrowthYoy
-- `bank_hdfc-bank.json` — HDFC Bank full profile: at_a_glance, balance_sheet, asset_quality, profitability, profitability_trend, capital, credit_card, loan_book, digital, peer_comparison
+- `bank_hdfc-bank.json` — HDFC Bank full profile (9-section): at_a_glance, balance_sheet, asset_quality, profitability, profitability_trend, capital, credit_card, loan_book, digital, peer_comparison
+- `bank_profiles.json` — 28 banks (all types): SBI Cards, ICICI, Axis, Kotak, IndusInd, RBL, Yes, IDFC FIRST, Federal, Bandhan, SBI, BoB, PNB, Canara, Union Bank, Indian Bank, Bank of India, AU SFB, Equitas, Ujjivan, Jana, ESAF, Suryoday, Bajaj Finance, Shriram, Chola, Muthoot, Mahindra Finance
+- `news.json` — cached news articles: articles[], last_fetched, total
 
 **Environment Variables:**
 - `DASH_TOKEN` — token for /api/refresh endpoint protection
