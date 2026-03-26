@@ -114,14 +114,14 @@ export default function CCIndia() {
             data={data.cc_monthly} 
             columns={[
               { header: "Month", accessorKey: "m", cell: row => <div className="font-medium">{row.m}</div> },
-              { header: "Cards (Cr)", cell: row => formatCurrency(row.cards, 'cr_mn') },
-              { header: "Total Spends (₹ Cr)", cell: row => formatCurrency(row.spends, 'cr') },
-              { header: "Outstanding (₹ Cr)", cell: row => row.outstanding ? <span className="font-medium">{row.outstanding.toLocaleString('en-IN')}</span> : '-' },
-              { header: "Avg Ticket (₹)", cell: row => row.ats ? <span>{row.ats.toLocaleString('en-IN')}</span> : '-' },
-              { header: "PoS (₹ Cr)", cell: row => formatCurrency(row.pos, 'cr') },
-              { header: "E-com (₹ Cr)", cell: row => formatCurrency(row.ecom, 'cr') },
-              { header: "Volume (Cr txn)", cell: row => formatCurrency(row.vol, 'cr_mn') },
-              { header: "Src", cell: row => <SourceBadge src={row.src} /> }
+              { header: "Cards (Cr)", tooltip: { scope: "CC-specific | System-wide", definition: "Total live credit cards across all banks in India. Source: RBI monthly ATM/Card statistics.", fintech_note: "Growth slowed post-Nov 2023 RBI risk-weight hike raising capital requirements for unsecured CC lending." }, cell: row => formatCurrency(row.cards, 'cr_mn') },
+              { header: "Total Spends (₹ Cr)", tooltip: { scope: "CC-specific | System-wide | ₹ Crore", definition: "Total CC purchases in India — PoS + e-commerce. Excludes ATM cash advances and EMI conversions.", fintech_note: "Seasonal dips in Feb (fewer calendar days) and summer. YoY comparison is more reliable than MoM." }, cell: row => formatCurrency(row.spends, 'cr') },
+              { header: "Outstanding (₹ Cr)", tooltip: { scope: "CC-specific | System-wide | ₹ Crore", definition: "Total amount owed by all CC holders — the industry's collective CC loan book. Includes revolving balances and EMI on-book amounts.", fintech_note: "Revolver rate (~35–40% of spenders) drives NIM for CC issuers. Outstanding growing 17–18% YoY." }, cell: row => row.outstanding ? <span className="font-medium">{row.outstanding.toLocaleString('en-IN')}</span> : '-' },
+              { header: "Avg Ticket (₹)", tooltip: { scope: "CC-specific | System-wide | ₹ per transaction", definition: "Average value per CC transaction = Total Spends ÷ Number of Transactions. Declining slowly as small-ticket e-com grows.", fintech_note: "Avg ticket ~₹3,800–4,200. Rising e-com micro-transactions compress ATS; offline/luxury purchases inflate it." }, cell: row => row.ats ? <span>{row.ats.toLocaleString('en-IN')}</span> : '-' },
+              { header: "PoS (₹ Cr)", tooltip: { scope: "CC-specific | In-store | ₹ Crore", definition: "CC spends made at physical point-of-sale terminals (in-store swipes/taps). Excludes online." }, cell: row => formatCurrency(row.pos, 'cr') },
+              { header: "E-com (₹ Cr)", tooltip: { scope: "CC-specific | Online | ₹ Crore", definition: "CC spends made on e-commerce and online platforms. Now ~52% of total CC spends — structural shift from physical to digital." }, cell: row => formatCurrency(row.ecom, 'cr') },
+              { header: "Volume (Cr txn)", tooltip: { scope: "CC-specific | System-wide | Crore transactions", definition: "Total number of CC transactions in the month (PoS + e-com). Used to compute Average Ticket Size." }, cell: row => formatCurrency(row.vol, 'cr_mn') },
+              { header: "Src", tooltip: { definition: "A = Actual data published by RBI. E = Estimate based on trend extrapolation or partial data." }, cell: row => <SourceBadge src={row.src} /> }
             ]} 
           />
         </CardContent>

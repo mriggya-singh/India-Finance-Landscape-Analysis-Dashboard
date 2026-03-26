@@ -1,0 +1,548 @@
+# Replit Prompt — HDFC Bank Landing Page + Global Metric Tooltips
+
+Two updates in this prompt:
+1. **Individual bank landing page** — starting with HDFC Bank, clickable from the Banks (CC) table
+2. **Hover tooltips** on every metric label across the entire dashboard
+
+---
+
+## UPDATE 1 — Global Metric Hover Tooltips
+
+Add a hover tooltip (info bubble `ⓘ`) next to **every column header and KPI label** across all pages. On hover, show a dark card with: metric name, what it measures, what scope it covers (whole bank vs CC-only vs macro), and why it matters for a fintech audience.
+
+### Implementation
+- Small `ⓘ` icon placed immediately after every metric label in table headers and KPI tiles
+- Tooltip card: dark `#1C1C26` background, `#F4F4F5` text, `border: 1px solid rgba(255,255,255,0.1)`, border-radius 10px, max-width 280px, z-index 999
+- Appears on hover (desktop) and on tap (mobile)
+- Tooltip should NOT clip off-screen — detect edge and flip direction if needed
+- Dismiss on click-outside on mobile
+
+---
+
+### Tooltip Definitions — ALL metrics, by section
+
+#### Overview KPI Tiles
+```json
+{
+  "CC Cards in Force": {
+    "label": "Credit Cards in Force",
+    "scope": "CC-specific | System-wide",
+    "definition": "Total number of live credit cards held by customers across all banks in India. Shown in Crore (1 Cr = 10 million). Source: RBI monthly ATM/Card statistics.",
+    "fintech_note": "Proxy for addressable CC market. Growth slowdown post-Nov 2023 RBI risk-weight hike."
+  },
+  "CC Monthly Spends": {
+    "label": "Credit Card Monthly Spends",
+    "scope": "CC-specific | System-wide | ₹ Crore",
+    "definition": "Total value of purchases made using credit cards in India in one month. Includes PoS (in-store) and e-commerce transactions. Does NOT include ATM withdrawals or EMI conversions.",
+    "fintech_note": "MoM drops in Feb (fewer days) and summer months are seasonal, not structural."
+  },
+  "CC Outstanding Balance": {
+    "label": "CC Receivables / Outstanding Balance",
+    "scope": "CC-specific | System-wide | ₹ Crore",
+    "definition": "Total amount owed by all credit card holders across India — i.e., the collective CC loan book. Includes revolving balances (not paid in full) + EMI conversions. NOT total bank loan books.",
+    "fintech_note": "Revolver rate (~35–40% of spenders don't pay in full) drives NIM for CC issuers."
+  },
+  "UPI Vol": {
+    "label": "UPI Transaction Volume",
+    "scope": "UPI | System-wide | Crore transactions",
+    "definition": "Total number of UPI transactions (P2P + P2M) processed across all banks in a month. Shown in Crore. 1 Crore = 10 million. Source: NPCI monthly data.",
+    "fintech_note": "Includes merchant payments, bill pay, transfers. Does NOT include Aadhaar Pay or USSD."
+  },
+  "UPI Value": {
+    "label": "UPI Transaction Value",
+    "scope": "UPI | System-wide | ₹ Lakh Crore",
+    "definition": "Total rupee value of all UPI transactions in a month. 1 Lakh Crore = ₹1 Trillion. Source: NPCI monthly data.",
+    "fintech_note": "Value-per-transaction (VPT) declining over time as low-value merchant payments grow — healthy sign of mass adoption."
+  },
+  "Repo Rate": {
+    "label": "RBI Repo Rate",
+    "scope": "Macro | Policy rate | %",
+    "definition": "The rate at which RBI lends overnight money to commercial banks. Set by the Monetary Policy Committee (MPC) every 2 months. When Repo falls, banks' cost of borrowing from RBI falls → they can reduce lending rates.",
+    "fintech_note": "Rate cuts → cheaper credit → higher loan growth. Currently 5.25% after cumulative –125bps cuts since Feb 2025."
+  },
+  "10Y G-Sec Yield": {
+    "label": "10-Year Government Securities Yield",
+    "scope": "Macro | Risk-free rate | %",
+    "definition": "Annual yield on 10-year Indian government bonds — the benchmark risk-free rate. Determines cost of long-term capital. When yields rise, equity valuations and lending margins get compressed.",
+    "fintech_note": "Fintech valuations and NBFC borrowing costs are sensitive to G-Sec movements. INR/USD shown alongside — tracks rupee strength."
+  },
+  "System Credit Growth": {
+    "label": "Bank Credit Growth (YoY)",
+    "scope": "Macro | System-wide | % YoY",
+    "definition": "Year-on-year growth in total outstanding loans across all Scheduled Commercial Banks in India. Published monthly by RBI. Includes all loan types: retail, corporate, agriculture, MSME.",
+    "fintech_note": "GNPA shown below is system-wide gross NPA ratio — measures overall banking system health, not CC-specific."
+  }
+}
+```
+
+#### Banks (CC) Table
+```json
+{
+  "Cards (Cr)": {
+    "scope": "CC-specific | Per bank",
+    "definition": "Number of live credit cards issued by this bank, shown in Crore. CC-only count — does not include debit cards or prepaid cards.",
+    "fintech_note": "Market share of issuance. HDFC is #1 with ~2.15 Cr cards."
+  },
+  "Cards YoY": {
+    "scope": "CC-specific | Per bank",
+    "definition": "Year-on-year % growth in cards in force. Negative means the bank is net cancelling cards (e.g. RBL, IndusInd pulling back from risky sourcing).",
+    "fintech_note": "Declining issuer card count = tightening credit standards, often precedes NPA stress."
+  },
+  "Outstanding (₹ Cr)": {
+    "scope": "CC-specific | Per bank | ₹ Crore",
+    "definition": "Total credit card receivables — the amount owed to this bank by its credit card customers. CC loan book only. Does NOT include the bank's total loan portfolio (home loans, personal loans, etc.).",
+    "fintech_note": "For SBI Cards: this IS their entire book since they're a pure-play CC company."
+  },
+  "Spend Share": {
+    "scope": "CC-specific | Per bank | % of market",
+    "definition": "This issuer's share of total industry credit card spending. HDFC at 28.4% means ₹28.4 of every ₹100 spent on CCs in India goes through an HDFC credit card.",
+    "fintech_note": "Spend share > card share = premium positioning. ICICI has 20% spend share with 17% card share = higher spend per card."
+  },
+  "Spend/Card (₹)": {
+    "scope": "CC-specific | Per bank | ₹/month",
+    "definition": "Average monthly spending per active credit card for this issuer. High Spend/Card = premium or corporate card base. Low = mass-market or inactive card book.",
+    "fintech_note": "HDFC at ₹19,200/card vs PNB at ₹6,500/card = very different customer profiles."
+  },
+  "GNPA %": {
+    "scope": "CC-specific | Per bank | % of CC book",
+    "definition": "Gross Non-Performing Assets as % of this bank's credit card portfolio specifically — NOT the whole bank. A CC account is NPA when overdue >90 days. Higher GNPA = higher write-offs, lower profitability on CC book.",
+    "fintech_note": "For SBI Cards (pure CC company), this is their total GNPA. For HDFC Bank, this is CC portfolio GNPA only — bank-level GNPA may differ."
+  },
+  "Trend": {
+    "scope": "CC-specific | Per bank",
+    "definition": "Direction of cards-in-force growth over the last 4 quarters. ↑ = growing, → = stable, ↓ = declining card base.",
+    "fintech_note": ""
+  }
+}
+```
+
+#### SFB Metrics Table
+```json
+{
+  "Loans (Cr)": {
+    "scope": "Whole bank | Per SFB | ₹ Crore",
+    "definition": "Total net advances across ALL loan types — microfinance, vehicle loans, MSME, housing, agriculture. NOT credit card specific. SFBs (except AU) have no CC book.",
+    "fintech_note": "SFBs primarily lend to underserved segments. AU is unique in having a universal bank licence since Apr 2024."
+  },
+  "Deposits (Cr)": {
+    "scope": "Whole bank | Per SFB | ₹ Crore",
+    "definition": "Total customer deposits including savings, current, and fixed deposits. SFBs can take deposits unlike MFIs.",
+    "fintech_note": ""
+  },
+  "CD Ratio": {
+    "scope": "Whole bank | Per SFB | %",
+    "definition": "Credit-to-Deposit Ratio = Loans ÷ Deposits. Above 100% means the bank is lending more than it takes in deposits — relies on borrowed funds. RBI monitors this for liquidity risk.",
+    "fintech_note": "AU at 97.5% is high — near-fully deployed. Leaves little room for rapid loan growth without raising more deposits."
+  },
+  "CASA %": {
+    "scope": "Whole bank | Per SFB | %",
+    "definition": "Current Account + Savings Account deposits as % of total deposits. CASA = zero or low-cost deposits. Higher CASA → lower cost of funds → better NIM. SFBs typically have 12–30% CASA vs 35–45% for large private banks.",
+    "fintech_note": "Low CASA is a structural cost disadvantage for SFBs. Building CASA is their #1 franchise challenge."
+  },
+  "GNPA %": {
+    "scope": "Whole bank | Per SFB | ALL loan types | %",
+    "definition": "Gross NPA as % of total gross advances across ALL loan segments — not CC-specific. Includes microfinance, vehicle, MSME, housing. Elevated GNPA at ESAF/Suryoday reflects MFI stress in Kerala/TN.",
+    "fintech_note": "MFI stress post-COVID and over-leveraging of borrowers drove GNPA up across SFBs in FY25–26."
+  },
+  "NIM %": {
+    "scope": "Whole bank | Per SFB | %",
+    "definition": "Net Interest Margin = (Interest Earned − Interest Paid) ÷ Average Earning Assets. SFBs have 6–10% NIM vs 3–4% for large banks because they lend at higher rates to higher-risk MFI segments.",
+    "fintech_note": "High NIM compensates for high credit costs. ROA is the true profitability metric after provisions."
+  },
+  "ROA %": {
+    "scope": "Whole bank | Per SFB | %",
+    "definition": "Return on Assets = PAT ÷ Average Total Assets (annualised). Measures how efficiently a bank converts its assets into profit. RBI benchmark: healthy banks should be >1%.",
+    "fintech_note": "ESAF at 0.5% is distressed. AU at 1.8% is best-in-class for SFBs."
+  },
+  "Branches": {
+    "scope": "Whole bank | Physical network",
+    "definition": "Number of physical bank branches. For SFBs, branches + business correspondents (BC) determine reach into underserved markets.",
+    "fintech_note": "Fintech co-lending partners use SFB branch networks for last-mile loan sourcing and collections."
+  }
+}
+```
+
+#### SCB Aggregate Table
+```json
+{
+  "Credit (L Cr)": {
+    "scope": "Whole bank group | ALL loan types | ₹ Lakh Crore",
+    "definition": "Total gross loans and advances by ALL banks in this group, across every loan category — home, auto, personal, CC, corporate, agriculture, MSME. NOT CC-specific.",
+    "fintech_note": "Private Sector Banks at ₹55 L Cr with 18.5% growth = fastest growing bank group."
+  },
+  "Deposits (L Cr)": {
+    "scope": "Whole bank group | ₹ Lakh Crore",
+    "definition": "Total customer deposits held by all banks in this group.",
+    "fintech_note": ""
+  },
+  "Credit Gr.": {
+    "scope": "Whole bank group | % YoY",
+    "definition": "Year-on-year growth in total loans for this bank group.",
+    "fintech_note": ""
+  },
+  "GNPA %": {
+    "scope": "Whole bank group | ALL loan types | %",
+    "definition": "Gross NPA as % of gross advances for the entire bank group across ALL loan types. System GNPA has fallen to multi-year lows (~2.8%) due to clean-up of legacy NPAs and write-offs.",
+    "fintech_note": "Nationalised banks still carry higher GNPA (4.5%) due to legacy corporate loan stress."
+  },
+  "CRAR %": {
+    "scope": "Whole bank group | Capital adequacy | %",
+    "definition": "Capital to Risk-weighted Assets Ratio. Regulatory minimum is 9% for commercial banks (11.5% for SFBs). Higher = more cushion against losses. Formula: (Tier 1 + Tier 2 Capital) ÷ Risk-Weighted Assets.",
+    "fintech_note": "Private banks at 17.5% CRAR = well capitalised, room to grow lending without raising equity."
+  },
+  "NIM %": {
+    "scope": "Whole bank group | ALL interest income | %",
+    "definition": "Net Interest Margin across all loan types for the group. NIM = (interest income − interest expense) ÷ average earning assets. Includes home loans, personal loans, CC, corporate — all categories.",
+    "fintech_note": "Private banks at 4.1% NIM vs nationalised banks at 2.9% = private banks have more profitable loan mixes."
+  },
+  "ROA %": {
+    "scope": "Whole bank group | %",
+    "definition": "Return on Assets — PAT as % of average assets, annualised. Benchmark: >1% is healthy, <0.5% is distressed.",
+    "fintech_note": ""
+  }
+}
+```
+
+#### SCB Universe Table
+```json
+{
+  "Loans (₹ Cr)": {
+    "scope": "Whole bank | ALL loan types | ₹ Crore",
+    "definition": "Gross advances across ALL loan categories — home loans, personal loans, credit cards, auto, corporate, agriculture, MSME. NOT credit card only.",
+    "fintech_note": "To convert to ₹ Lakh Crore: divide by 1,00,000."
+  },
+  "Deposits (₹ Cr)": {
+    "scope": "Whole bank | ₹ Crore",
+    "definition": "Total deposits — savings, current, and fixed deposits combined.",
+    "fintech_note": ""
+  },
+  "Credit Growth YoY": {
+    "scope": "Whole bank | ALL loan types | %",
+    "definition": "Year-on-year growth in this bank's total loan book, across all categories.",
+    "fintech_note": ""
+  }
+}
+```
+
+#### Macro Table
+```json
+{
+  "GDP YoY %": {
+    "scope": "Macro | India economy | %",
+    "definition": "Real GDP growth year-on-year at constant prices, per NSO (National Statistical Office). Q1FY26 = Apr–Jun 2025, Q2FY26 = Jul–Sep 2025, Q3FY26 = Oct–Dec 2025.",
+    "fintech_note": "GDP growth directly drives credit demand. 6.5–7% growth → strong retail lending environment."
+  },
+  "CPI %": {
+    "scope": "Macro | Retail inflation | %",
+    "definition": "Consumer Price Index inflation — year-on-year % change in a basket of retail goods and services. RBI's inflation target is 4% (+/–2%). CPI above 6% = RBI unlikely to cut rates.",
+    "fintech_note": "CPI at 4.0% in Q3FY26 = within target, enabled RBI to cut repo rates through FY26."
+  },
+  "Repo %": {
+    "scope": "Macro | RBI policy rate | %",
+    "definition": "RBI repo rate for that quarter. Cuts → cheaper bank borrowing from RBI → potential reduction in lending rates → higher credit offtake. Current: 5.25% after 5 cuts of 25bps each since Feb 2025.",
+    "fintech_note": "Each 25bps cut reduces EMI burden. Positive for retail lending and fintech BNPL products."
+  },
+  "Credit Growth %": {
+    "scope": "Macro | System-wide bank credit | % YoY",
+    "definition": "Year-on-year growth in total outstanding bank credit (loans) across all SCBs in India. Published monthly by RBI. Slowed from 20% in FY24 to 13–15% in FY26 due to RBI tightening on unsecured lending.",
+    "fintech_note": "15.5% in Q3FY26 reflects recovery from FY25 slowdown as rate cuts kick in."
+  },
+  "G-Sec 10Y %": {
+    "scope": "Macro | Risk-free rate | %",
+    "definition": "Annual yield on 10-year Indian Government Securities (bonds). Benchmark risk-free rate. Used to price all loans, bonds, and valuation models. Lower yield = cheaper long-term capital.",
+    "fintech_note": "NBFC borrowing costs and fintech valuations are anchored to G-Sec yields."
+  },
+  "INR/USD": {
+    "scope": "Macro | Currency | ₹ per $1",
+    "definition": "Indian Rupee exchange rate against the US Dollar. Higher number = weaker rupee. Depreciation increases import costs and impacts foreign investor returns on Indian assets.",
+    "fintech_note": "Relevant for fintechs with dollar-denominated funding rounds or cross-border payment flows."
+  }
+}
+```
+
+#### NBFC Watch Table
+```json
+{
+  "AUM (₹ Cr)": {
+    "scope": "Whole NBFC | ALL loan types | ₹ Crore",
+    "definition": "Assets Under Management — the total outstanding loan book of the NBFC across all products (auto, consumer, gold, SME, etc.). Equivalent to 'Loans' for a bank.",
+    "fintech_note": "NBFCs cannot take deposits — they fund their loan books through bank loans, NCDs, and securitisation."
+  },
+  "PAT (₹ Cr)": {
+    "scope": "Whole NBFC | Quarterly | ₹ Crore",
+    "definition": "Profit After Tax for the most recent quarter (Q3FY26). Quarterly figure — annualise by multiplying by 4.",
+    "fintech_note": ""
+  },
+  "Credit Growth": {
+    "scope": "Whole NBFC | % YoY",
+    "definition": "Year-on-year AUM growth. NBFCs are growing faster than banks (22–38% vs 13–18%) as they serve underserved segments banks don't reach.",
+    "fintech_note": "Poonawalla at 38% and Chola at 32% are fastest growing — fintech-partnered origination models."
+  },
+  "NIM %": {
+    "scope": "Whole NBFC | %",
+    "definition": "Net Interest Margin. Higher for NBFCs (7–13%) than banks (3–4%) because they lend at higher rates to higher-risk or underserved segments. Gold NBFCs (Muthoot, Manappuram) have 11–13% NIM.",
+    "fintech_note": "High NIM is offset by higher credit costs and higher cost of borrowing (no deposits)."
+  },
+  "ROE %": {
+    "scope": "Whole NBFC | % annualised",
+    "definition": "Return on Equity = PAT ÷ Average Net Worth. NBFCs are more leveraged than banks — higher ROE possible but higher risk. Bajaj Finance at 22% ROE = exceptional capital efficiency.",
+    "fintech_note": ""
+  }
+}
+```
+
+---
+
+## UPDATE 2 — HDFC Bank Individual Landing Page
+
+### Route
+`/bank/hdfc-bank` — accessible by clicking "HDFC Bank" anywhere in the dashboard (Banks CC table, SCB Universe table)
+
+### Page Structure
+
+The page should follow the same dark Falcon design system. Top of page: back button `← Banks`, bank name + logo placeholder, founding year badge, and a "Last updated: Q3FY26 (Dec 2025)" tag.
+
+---
+
+### Section 1 — At a Glance (6 KPI tiles)
+
+| Metric | Value | Sub-label |
+|--------|-------|-----------|
+| Gross Advances | ₹25.43 L Cr | +7.5% YoY |
+| Total Deposits | ₹25.63 L Cr | CASA: 35.5% |
+| PAT (Q3FY26) | ₹16,736 Cr | ROA: 1.94% |
+| GNPA | 1.42% | NNPA: 0.46% |
+| CRAR | 19.6% | CET1: 17.3% |
+| CC Cards | 2.15 Cr | #1 Issuer |
+
+---
+
+### Section 2 — Balance Sheet (Q3FY26)
+
+```json
+{
+  "total_assets_cr": 3880000,
+  "gross_advances_cr": 2543000,
+  "net_advances_cr": 2484000,
+  "total_deposits_cr": 2563000,
+  "casa_deposits_cr": 910000,
+  "savings_deposits_cr": 677000,
+  "current_deposits_cr": 233000,
+  "term_deposits_cr": 1653000,
+  "casa_ratio_pct": 35.5,
+  "net_worth_cr": 386000,
+  "borrowings_cr": 620000,
+  "credit_deposit_ratio_pct": 99.2
+}
+```
+
+Display as a 2-column table with tooltips. Note below: *"Credit-Deposit Ratio at 99.2% — HDFC is near fully deployed, relying partly on borrowings to fund loan growth."*
+
+---
+
+### Section 3 — Asset Quality (Q3FY26)
+
+```json
+{
+  "gnpa_cr": 36202,
+  "gnpa_pct": 1.42,
+  "nnpa_cr": 11430,
+  "nnpa_pct": 0.46,
+  "pcr_pct": 68.7,
+  "slippage_ratio_pct": 1.21,
+  "restructured_book_pct": 0.08,
+  "credit_cost_pct": 0.52
+}
+```
+
+Colour-code: GNPA <2% = green, 2–3.5% = amber, >3.5% = red.
+
+Tooltip definitions for this section:
+- **GNPA %**: Loans overdue >90 days as % of gross advances. Across ALL loan types, not CC-only.
+- **NNPA %**: Net NPA = GNPA minus provisions already set aside. Truer measure of actual loss exposure.
+- **PCR %**: Provision Coverage Ratio — what % of bad loans has the bank already provisioned for. 68.7% means ₹68.7 of every ₹100 of NPA is already covered by provisions.
+- **Slippage Ratio**: % of standard loans that turned NPA in the quarter. Lower = better loan underwriting.
+- **Credit Cost %**: Annual loan loss provisions as % of advances. HDFC at 0.52% = very low, best-in-class.
+
+---
+
+### Section 4 — Profitability (Q3FY26)
+
+```json
+{
+  "nii_cr": 30650,
+  "nim_pct": 3.43,
+  "other_income_cr": 11852,
+  "fee_income_cr": 7200,
+  "trading_gains_cr": 1100,
+  "operating_expenses_cr": 17810,
+  "cost_to_income_ratio_pct": 41.5,
+  "ppop_cr": 24692,
+  "provisions_cr": 3154,
+  "pat_cr": 16736,
+  "roa_pct": 1.94,
+  "roe_pct": 16.5,
+  "eps_rs": 21.58,
+  "yield_on_advances_pct": 9.48,
+  "cost_of_deposits_pct": 4.21,
+  "cost_of_funds_pct": 4.78
+}
+```
+
+Chart: Bar showing NII vs PPOP vs PAT trend (use last 4 quarters if available, otherwise just Q3FY26 single bar).
+
+Tooltip definitions:
+- **NII**: Net Interest Income = Total interest earned on loans minus interest paid on deposits/borrowings. Core banking revenue — all loan types combined.
+- **NIM %**: NII ÷ Average Earning Assets. Measures how profitably the bank deploys its assets. Declining due to deposit repricing.
+- **Other Income**: Fees (processing, forex, distribution), trading gains, recoveries from written-off accounts.
+- **PPOP**: Pre-Provisioning Operating Profit = Operating profit before deducting loan loss provisions. Measures earning power before credit risk.
+- **Cost-to-Income**: Operating expenses ÷ Total income. HDFC at 41.5% = lean vs PSU banks at 50–55%.
+- **Yield on Advances**: Average interest rate earned on all loans. 9.48% blended across retail + wholesale.
+- **Cost of Deposits**: Average interest paid on deposits. 4.21% — rising due to term deposit repricing post-rate hikes.
+
+---
+
+### Section 5 — Capital Adequacy
+
+```json
+{
+  "crar_pct": 19.6,
+  "tier1_pct": 17.3,
+  "cet1_pct": 17.3,
+  "tier2_pct": 2.3,
+  "rbi_minimum_crar_pct": 9.0,
+  "rbi_minimum_cet1_pct": 5.5,
+  "capital_buffer_over_minimum_pct": 10.6
+}
+```
+
+Tooltip: **CRAR** is the ratio of a bank's capital to its risk-weighted assets. RBI minimum is 9%. HDFC at 19.6% has more than double the required capital — meaning it can absorb significant losses before breaching regulatory limits, and has headroom for loan book growth without raising equity.
+
+---
+
+### Section 6 — Credit Card Deep-Dive
+
+```json
+{
+  "cards_in_force_mn": 21.5,
+  "market_rank": 1,
+  "market_share_cards_pct": 19.5,
+  "market_share_spends_pct": 28.4,
+  "monthly_spends_cr": 52000,
+  "cc_outstanding_cr": 75600,
+  "cc_gnpa_pct": 1.42,
+  "spend_per_card_rs": 19200,
+  "cc_as_pct_of_total_book": 3.0,
+  "revolver_rate_pct": 35,
+  "cards_yoy_growth_pct": 4.5,
+  "key_products": ["Infinia", "Regalia Gold", "Millennia", "Tata Neu HDFC", "Swiggy HDFC", "IRCTC HDFC"],
+  "co_brand_partners": ["Tata Neu", "Swiggy", "IRCTC", "Marriott", "IndianOil", "6E Rewards (IndiGo)"],
+  "emi_share_of_spends_pct": 28
+}
+```
+
+Note: *"HDFC's CC spend market share (28.4%) is significantly higher than its card share (19.5%), reflecting a premium card base with high spends per card."*
+
+Tooltip for **Revolver Rate**: % of credit card customers who do not pay their full bill and carry a balance — they pay interest. This is where CC companies earn most of their interest income.
+
+---
+
+### Section 7 — Loan Book Breakdown
+
+```json
+{
+  "retail_pct": 55,
+  "wholesale_pct": 45,
+  "retail_breakup": {
+    "home_loans_cr": 980000,
+    "personal_loans_cc_cr": 350000,
+    "auto_loans_cr": 180000,
+    "business_banking_cr": 150000,
+    "gold_loans_cr": 80000,
+    "education_loans_cr": 30000,
+    "other_retail_cr": 253000
+  },
+  "wholesale_breakup": {
+    "large_corporate_cr": 750000,
+    "commercial_banking_cr": 390000,
+    "emerging_corporates_cr": 0
+  },
+  "agriculture_cr": 310000
+}
+```
+
+Display as a donut chart (Retail vs Wholesale) with a breakdown table below.
+
+Tooltip: *"Retail loans shown are gross advances allocated by product type. Personal loans + CC (₹3.5 L Cr) is a combined figure — CC book alone is ~₹75,600 Cr."*
+
+---
+
+### Section 8 — Digital & Payments (Fintech-Relevant)
+
+```json
+{
+  "mobile_banking_active_users_mn": 50,
+  "internet_banking_registered_mn": 55,
+  "payzapp_users_mn": 15,
+  "smartHub_merchant_users_mn": 2,
+  "pos_terminals_deployed_mn": 4.5,
+  "merchant_acquiring_market_share_pct": 20,
+  "fastag_tags_issued_mn": 8,
+  "digital_loan_disbursal_pct": 58,
+  "upi_rank_issuer": "Top 3",
+  "upi_rank_acquirer": "Top 3",
+  "salary_accounts_mn": 15,
+  "co_lending_active": true,
+  "account_aggregator_fip": true,
+  "account_aggregator_fiu": true,
+  "credit_line_on_upi": true,
+  "api_banking_platform": "HDFC Bank Developer Portal",
+  "bnpl_product": "FlexiPay"
+}
+```
+
+Display as a 2-column info grid with icons. Include a "Fintech Partnership Relevance" callout box explaining what this means for a B2B fintech working with HDFC.
+
+Tooltip definitions for this section:
+- **Mobile Banking Active Users**: Monthly active users on HDFC MobileBanking app. Includes PayZapp.
+- **POS Terminals**: Number of point-of-sale machines deployed to merchants for card acceptance. HDFC is the largest acquirer.
+- **Merchant Acquiring Share**: HDFC's share of all card-swipe transactions by value at merchant terminals.
+- **Digital Loan Disbursal %**: % of retail loans where the entire journey (application to disbursement) happens digitally without branch visit.
+- **Account Aggregator FIP/FIU**: HDFC Bank shares customer financial data (FIP = Financial Information Provider) and consumes AA data for credit decisions (FIU = Financial Information User). Relevant for fintech partners using AA for underwriting.
+- **Credit Line on UPI**: HDFC Bank customers can access pre-approved credit lines directly via UPI apps — no separate card needed.
+- **Co-lending**: HDFC co-originates loans with fintech NBFCs — fintech sources the customer, HDFC provides the capital. Both share the loan at a pre-agreed ratio.
+
+---
+
+### Section 9 — Key Ratios Summary Table
+
+| Metric | HDFC Bank | Private Bank Avg | System Avg |
+|--------|-----------|-----------------|------------|
+| NIM % | 3.43 | 4.1 | 3.4 |
+| GNPA % | 1.42 | 2.2 | 2.8 |
+| ROA % | 1.94 | 1.8 | 1.3 |
+| CRAR % | 19.6 | 17.5 | 16.2 |
+| CASA % | 35.5 | 38.0 | 36.0 |
+| Cost-to-Income % | 41.5 | 44.0 | 48.0 |
+
+Highlight HDFC outperformance in green where it beats group average.
+
+---
+
+### Data Notes for Replit
+
+- All figures are Q3FY26 (Oct–Dec 2025) from HDFC Bank's officially published quarterly results
+- Loan figures in ₹ Crore; L Cr means Lakh Crore (÷1,00,000 to convert)
+- CC figures (cards, outstanding, spends) are CC-specific — NOT the bank's total loan book
+- GNPA % on the bank landing page refers to **whole bank GNPA** across all loan types, unless labeled CC-specific
+- Mobile/digital metrics are estimates based on HDFC Bank's FY25 annual report and Q3FY26 press releases
+- Peer comparison values (Private Bank Avg, System Avg) sourced from RBI's Quarterly BSR and SCB group data
+
+---
+
+### Routing & Navigation
+- Every bank name in the **Banks (CC)** table and **SCB Universe** table should be a clickable link → `/bank/[bank-slug]`
+- HDFC Bank slug: `hdfc-bank`
+- Landing page shares the same sidebar navigation — user can go back to main dashboard from any bank page
+- Add a breadcrumb: `Dashboard > Banks > HDFC Bank`
+- Page title: `HDFC Bank — Full Profile | Q3FY26`

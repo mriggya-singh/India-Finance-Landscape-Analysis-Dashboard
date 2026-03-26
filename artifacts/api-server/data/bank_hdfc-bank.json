@@ -1,0 +1,138 @@
+{
+  "slug": "hdfc-bank",
+  "name": "HDFC Bank",
+  "founded": 1994,
+  "last_updated": "Q3FY26 (Dec 2025)",
+  "at_a_glance": {
+    "gross_advances_lcr": 25.43,
+    "gross_advances_yoy": 7.5,
+    "total_deposits_lcr": 25.63,
+    "casa_pct": 35.5,
+    "pat_q3_cr": 16736,
+    "roa_pct": 1.94,
+    "gnpa_pct": 1.42,
+    "nnpa_pct": 0.46,
+    "crar_pct": 19.6,
+    "cet1_pct": 17.3,
+    "cc_cards_mn": 21.5,
+    "cc_rank": 1
+  },
+  "balance_sheet": {
+    "total_assets_cr": 3880000,
+    "gross_advances_cr": 2543000,
+    "net_advances_cr": 2484000,
+    "total_deposits_cr": 2563000,
+    "casa_deposits_cr": 910000,
+    "savings_deposits_cr": 677000,
+    "current_deposits_cr": 233000,
+    "term_deposits_cr": 1653000,
+    "casa_ratio_pct": 35.5,
+    "net_worth_cr": 386000,
+    "borrowings_cr": 620000,
+    "credit_deposit_ratio_pct": 99.2
+  },
+  "asset_quality": {
+    "gnpa_cr": 36202,
+    "gnpa_pct": 1.42,
+    "nnpa_cr": 11430,
+    "nnpa_pct": 0.46,
+    "pcr_pct": 68.7,
+    "slippage_ratio_pct": 1.21,
+    "restructured_book_pct": 0.08,
+    "credit_cost_pct": 0.52
+  },
+  "profitability": {
+    "nii_cr": 30650,
+    "nim_pct": 3.43,
+    "other_income_cr": 11852,
+    "fee_income_cr": 7200,
+    "trading_gains_cr": 1100,
+    "operating_expenses_cr": 17810,
+    "cost_to_income_ratio_pct": 41.5,
+    "ppop_cr": 24692,
+    "provisions_cr": 3154,
+    "pat_cr": 16736,
+    "roa_pct": 1.94,
+    "roe_pct": 16.5,
+    "eps_rs": 21.58,
+    "yield_on_advances_pct": 9.48,
+    "cost_of_deposits_pct": 4.21,
+    "cost_of_funds_pct": 4.78
+  },
+  "profitability_trend": [
+    { "quarter": "Q4FY25", "nii": 28473, "ppop": 22410, "pat": 16512 },
+    { "quarter": "Q1FY26", "nii": 29450, "ppop": 23100, "pat": 16175 },
+    { "quarter": "Q2FY26", "nii": 30020, "ppop": 23880, "pat": 16821 },
+    { "quarter": "Q3FY26", "nii": 30650, "ppop": 24692, "pat": 16736 }
+  ],
+  "capital": {
+    "crar_pct": 19.6,
+    "tier1_pct": 17.3,
+    "cet1_pct": 17.3,
+    "tier2_pct": 2.3,
+    "rbi_minimum_crar_pct": 9.0,
+    "rbi_minimum_cet1_pct": 5.5,
+    "capital_buffer_over_minimum_pct": 10.6
+  },
+  "credit_card": {
+    "cards_in_force_mn": 21.5,
+    "market_rank": 1,
+    "market_share_cards_pct": 19.5,
+    "market_share_spends_pct": 28.4,
+    "monthly_spends_cr": 52000,
+    "cc_outstanding_cr": 75600,
+    "cc_gnpa_pct": 1.42,
+    "spend_per_card_rs": 19200,
+    "cc_as_pct_of_total_book": 3.0,
+    "revolver_rate_pct": 35,
+    "cards_yoy_growth_pct": 4.5,
+    "emi_share_of_spends_pct": 28,
+    "key_products": ["Infinia", "Regalia Gold", "Millennia", "Tata Neu HDFC", "Swiggy HDFC", "IRCTC HDFC"],
+    "co_brand_partners": ["Tata Neu", "Swiggy", "IRCTC", "Marriott", "IndianOil", "6E Rewards (IndiGo)"]
+  },
+  "loan_book": {
+    "retail_pct": 55,
+    "wholesale_pct": 45,
+    "retail_breakup": {
+      "home_loans_cr": 980000,
+      "personal_loans_cc_cr": 350000,
+      "auto_loans_cr": 180000,
+      "business_banking_cr": 150000,
+      "gold_loans_cr": 80000,
+      "education_loans_cr": 30000,
+      "other_retail_cr": 253000
+    },
+    "wholesale_breakup": {
+      "large_corporate_cr": 750000,
+      "commercial_banking_cr": 390000
+    },
+    "agriculture_cr": 310000
+  },
+  "digital": {
+    "mobile_banking_active_users_mn": 50,
+    "internet_banking_registered_mn": 55,
+    "payzapp_users_mn": 15,
+    "smartHub_merchant_users_mn": 2,
+    "pos_terminals_deployed_mn": 4.5,
+    "merchant_acquiring_market_share_pct": 20,
+    "fastag_tags_issued_mn": 8,
+    "digital_loan_disbursal_pct": 58,
+    "upi_rank_issuer": "Top 3",
+    "upi_rank_acquirer": "Top 3",
+    "salary_accounts_mn": 15,
+    "co_lending_active": true,
+    "account_aggregator_fip": true,
+    "account_aggregator_fiu": true,
+    "credit_line_on_upi": true,
+    "api_banking_platform": "HDFC Bank Developer Portal",
+    "bnpl_product": "FlexiPay"
+  },
+  "peer_comparison": [
+    { "metric": "NIM %",             "hdfc": 3.43, "private_avg": 4.1, "system_avg": 3.4 },
+    { "metric": "GNPA %",            "hdfc": 1.42, "private_avg": 2.2, "system_avg": 2.8 },
+    { "metric": "ROA %",             "hdfc": 1.94, "private_avg": 1.8, "system_avg": 1.3 },
+    { "metric": "CRAR %",            "hdfc": 19.6, "private_avg": 17.5, "system_avg": 16.2 },
+    { "metric": "CASA %",            "hdfc": 35.5, "private_avg": 38.0, "system_avg": 36.0 },
+    { "metric": "Cost-to-Income %",  "hdfc": 41.5, "private_avg": 44.0, "system_avg": 48.0 }
+  ]
+}

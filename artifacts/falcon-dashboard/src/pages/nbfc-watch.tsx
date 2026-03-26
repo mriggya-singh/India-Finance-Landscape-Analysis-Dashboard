@@ -166,13 +166,13 @@ export default function NBFCWatch() {
                   <span className="font-bold text-foreground">{row.name}</span>
                 </div>
               )},
-              { header: "AUM (₹ Cr)", cell: row => <span className="font-medium">{Number(row.aum).toLocaleString('en-IN')}</span> },
-              { header: "PAT (₹ Cr)", cell: row => <span className="font-medium">{Number(row.pat).toLocaleString('en-IN')}</span> },
-              { header: "Credit Growth", cell: row => <span className={`font-semibold ${row.creditGrowthYoy >= 25 ? 'text-success' : row.creditGrowthYoy >= 15 ? 'text-teal' : 'text-foreground'}`}>+{row.creditGrowthYoy}%</span> },
-              { header: "NIM %", cell: row => formatPercent(row.nim) },
-              { header: "ROA %", cell: row => <span className={row.roa >= 3 ? 'text-success font-semibold' : row.roa >= 2 ? 'text-foreground' : 'text-warning'}>{formatPercent(row.roa)}</span> },
-              { header: "ROE %", cell: row => formatPercent(row.roe) },
-              { header: "GNPA %", cell: row => (
+              { header: "AUM (₹ Cr)", tooltip: { scope: "Whole NBFC | ALL loan types | ₹ Crore", definition: "Assets Under Management — the total outstanding loan book of the NBFC across all products (auto, consumer, gold, SME, etc.). Equivalent to 'Loans' for a bank.", fintech_note: "NBFCs cannot take deposits — they fund their loan books through bank loans, NCDs, and securitisation." }, cell: row => <span className="font-medium">{Number(row.aum).toLocaleString('en-IN')}</span> },
+              { header: "PAT (₹ Cr)", tooltip: { scope: "Whole NBFC | Quarterly | ₹ Crore", definition: "Profit After Tax for the most recent quarter (Q3FY26). Quarterly figure — annualise by multiplying by 4." }, cell: row => <span className="font-medium">{Number(row.pat).toLocaleString('en-IN')}</span> },
+              { header: "Credit Growth", tooltip: { scope: "Whole NBFC | % YoY", definition: "Year-on-year AUM growth. NBFCs are growing faster than banks (22–38% vs 13–18%) as they serve underserved segments banks don't reach.", fintech_note: "Poonawalla at 38% and Chola at 32% are fastest growing — fintech-partnered origination models." }, cell: row => <span className={`font-semibold ${row.creditGrowthYoy >= 25 ? 'text-success' : row.creditGrowthYoy >= 15 ? 'text-teal' : 'text-foreground'}`}>+{row.creditGrowthYoy}%</span> },
+              { header: "NIM %", tooltip: { scope: "Whole NBFC | %", definition: "Net Interest Margin. Higher for NBFCs (7–13%) than banks (3–4%) because they lend at higher rates to higher-risk or underserved segments. Gold NBFCs have 11–13% NIM.", fintech_note: "High NIM is offset by higher credit costs and higher cost of borrowing (no deposits)." }, cell: row => formatPercent(row.nim) },
+              { header: "ROA %", tooltip: { scope: "Whole NBFC | %", definition: "Return on Assets = PAT ÷ Average Total Assets. Measures how efficiently an NBFC converts assets to profit." }, cell: row => <span className={row.roa >= 3 ? 'text-success font-semibold' : row.roa >= 2 ? 'text-foreground' : 'text-warning'}>{formatPercent(row.roa)}</span> },
+              { header: "ROE %", tooltip: { scope: "Whole NBFC | % annualised", definition: "Return on Equity = PAT ÷ Average Net Worth. NBFCs are more leveraged than banks — higher ROE possible but higher risk. Bajaj Finance at 22% ROE = exceptional capital efficiency." }, cell: row => formatPercent(row.roe) },
+              { header: "GNPA %", tooltip: { scope: "Whole NBFC | ALL loan types | %", definition: "Gross NPA as % of total gross advances across ALL products. NBFCs serving subprime segments typically have higher GNPA." }, cell: row => (
                 <span className={row.gnpa > 4 ? 'text-danger font-bold' : row.gnpa > 2.5 ? 'text-warning font-semibold' : 'text-success font-semibold'}>
                   {formatPercent(row.gnpa)}
                 </span>

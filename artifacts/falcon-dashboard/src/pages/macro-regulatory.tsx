@@ -96,12 +96,12 @@ export default function MacroRegulatory() {
                 data={data.macro} 
                 columns={[
                   { header: "Quarter", accessorKey: "qtr", cell: row => <span className="font-bold">{row.qtr}</span> },
-                  { header: "GDP YoY %", cell: row => formatPercent(row.gdp) },
-                  { header: "CPI %", cell: row => formatPercent(row.cpi) },
-                  { header: "Repo %", cell: row => formatPercent(row.repo) },
-                  { header: "Credit Growth %", cell: row => row.creditGrowth ? <span className="font-medium text-navy">{row.creditGrowth.toFixed(1)}%</span> : '-' },
-                  { header: "G-Sec 10Y %", cell: row => row.gsec10y ? <span>{row.gsec10y.toFixed(2)}%</span> : '-' },
-                  { header: "INR/USD", cell: row => row.inrUsd ? <span>₹{row.inrUsd.toFixed(1)}</span> : '-' },
+                  { header: "GDP YoY %", tooltip: { scope: "Macro | India economy | %", definition: "Real GDP growth year-on-year at constant prices, per NSO (National Statistical Office). Q1FY26 = Apr–Jun 2025, Q2FY26 = Jul–Sep 2025, Q3FY26 = Oct–Dec 2025.", fintech_note: "GDP growth directly drives credit demand. 6.5–7% growth → strong retail lending environment." }, cell: row => formatPercent(row.gdp) },
+                  { header: "CPI %", tooltip: { scope: "Macro | Retail inflation | %", definition: "Consumer Price Index inflation — year-on-year % change in a basket of retail goods and services. RBI's inflation target is 4% (+/–2%). CPI above 6% = RBI unlikely to cut rates.", fintech_note: "CPI at 4.0% in Q3FY26 = within target, enabled RBI to cut repo rates through FY26." }, cell: row => formatPercent(row.cpi) },
+                  { header: "Repo %", tooltip: { scope: "Macro | RBI policy rate | %", definition: "RBI repo rate for that quarter. Cuts → cheaper bank borrowing from RBI → potential reduction in lending rates → higher credit offtake. Current: 5.25% after 5 cuts of 25bps each since Feb 2025.", fintech_note: "Each 25bps cut reduces EMI burden. Positive for retail lending and fintech BNPL products." }, cell: row => formatPercent(row.repo) },
+                  { header: "Credit Growth %", tooltip: { scope: "Macro | System-wide bank credit | % YoY", definition: "Year-on-year growth in total outstanding bank credit (loans) across all SCBs in India. Published monthly by RBI. Slowed from 20% in FY24 to 13–15% in FY26 due to RBI tightening on unsecured lending.", fintech_note: "15.5% in Q3FY26 reflects recovery from FY25 slowdown as rate cuts kick in." }, cell: row => row.creditGrowth ? <span className="font-medium text-navy">{row.creditGrowth.toFixed(1)}%</span> : '-' },
+                  { header: "G-Sec 10Y %", tooltip: { scope: "Macro | Risk-free rate | %", definition: "Annual yield on 10-year Indian Government Securities (bonds). Benchmark risk-free rate. Used to price all loans, bonds, and valuation models. Lower yield = cheaper long-term capital.", fintech_note: "NBFC borrowing costs and fintech valuations are anchored to G-Sec yields." }, cell: row => row.gsec10y ? <span>{row.gsec10y.toFixed(2)}%</span> : '-' },
+                  { header: "INR/USD", tooltip: { scope: "Macro | Currency | ₹ per $1", definition: "Indian Rupee exchange rate against the US Dollar. Higher number = weaker rupee. Depreciation increases import costs and impacts foreign investor returns on Indian assets.", fintech_note: "Relevant for fintechs with dollar-denominated funding rounds or cross-border payment flows." }, cell: row => row.inrUsd ? <span>₹{row.inrUsd.toFixed(1)}</span> : '-' },
                 ]} 
               />
             </CardContent>

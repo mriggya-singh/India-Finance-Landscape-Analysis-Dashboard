@@ -106,14 +106,14 @@ export default function SCBAggregate() {
             columns={[
               { header: "Bank Group", accessorKey: "group", cell: row => <span className={row.group === 'Total SCB' ? 'font-bold text-primary' : 'font-medium'}>{row.group}</span> },
               { header: "No. Banks", accessorKey: "banks" },
-              { header: "Credit (L Cr)", cell: row => formatCurrency(row.credit, 'none') },
-              { header: "Deposits (L Cr)", cell: row => formatCurrency(row.deposits, 'none') },
-              { header: "Credit Gr.", cell: row => row.creditGrowth ? formatPercent(row.creditGrowth) : '-' },
+              { header: "Credit (L Cr)", tooltip: { scope: "Whole bank group | ALL loan types | ₹ Lakh Crore", definition: "Total gross loans and advances by ALL banks in this group, across every loan category — home, auto, personal, CC, corporate, agriculture, MSME. NOT CC-specific.", fintech_note: "Private Sector Banks with 18.5% growth = fastest growing bank group." }, cell: row => formatCurrency(row.credit, 'none') },
+              { header: "Deposits (L Cr)", tooltip: { scope: "Whole bank group | ₹ Lakh Crore", definition: "Total customer deposits held by all banks in this group." }, cell: row => formatCurrency(row.deposits, 'none') },
+              { header: "Credit Gr.", tooltip: { scope: "Whole bank group | % YoY", definition: "Year-on-year growth in total loans for this bank group." }, cell: row => row.creditGrowth ? formatPercent(row.creditGrowth) : '-' },
               { header: "Deposit Gr.", cell: row => row.depositGrowth ? formatPercent(row.depositGrowth) : '-' },
-              { header: "GNPA %", cell: row => row.gnpa ? formatPercent(row.gnpa) : '-' },
-              { header: "CRAR %", cell: row => row.crar ? formatPercent(row.crar) : '-' },
-              { header: "NIM %", cell: row => row.nim ? formatPercent(row.nim) : '-' },
-              { header: "ROA %", cell: row => row.roa ? formatPercent(row.roa) : '-' }
+              { header: "GNPA %", tooltip: { scope: "Whole bank group | ALL loan types | %", definition: "Gross NPA as % of gross advances for the entire bank group across ALL loan types. System GNPA has fallen to multi-year lows (~2.8%) due to clean-up of legacy NPAs and write-offs.", fintech_note: "Nationalised banks still carry higher GNPA (4.5%) due to legacy corporate loan stress." }, cell: row => row.gnpa ? formatPercent(row.gnpa) : '-' },
+              { header: "CRAR %", tooltip: { scope: "Whole bank group | Capital adequacy | %", definition: "Capital to Risk-weighted Assets Ratio. Regulatory minimum is 9% for commercial banks (11.5% for SFBs). Formula: (Tier 1 + Tier 2 Capital) ÷ Risk-Weighted Assets.", fintech_note: "Private banks at 17.5% CRAR = well capitalised, room to grow lending without raising equity." }, cell: row => row.crar ? formatPercent(row.crar) : '-' },
+              { header: "NIM %", tooltip: { scope: "Whole bank group | ALL interest income | %", definition: "Net Interest Margin across all loan types for the group. NIM = (interest income − interest expense) ÷ average earning assets.", fintech_note: "Private banks at 4.1% NIM vs nationalised banks at 2.9% = private banks have more profitable loan mixes." }, cell: row => row.nim ? formatPercent(row.nim) : '-' },
+              { header: "ROA %", tooltip: { scope: "Whole bank group | %", definition: "Return on Assets — PAT as % of average assets, annualised. Benchmark: >1% is healthy, <0.5% is distressed." }, cell: row => row.roa ? formatPercent(row.roa) : '-' }
             ]} 
           />
         </CardContent>

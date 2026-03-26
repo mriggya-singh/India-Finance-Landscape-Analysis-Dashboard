@@ -1,4 +1,5 @@
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { Download, ChevronsUpDown, Search } from "lucide-react";
@@ -134,6 +135,94 @@ export function FilterPills({
   );
 }
 
+// METRIC TOOLTIP — portal-based, edge-aware, dark card
+export interface TooltipDef {
+  label?: string;
+  scope?: string;
+  definition: string;
+  fintech_note?: string;
+}
+
+export function MetricTooltip({ label, scope, definition, fintech_note }: TooltipDef) {
+  const [visible, setVisible] = React.useState(false);
+  const [style, setStyle] = React.useState<React.CSSProperties>({});
+  const btnRef = React.useRef<HTMLButtonElement>(null);
+
+  const compute = React.useCallback(() => {
+    if (!btnRef.current) return;
+    const rect = btnRef.current.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const TW = 280;
+    const TH = 200;
+
+    const newStyle: React.CSSProperties = {
+      position: 'fixed',
+      zIndex: 9999,
+      width: TW,
+      pointerEvents: 'none',
+    };
+
+    if (rect.left + TW < vw - 16) {
+      newStyle.left = rect.left;
+    } else {
+      newStyle.right = vw - rect.right;
+    }
+
+    if (rect.bottom + TH + 10 < vh) {
+      newStyle.top = rect.bottom + 6;
+    } else {
+      newStyle.bottom = vh - rect.top + 6;
+    }
+
+    setStyle(newStyle);
+  }, []);
+
+  React.useEffect(() => {
+    if (!visible) return;
+    const handler = (e: MouseEvent | TouchEvent) => {
+      if (btnRef.current && !btnRef.current.contains(e.target as Node)) {
+        setVisible(false);
+      }
+    };
+    document.addEventListener('mousedown', handler);
+    document.addEventListener('touchstart', handler);
+    return () => {
+      document.removeEventListener('mousedown', handler);
+      document.removeEventListener('touchstart', handler);
+    };
+  }, [visible]);
+
+  return (
+    <>
+      <button
+        ref={btnRef}
+        type="button"
+        aria-label="More information"
+        onMouseEnter={() => { compute(); setVisible(true); }}
+        onMouseLeave={() => setVisible(false)}
+        onClick={(e) => { e.stopPropagation(); compute(); setVisible(v => !v); }}
+        className="inline-flex items-center justify-center w-3.5 h-3.5 text-[11px] text-muted-foreground/50 hover:text-primary transition-colors cursor-help flex-shrink-0 select-none leading-none"
+      >
+        ⓘ
+      </button>
+      {visible && typeof document !== 'undefined' && createPortal(
+        <div style={style} className="bg-[#1C1C26] text-[#F4F4F5] border border-white/10 rounded-[10px] p-3 shadow-2xl">
+          {label && <p className="text-[11px] font-bold mb-1 text-white">{label}</p>}
+          {scope && <p className="text-[9px] text-white/50 uppercase tracking-wider mb-1.5 leading-tight">{scope}</p>}
+          <p className="text-[11px] leading-relaxed text-white/80">{definition}</p>
+          {fintech_note && (
+            <p className="text-[10px] text-blue-300 border-t border-white/10 pt-1.5 mt-1.5 leading-relaxed">
+              💡 {fintech_note}
+            </p>
+          )}
+        </div>,
+        document.body
+      )}
+    </>
+  );
+}
+
 // DATA TABLE
 export interface ColumnDef<T> {
   header: string;
@@ -141,6 +230,7 @@ export interface ColumnDef<T> {
   cell?: (row: T) => React.ReactNode;
   className?: string;
   sortable?: boolean;
+  tooltip?: TooltipDef;
 }
 
 export function DataTable<T extends Record<string, any>>({ 
@@ -188,7 +278,15 @@ export function DataTable<T extends Record<string, any>>({
               <TableHead key={i} className={cn("font-semibold tracking-wider", col.className)}>
                 <div className="flex items-center gap-1">
                   {col.header}
-                  <ChevronsUpDown className="w-3 h-3 opacity-50" />
+                  {col.tooltip && (
+                    <MetricTooltip
+                      label={col.tooltip.label || col.header}
+                      scope={col.tooltip.scope}
+                      definition={col.tooltip.definition}
+                      fintech_note={col.tooltip.fintech_note}
+                    />
+                  )}
+                  <ChevronsUpDown className="w-3 h-3 opacity-40 ml-0.5" />
                 </div>
               </TableHead>
             ))}

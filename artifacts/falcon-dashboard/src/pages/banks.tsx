@@ -1,10 +1,14 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { useGetDashboardData } from "@workspace/api-client-react";
 import { Card, CardHeader, CardTitle, CardContent, PageHeader, FilterPills, DataTable } from "@/components/ui";
+
 import { formatCurrency, formatPercent } from "@/lib/utils";
 import { 
   ResponsiveContainer, ScatterChart, Scatter, XAxis, YAxis, ZAxis, Tooltip, CartesianGrid, Cell
 } from "recharts";
+
+const bankSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
 export default function Banks() {
   const { data } = useGetDashboardData();
@@ -85,25 +89,25 @@ export default function Banks() {
               { header: "Bank", accessorKey: "name", cell: row => (
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: row.color }} />
-                  <span className="font-medium text-foreground">{row.name}</span>
+                  <Link href={`/bank/${bankSlug(row.name)}`} className="font-medium text-foreground hover:text-primary hover:underline underline-offset-2 transition-colors">{row.name}</Link>
                 </div>
               ) },
               { header: "Tier", accessorKey: "tier" },
-              { header: "Cards (Cr)", cell: row => formatCurrency(row.cards, 'cr_mn') },
-              { header: "Cards YoY", cell: row => {
+              { header: "Cards (Cr)", tooltip: { scope: "CC-specific | Per bank", definition: "Number of live credit cards issued by this bank, shown in Crore. CC-only count — does not include debit cards or prepaid cards.", fintech_note: "Market share of issuance. HDFC is #1 with ~2.15 Cr cards." }, cell: row => formatCurrency(row.cards, 'cr_mn') },
+              { header: "Cards YoY", tooltip: { scope: "CC-specific | Per bank | % YoY", definition: "Year-on-year % growth in cards in force. Negative means the bank is net cancelling cards (e.g. RBL, IndusInd pulling back from risky sourcing).", fintech_note: "Declining issuer card count = tightening credit standards, often precedes NPA stress." }, cell: row => {
                 const g = row.cardsGrowthYoy;
                 return <span className={`font-semibold ${g > 0 ? 'text-success' : 'text-danger'}`}>{g > 0 ? '+' : ''}{g?.toFixed(1)}%</span>;
               } },
-              { header: "Outstanding (₹ Cr)", cell: row => row.outstanding ? <span className="font-medium">{row.outstanding.toLocaleString('en-IN')}</span> : '-' },
-              { header: "Spend Share", cell: row => formatPercent(row.spendShare) },
-              { header: "Spend/Card (₹)", cell: row => formatCurrency(row.spendCard, 'none') },
-              { header: "GNPA %", cell: row => {
+              { header: "Outstanding (₹ Cr)", tooltip: { scope: "CC-specific | Per bank | ₹ Crore", definition: "Total credit card receivables — the amount owed to this bank by its CC customers. CC loan book only. Does NOT include the bank's total loan portfolio.", fintech_note: "For SBI Cards: this IS their entire book since they're a pure-play CC company." }, cell: row => row.outstanding ? <span className="font-medium">{row.outstanding.toLocaleString('en-IN')}</span> : '-' },
+              { header: "Spend Share", tooltip: { scope: "CC-specific | Per bank | % of market", definition: "This issuer's share of total industry credit card spending. HDFC at 28.4% means ₹28.4 of every ₹100 spent on CCs in India goes through an HDFC credit card.", fintech_note: "Spend share > card share = premium positioning. ICICI has 20% spend share with 17% card share = higher spend per card." }, cell: row => formatPercent(row.spendShare) },
+              { header: "Spend/Card (₹)", tooltip: { scope: "CC-specific | Per bank | ₹/month", definition: "Average monthly spending per active credit card for this issuer. High Spend/Card = premium or corporate card base. Low = mass-market or inactive card book.", fintech_note: "HDFC at ₹19,200/card vs PNB at ₹6,500/card = very different customer profiles." }, cell: row => formatCurrency(row.spendCard, 'none') },
+              { header: "GNPA %", tooltip: { scope: "CC-specific | Per bank | % of CC book", definition: "Gross NPA as % of this bank's credit card portfolio — NOT the whole bank. A CC account is NPA when overdue >90 days. Higher GNPA = higher write-offs, lower profitability on CC book.", fintech_note: "For SBI Cards (pure CC company), this is their total GNPA. For HDFC Bank, this is CC portfolio GNPA only." }, cell: row => {
                   let colorClass = "text-success";
                   if (row.npa >= 3.5 && row.npa <= 5.5) colorClass = "text-warning";
                   if (row.npa > 5.5) colorClass = "text-danger";
                   return <span className={colorClass + " font-bold"}>{formatPercent(row.npa)}</span>;
               } },
-              { header: "Trend", cell: row => (
+              { header: "Trend", tooltip: { scope: "CC-specific | Per bank", definition: "Direction of cards-in-force growth over the last 4 quarters. ↑ = growing, → = stable, ↓ = declining card base." }, cell: row => (
                   <span className={row.trend === 'up' ? 'text-success font-bold text-lg' : row.trend === 'down' ? 'text-danger font-bold text-lg' : 'text-muted-foreground font-bold text-lg'}>
                     {row.trend === 'up' ? '↑' : row.trend === 'down' ? '↓' : '→'}
                   </span>

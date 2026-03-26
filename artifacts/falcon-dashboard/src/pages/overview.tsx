@@ -1,5 +1,5 @@
 import { useGetDashboardData } from "@workspace/api-client-react";
-import { Card, CardHeader, CardTitle, CardContent, PageHeader } from "@/components/ui";
+import { Card, CardHeader, CardTitle, CardContent, PageHeader, MetricTooltip } from "@/components/ui";
 import { formatCurrency, formatPercent } from "@/lib/utils";
 import { 
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend, LineChart, Line, CartesianGrid, Cell
@@ -34,7 +34,8 @@ export default function Overview() {
       icon: CreditCard, 
       trend: `${kpisData.cc_yoy > 0 ? '+' : ''}${kpisData.cc_yoy || 7.7}% YoY`, 
       positive: (kpisData.cc_yoy || 7.7) > 0,
-      color: "border-l-navy"
+      color: "border-l-navy",
+      tooltip: { scope: "CC-specific | System-wide", definition: "Total number of live credit cards held by customers across all banks in India. Shown in Crore (1 Cr = 10 million). Source: RBI monthly ATM/Card statistics.", fintech_note: "Proxy for addressable CC market. Growth slowdown post-Nov 2023 RBI risk-weight hike." }
     },
     { 
       title: "CC Monthly Spends", 
@@ -42,7 +43,8 @@ export default function Overview() {
       icon: CreditCard, 
       trend: `${kpisData.cc_spends_mom > 0 ? '+' : ''}${kpisData.cc_spends_mom || -11.5}% MoM`, 
       positive: (kpisData.cc_spends_mom || -11.5) > 0,
-      color: "border-l-midblue"
+      color: "border-l-midblue",
+      tooltip: { scope: "CC-specific | System-wide | ₹ Crore", definition: "Total value of purchases made using credit cards in India in one month. Includes PoS (in-store) and e-commerce transactions. Does NOT include ATM withdrawals or EMI conversions.", fintech_note: "MoM drops in Feb (fewer days) and summer months are seasonal, not structural." }
     },
     { 
       title: "CC Outstanding Balance", 
@@ -50,7 +52,8 @@ export default function Overview() {
       icon: CreditCard, 
       trend: "+17.5% YoY",
       positive: true,
-      color: "border-l-teal"
+      color: "border-l-teal",
+      tooltip: { scope: "CC-specific | System-wide | ₹ Crore", definition: "Total amount owed by all credit card holders across India — the collective CC loan book. Includes revolving balances + EMI conversions. NOT total bank loan books.", fintech_note: "Revolver rate (~35–40% of spenders don't pay in full) drives NIM for CC issuers." }
     },
     { 
       title: "UPI Vol (Feb-26)", 
@@ -58,7 +61,8 @@ export default function Overview() {
       icon: Activity, 
       trend: `+${kpisData.upi_vol_yoy || 27}% YoY`, 
       positive: true,
-      color: "border-l-success"
+      color: "border-l-success",
+      tooltip: { scope: "UPI | System-wide | Crore transactions", definition: "Total number of UPI transactions (P2P + P2M) processed across all banks in a month. Shown in Crore. Source: NPCI monthly data.", fintech_note: "Includes merchant payments, bill pay, transfers. Does NOT include Aadhaar Pay or USSD." }
     },
     { 
       title: "UPI Value (Feb-26)", 
@@ -66,7 +70,8 @@ export default function Overview() {
       icon: Activity, 
       trend: `+${kpisData.upi_val_yoy || 22}% YoY`, 
       positive: true,
-      color: "border-l-navy"
+      color: "border-l-navy",
+      tooltip: { scope: "UPI | System-wide | ₹ Lakh Crore", definition: "Total rupee value of all UPI transactions in a month. 1 Lakh Crore = ₹1 Trillion. Source: NPCI monthly data.", fintech_note: "Value-per-transaction declining over time as low-value merchant payments grow — healthy sign of mass adoption." }
     },
     { 
       title: "Repo Rate", 
@@ -74,7 +79,8 @@ export default function Overview() {
       icon: Landmark, 
       trend: "-125bps since Feb-25",
       positive: null,
-      color: "border-l-midblue"
+      color: "border-l-midblue",
+      tooltip: { scope: "Macro | Policy rate | %", definition: "The rate at which RBI lends overnight money to commercial banks. Set by the MPC every 2 months. When Repo falls, banks' cost of borrowing from RBI falls → they can reduce lending rates.", fintech_note: "Rate cuts → cheaper credit → higher loan growth. Currently 5.25% after cumulative –125bps cuts since Feb 2025." }
     },
     { 
       title: "10Y G-Sec Yield", 
@@ -82,7 +88,8 @@ export default function Overview() {
       icon: BarChart2, 
       trend: `INR/USD: ₹${kpisData.inr_usd || latestMacro?.inrUsd || 87.3}`, 
       positive: null,
-      color: "border-l-teal"
+      color: "border-l-teal",
+      tooltip: { scope: "Macro | Risk-free rate | %", definition: "Annual yield on 10-year Indian government bonds — the benchmark risk-free rate. When yields rise, equity valuations and lending margins get compressed.", fintech_note: "Fintech valuations and NBFC borrowing costs are sensitive to G-Sec movements." }
     },
     { 
       title: "System Credit Growth", 
@@ -90,7 +97,8 @@ export default function Overview() {
       icon: TrendingUp, 
       trend: "GNPA: " + formatPercent(systemGnpa),
       positive: true,
-      color: "border-l-success"
+      color: "border-l-success",
+      tooltip: { scope: "Macro | System-wide | % YoY", definition: "Year-on-year growth in total outstanding loans across all Scheduled Commercial Banks in India. Published monthly by RBI. Includes all loan types: retail, corporate, agriculture, MSME.", fintech_note: "GNPA shown in trend is system-wide gross NPA ratio — measures overall banking system health, not CC-specific." }
     },
   ];
 
@@ -118,7 +126,10 @@ export default function Overview() {
           <Card key={i} className={`border-l-[3px] ${kpi.color} shadow-sm`}>
             <CardContent className="p-5 flex flex-col gap-3">
               <div className="flex justify-between items-start">
-                <p className="text-sm font-medium text-muted-foreground">{kpi.title}</p>
+                <div className="flex items-center gap-1">
+                  <p className="text-sm font-medium text-muted-foreground">{kpi.title}</p>
+                  {kpi.tooltip && <MetricTooltip label={kpi.title} scope={kpi.tooltip.scope} definition={kpi.tooltip.definition} fintech_note={kpi.tooltip.fintech_note} />}
+                </div>
                 <div className="p-2 bg-secondary rounded-full text-muted-foreground">
                   <kpi.icon className="w-4 h-4" />
                 </div>

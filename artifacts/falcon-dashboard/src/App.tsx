@@ -16,6 +16,7 @@ import NBFCWatch from "@/pages/nbfc-watch";
 import MacroRegulatory from "@/pages/macro-regulatory";
 import DCAndPPI from "@/pages/dc-ppi";
 import MacroTailwinds from "@/pages/macro-tailwinds";
+import BankDetail from "@/pages/bank-detail";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -42,6 +43,7 @@ function Router() {
         <Route path="/macro" component={MacroRegulatory} />
         <Route path="/dc-ppi" component={DCAndPPI} />
         <Route path="/macro-tailwinds" component={MacroTailwinds} />
+        <Route path="/bank/:slug" component={BankDetail} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

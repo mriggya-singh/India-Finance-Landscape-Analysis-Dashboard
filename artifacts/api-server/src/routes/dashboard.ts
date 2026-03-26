@@ -45,6 +45,17 @@ router.get("/data", (_req, res) => {
   res.json({ cc_monthly, upi_monthly, banks, sfb_banking, scb_aggregate, scb_full, nbfc, macro, dc_ppi, macro_tailwinds, meta });
 });
 
+router.get("/bank/:slug", (req, res) => {
+  const { slug } = req.params;
+  const safeSlug = slug.replace(/[^a-z0-9-]/g, "");
+  const data = loadJson(`bank_${safeSlug}.json`, null);
+  if (!data) {
+    res.status(404).json({ error: `Bank profile not found: ${safeSlug}` });
+    return;
+  }
+  res.json(data);
+});
+
 router.get("/status", (_req, res) => {
   const meta = loadJson("meta.json") as Record<string, unknown> | null;
   res.json(

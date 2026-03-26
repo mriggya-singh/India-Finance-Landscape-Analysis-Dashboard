@@ -97,14 +97,14 @@ export default function SFBMetrics() {
             data={tableData} 
             columns={[
               { header: "Bank", accessorKey: "name", cell: row => <span className="font-bold text-foreground">{row.name}</span> },
-              { header: "Loans (Cr)", cell: row => formatCurrency(row.loans, 'none') },
-              { header: "Deposits (Cr)", cell: row => formatCurrency(row.deposits, 'none') },
-              { header: "CD Ratio", cell: row => formatPercent(row.cdRatio) },
-              { header: "CASA %", cell: row => formatPercent(row.casa) },
-              { header: "GNPA %", cell: row => <span className={row.gnpa > 2 ? "text-warning" : "text-success"}>{formatPercent(row.gnpa)}</span> },
-              { header: "NIM %", cell: row => formatPercent(row.nim) },
-              { header: "ROA %", cell: row => formatPercent(row.roa) },
-              { header: "Branches", cell: row => row.branches.toLocaleString() },
+              { header: "Loans (Cr)", tooltip: { scope: "Whole bank | Per SFB | ₹ Crore", definition: "Total net advances across ALL loan types — microfinance, vehicle loans, MSME, housing, agriculture. NOT credit card specific. SFBs (except AU) have no CC book.", fintech_note: "SFBs primarily lend to underserved segments. AU is unique in having a universal bank licence since Apr 2024." }, cell: row => formatCurrency(row.loans, 'none') },
+              { header: "Deposits (Cr)", tooltip: { scope: "Whole bank | Per SFB | ₹ Crore", definition: "Total customer deposits including savings, current, and fixed deposits. SFBs can take deposits unlike MFIs." }, cell: row => formatCurrency(row.deposits, 'none') },
+              { header: "CD Ratio", tooltip: { scope: "Whole bank | Per SFB | %", definition: "Credit-to-Deposit Ratio = Loans ÷ Deposits. Above 100% means the bank is lending more than it takes in deposits — relies on borrowed funds. RBI monitors this for liquidity risk.", fintech_note: "AU at 97.5% is high — near-fully deployed. Leaves little room for rapid loan growth without raising more deposits." }, cell: row => formatPercent(row.cdRatio) },
+              { header: "CASA %", tooltip: { scope: "Whole bank | Per SFB | %", definition: "Current Account + Savings Account deposits as % of total deposits. CASA = zero or low-cost deposits. Higher CASA → lower cost of funds → better NIM.", fintech_note: "Low CASA is a structural cost disadvantage for SFBs. Building CASA is their #1 franchise challenge." }, cell: row => formatPercent(row.casa) },
+              { header: "GNPA %", tooltip: { scope: "Whole bank | Per SFB | ALL loan types | %", definition: "Gross NPA as % of total gross advances across ALL loan segments — not CC-specific. Includes microfinance, vehicle, MSME, housing.", fintech_note: "MFI stress post-COVID and over-leveraging of borrowers drove GNPA up across SFBs in FY25–26." }, cell: row => <span className={row.gnpa > 2 ? "text-warning" : "text-success"}>{formatPercent(row.gnpa)}</span> },
+              { header: "NIM %", tooltip: { scope: "Whole bank | Per SFB | %", definition: "Net Interest Margin. SFBs have 6–10% NIM vs 3–4% for large banks because they lend at higher rates to higher-risk MFI segments.", fintech_note: "High NIM compensates for high credit costs. ROA is the true profitability metric after provisions." }, cell: row => formatPercent(row.nim) },
+              { header: "ROA %", tooltip: { scope: "Whole bank | Per SFB | %", definition: "Return on Assets = PAT ÷ Average Total Assets (annualised). RBI benchmark: healthy banks should be >1%.", fintech_note: "ESAF at 0.5% is distressed. AU at 1.8% is best-in-class for SFBs." }, cell: row => formatPercent(row.roa) },
+              { header: "Branches", tooltip: { scope: "Whole bank | Physical network", definition: "Number of physical bank branches. For SFBs, branches + business correspondents (BC) determine reach into underserved markets.", fintech_note: "Fintech co-lending partners use SFB branch networks for last-mile loan sourcing and collections." }, cell: row => row.branches.toLocaleString() },
               { header: "Primary Focus", accessorKey: "focus" }
             ]} 
           />
