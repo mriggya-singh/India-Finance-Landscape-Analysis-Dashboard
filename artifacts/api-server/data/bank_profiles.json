@@ -1431,5 +1431,573 @@
     "profitability": { "nim_pct": 7.8, "pat_cr": 625, "roa_pct": 2.2, "roe_pct": 14.5, "cost_to_income_pct": 44.0 },
     "loan_mix_focus": "Auto & UV Finance (65%), Tractor Loans (15%), SME (12%), Personal Loans (8%)",
     "news_keywords": ["Mahindra Finance", "MMFSL"]
+  },
+
+  "central-bank-of-india": {
+    "name": "Central Bank of India",
+    "type": "PSU Bank",
+    "slug": "central-bank-of-india",
+    "as_of": "Q3FY26",
+    "founded": 1911,
+    "hq": "Mumbai",
+    "cc_book": false,
+    "kpis": {
+      "gross_advances_cr": 430000,
+      "deposits_cr": 620000,
+      "pat_cr": 958,
+      "gnpa_pct": 4.5,
+      "crar_pct": 14.8,
+      "nim_pct": 3.2
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 430000,
+      "net_advances_cr": 411000,
+      "deposits_cr": 620000,
+      "casa_ratio_pct": 42.0,
+      "net_worth_cr": 36000,
+      "credit_deposit_ratio_pct": 69.4
+    },
+    "asset_quality": { "gnpa_pct": 4.5, "nnpa_pct": 1.2, "pcr_pct": 73.5 },
+    "profitability": { "nii_cr": 3800, "nim_pct": 3.2, "pat_cr": 958, "roa_pct": 0.7, "roe_pct": 10.5, "cost_to_income_pct": 55.0 },
+    "capital": { "crar_pct": 14.8, "cet1_pct": 11.2 },
+    "news_keywords": ["Central Bank of India"]
+  },
+
+  "indian-overseas-bank": {
+    "name": "Indian Overseas Bank",
+    "type": "PSU Bank",
+    "slug": "indian-overseas-bank",
+    "as_of": "Q3FY26",
+    "founded": 1937,
+    "hq": "Chennai",
+    "cc_book": false,
+    "note": "Indian Overseas Bank was under RBI's Prompt Corrective Action (PCA) framework until FY22. Has since recovered — GNPA down from 22% in FY19 to 3.0% in Q3FY26.",
+    "kpis": {
+      "gross_advances_cr": 320000,
+      "deposits_cr": 480000,
+      "pat_cr": 874,
+      "gnpa_pct": 3.0,
+      "crar_pct": 16.8,
+      "nim_pct": 3.1
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 320000,
+      "net_advances_cr": 310000,
+      "deposits_cr": 480000,
+      "casa_ratio_pct": 40.0,
+      "net_worth_cr": 30000,
+      "credit_deposit_ratio_pct": 66.7
+    },
+    "asset_quality": { "gnpa_pct": 3.0, "nnpa_pct": 0.5, "pcr_pct": 83.0 },
+    "profitability": { "nim_pct": 3.1, "pat_cr": 874, "roa_pct": 0.9, "roe_pct": 14.0 },
+    "capital": { "crar_pct": 16.8, "cet1_pct": 13.1 },
+    "news_keywords": ["Indian Overseas Bank", "IOB"]
+  },
+
+  "bank-of-maharashtra": {
+    "name": "Bank of Maharashtra",
+    "type": "PSU Bank",
+    "slug": "bank-of-maharashtra",
+    "as_of": "Q3FY26",
+    "founded": 1935,
+    "hq": "Pune",
+    "cc_book": false,
+    "note": "Best-performing mid-size PSU bank on credit growth and GNPA. Government of India holds ~87% stake.",
+    "kpis": {
+      "gross_advances_cr": 275000,
+      "deposits_cr": 380000,
+      "pat_cr": 1034,
+      "gnpa_pct": 1.8,
+      "crar_pct": 18.0,
+      "nim_pct": 3.6
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 275000,
+      "net_advances_cr": 270000,
+      "deposits_cr": 380000,
+      "casa_ratio_pct": 52.0,
+      "net_worth_cr": 29000,
+      "credit_deposit_ratio_pct": 72.4
+    },
+    "asset_quality": { "gnpa_pct": 1.8, "nnpa_pct": 0.2, "pcr_pct": 89.0 },
+    "profitability": { "nim_pct": 3.6, "pat_cr": 1034, "roa_pct": 1.5, "roe_pct": 22.0, "cost_to_income_pct": 42.0 },
+    "capital": { "crar_pct": 18.0, "cet1_pct": 14.8 },
+    "news_keywords": ["Bank of Maharashtra", "BoM"]
+  },
+
+  "uco-bank": {
+    "name": "UCO Bank",
+    "type": "PSU Bank",
+    "slug": "uco-bank",
+    "as_of": "Q3FY26",
+    "founded": 1943,
+    "hq": "Kolkata",
+    "cc_book": false,
+    "kpis": {
+      "gross_advances_cr": 200000,
+      "deposits_cr": 320000,
+      "pat_cr": 602,
+      "gnpa_pct": 3.5,
+      "crar_pct": 16.5,
+      "nim_pct": 3.0
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 200000,
+      "net_advances_cr": 193000,
+      "deposits_cr": 320000,
+      "casa_ratio_pct": 41.0,
+      "net_worth_cr": 18000,
+      "credit_deposit_ratio_pct": 62.5
+    },
+    "asset_quality": { "gnpa_pct": 3.5, "nnpa_pct": 0.9, "pcr_pct": 74.0 },
+    "profitability": { "nim_pct": 3.0, "pat_cr": 602, "roa_pct": 0.85, "roe_pct": 11.0 },
+    "capital": { "crar_pct": 16.5, "cet1_pct": 12.5 },
+    "news_keywords": ["UCO Bank"]
+  },
+
+  "punjab-sind-bank": {
+    "name": "Punjab & Sind Bank",
+    "type": "PSU Bank",
+    "slug": "punjab-sind-bank",
+    "as_of": "Q3FY26",
+    "founded": 1908,
+    "hq": "New Delhi",
+    "cc_book": false,
+    "note": "Smallest listed PSU bank. Government of India holds ~98.25% stake.",
+    "kpis": {
+      "gross_advances_cr": 82000,
+      "deposits_cr": 118000,
+      "pat_cr": 302,
+      "gnpa_pct": 5.3,
+      "crar_pct": 17.0,
+      "nim_pct": 2.8
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 82000,
+      "net_advances_cr": 78000,
+      "deposits_cr": 118000,
+      "casa_ratio_pct": 35.0,
+      "net_worth_cr": 9500,
+      "credit_deposit_ratio_pct": 69.5
+    },
+    "asset_quality": { "gnpa_pct": 5.3, "nnpa_pct": 1.1, "pcr_pct": 79.0 },
+    "profitability": { "nim_pct": 2.8, "pat_cr": 302, "roa_pct": 0.75, "roe_pct": 9.5 },
+    "capital": { "crar_pct": 17.0, "cet1_pct": 13.5 },
+    "news_keywords": ["Punjab & Sind Bank", "Punjab Sind Bank"]
+  },
+
+  "karnataka-bank": {
+    "name": "Karnataka Bank",
+    "type": "Old Private Bank",
+    "slug": "karnataka-bank",
+    "as_of": "Q3FY26",
+    "founded": 1924,
+    "hq": "Mangaluru",
+    "cc_book": true,
+    "kpis": {
+      "gross_advances_cr": 88000,
+      "deposits_cr": 103000,
+      "pat_cr": 352,
+      "gnpa_pct": 3.2,
+      "crar_pct": 17.2,
+      "nim_pct": 3.5
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 88000,
+      "net_advances_cr": 85200,
+      "deposits_cr": 103000,
+      "casa_ratio_pct": 29.0,
+      "net_worth_cr": 8800,
+      "credit_deposit_ratio_pct": 85.4
+    },
+    "asset_quality": { "gnpa_pct": 3.2, "nnpa_pct": 1.4, "pcr_pct": 57.0 },
+    "profitability": { "nim_pct": 3.5, "pat_cr": 352, "roa_pct": 1.0, "roe_pct": 12.0, "cost_to_income_pct": 58.0 },
+    "capital": { "crar_pct": 17.2, "cet1_pct": 15.0 },
+    "credit_cards": { "spend_share_pct": 0.3, "outstanding_cr": 800, "cc_gnpa_pct": 4.1 },
+    "news_keywords": ["Karnataka Bank"]
+  },
+
+  "j-k-bank": {
+    "name": "J&K Bank",
+    "type": "Old Private Bank",
+    "slug": "j-k-bank",
+    "as_of": "Q3FY26",
+    "founded": 1938,
+    "hq": "Srinagar",
+    "cc_book": false,
+    "note": "Government of Jammu & Kashmir holds ~59% stake, making it a quasi-PSU bank. Major lender for J&K/Ladakh regions.",
+    "kpis": {
+      "gross_advances_cr": 115000,
+      "deposits_cr": 155000,
+      "pat_cr": 594,
+      "gnpa_pct": 4.1,
+      "crar_pct": 14.2,
+      "nim_pct": 3.8
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 115000,
+      "net_advances_cr": 110000,
+      "deposits_cr": 155000,
+      "casa_ratio_pct": 52.0,
+      "net_worth_cr": 12800,
+      "credit_deposit_ratio_pct": 74.2
+    },
+    "asset_quality": { "gnpa_pct": 4.1, "nnpa_pct": 0.7, "pcr_pct": 83.0 },
+    "profitability": { "nim_pct": 3.8, "pat_cr": 594, "roa_pct": 1.3, "roe_pct": 16.0 },
+    "capital": { "crar_pct": 14.2, "cet1_pct": 11.8 },
+    "news_keywords": ["J&K Bank", "Jammu Kashmir Bank"]
+  },
+
+  "city-union-bank": {
+    "name": "City Union Bank",
+    "type": "Old Private Bank",
+    "slug": "city-union-bank",
+    "as_of": "Q3FY26",
+    "founded": 1904,
+    "hq": "Kumbakonam",
+    "cc_book": false,
+    "note": "Niche old-generation private bank focused on MSME lending in Tamil Nadu. Conservative management — No digital banking disruption strategy.",
+    "kpis": {
+      "gross_advances_cr": 55000,
+      "deposits_cr": 63000,
+      "pat_cr": 280,
+      "gnpa_pct": 3.6,
+      "crar_pct": 19.5,
+      "nim_pct": 3.7
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 55000,
+      "net_advances_cr": 53000,
+      "deposits_cr": 63000,
+      "casa_ratio_pct": 25.0,
+      "net_worth_cr": 6400,
+      "credit_deposit_ratio_pct": 87.3
+    },
+    "asset_quality": { "gnpa_pct": 3.6, "nnpa_pct": 2.0, "pcr_pct": 45.0 },
+    "profitability": { "nim_pct": 3.7, "pat_cr": 280, "roa_pct": 1.4, "roe_pct": 14.5, "cost_to_income_pct": 50.0 },
+    "capital": { "crar_pct": 19.5, "cet1_pct": 18.2 },
+    "news_keywords": ["City Union Bank", "CUB"]
+  },
+
+  "karur-vysya-bank": {
+    "name": "Karur Vysya Bank",
+    "type": "Old Private Bank",
+    "slug": "karur-vysya-bank",
+    "as_of": "Q3FY26",
+    "founded": 1916,
+    "hq": "Karur",
+    "cc_book": false,
+    "kpis": {
+      "gross_advances_cr": 90000,
+      "deposits_cr": 103000,
+      "pat_cr": 526,
+      "gnpa_pct": 1.9,
+      "crar_pct": 20.5,
+      "nim_pct": 4.2
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 90000,
+      "net_advances_cr": 88200,
+      "deposits_cr": 103000,
+      "casa_ratio_pct": 32.0,
+      "net_worth_cr": 10200,
+      "credit_deposit_ratio_pct": 87.4
+    },
+    "asset_quality": { "gnpa_pct": 1.9, "nnpa_pct": 0.4, "pcr_pct": 79.0 },
+    "profitability": { "nim_pct": 4.2, "pat_cr": 526, "roa_pct": 1.6, "roe_pct": 17.0 },
+    "capital": { "crar_pct": 20.5, "cet1_pct": 19.2 },
+    "news_keywords": ["Karur Vysya Bank", "KVB"]
+  },
+
+  "south-indian-bank": {
+    "name": "South Indian Bank",
+    "type": "Old Private Bank",
+    "slug": "south-indian-bank",
+    "as_of": "Q3FY26",
+    "founded": 1929,
+    "hq": "Thrissur",
+    "cc_book": false,
+    "kpis": {
+      "gross_advances_cr": 86000,
+      "deposits_cr": 102000,
+      "pat_cr": 338,
+      "gnpa_pct": 4.2,
+      "crar_pct": 17.6,
+      "nim_pct": 3.3
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 86000,
+      "net_advances_cr": 82500,
+      "deposits_cr": 102000,
+      "casa_ratio_pct": 28.0,
+      "net_worth_cr": 7800,
+      "credit_deposit_ratio_pct": 84.3
+    },
+    "asset_quality": { "gnpa_pct": 4.2, "nnpa_pct": 1.5, "pcr_pct": 64.0 },
+    "profitability": { "nim_pct": 3.3, "pat_cr": 338, "roa_pct": 0.9, "roe_pct": 12.0 },
+    "capital": { "crar_pct": 17.6, "cet1_pct": 15.5 },
+    "news_keywords": ["South Indian Bank", "SIB"]
+  },
+
+  "tamilnad-mercantile": {
+    "name": "Tamilnad Mercantile Bank",
+    "type": "Old Private Bank",
+    "slug": "tamilnad-mercantile",
+    "as_of": "Q3FY26",
+    "founded": 1921,
+    "hq": "Thoothukudi",
+    "cc_book": false,
+    "note": "Niche bank focused on Nadar community in southern Tamil Nadu. Profitable but geographically concentrated.",
+    "kpis": {
+      "gross_advances_cr": 50000,
+      "deposits_cr": 55000,
+      "pat_cr": 314,
+      "gnpa_pct": 1.7,
+      "crar_pct": 24.0,
+      "nim_pct": 4.1
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 50000,
+      "net_advances_cr": 49200,
+      "deposits_cr": 55000,
+      "casa_ratio_pct": 26.0,
+      "net_worth_cr": 6000,
+      "credit_deposit_ratio_pct": 90.9
+    },
+    "asset_quality": { "gnpa_pct": 1.7, "nnpa_pct": 0.5, "pcr_pct": 71.0 },
+    "profitability": { "nim_pct": 4.1, "pat_cr": 314, "roa_pct": 1.7, "roe_pct": 18.0 },
+    "capital": { "crar_pct": 24.0, "cet1_pct": 23.0 },
+    "news_keywords": ["Tamilnad Mercantile", "TMB"]
+  },
+
+  "dhanlaxmi-bank": {
+    "name": "Dhanlaxmi Bank",
+    "type": "Old Private Bank",
+    "slug": "dhanlaxmi-bank",
+    "as_of": "Q3FY26",
+    "founded": 1927,
+    "hq": "Thrissur",
+    "cc_book": false,
+    "note": "Smallest listed private bank by total assets. Primarily Kerala-focused.",
+    "kpis": {
+      "gross_advances_cr": 13000,
+      "deposits_cr": 16000,
+      "pat_cr": 48,
+      "gnpa_pct": 3.8,
+      "crar_pct": 16.8,
+      "nim_pct": 3.2
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 13000,
+      "net_advances_cr": 12500,
+      "deposits_cr": 16000,
+      "casa_ratio_pct": 30.0,
+      "net_worth_cr": 1100,
+      "credit_deposit_ratio_pct": 81.3
+    },
+    "asset_quality": { "gnpa_pct": 3.8, "nnpa_pct": 2.0 },
+    "profitability": { "nim_pct": 3.2, "pat_cr": 48, "roa_pct": 0.8 },
+    "capital": { "crar_pct": 16.8 },
+    "news_keywords": ["Dhanlaxmi Bank"]
+  },
+
+  "catholic-syrian-bank": {
+    "name": "Catholic Syrian Bank",
+    "type": "Old Private Bank",
+    "slug": "catholic-syrian-bank",
+    "as_of": "Q3FY26",
+    "founded": 1920,
+    "hq": "Thrissur",
+    "cc_book": false,
+    "note": "Fairfax Financial (Canada) holds ~51% stake since 2018. Transforming under new management from a legacy Kerala community bank.",
+    "kpis": {
+      "gross_advances_cr": 23000,
+      "deposits_cr": 29000,
+      "pat_cr": 155,
+      "gnpa_pct": 2.4,
+      "crar_pct": 22.0,
+      "nim_pct": 3.8
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 23000,
+      "net_advances_cr": 22400,
+      "deposits_cr": 29000,
+      "casa_ratio_pct": 27.0,
+      "net_worth_cr": 2600,
+      "credit_deposit_ratio_pct": 79.3
+    },
+    "asset_quality": { "gnpa_pct": 2.4, "nnpa_pct": 0.9 },
+    "profitability": { "nim_pct": 3.8, "pat_cr": 155, "roa_pct": 1.5 },
+    "capital": { "crar_pct": 22.0, "cet1_pct": 21.0 },
+    "news_keywords": ["Catholic Syrian Bank", "CSB"]
+  },
+
+  "nainital-bank": {
+    "name": "Nainital Bank",
+    "type": "PSU Bank (BoB subsidiary)",
+    "slug": "nainital-bank",
+    "as_of": "Q3FY26",
+    "founded": 1922,
+    "hq": "Nainital",
+    "cc_book": false,
+    "note": "Subsidiary of Bank of Baroda (98.57% stake). Operates primarily in Uttarakhand and adjoining states. Not separately listed.",
+    "kpis": {
+      "gross_advances_cr": 6200,
+      "deposits_cr": 8800,
+      "pat_cr": 86,
+      "gnpa_pct": 3.5,
+      "crar_pct": 18.0,
+      "nim_pct": 3.9
+    },
+    "balance_sheet": {
+      "gross_advances_cr": 6200,
+      "net_advances_cr": 5980,
+      "deposits_cr": 8800,
+      "casa_ratio_pct": 48.0,
+      "credit_deposit_ratio_pct": 70.5
+    },
+    "asset_quality": { "gnpa_pct": 3.5, "nnpa_pct": 1.0 },
+    "profitability": { "nim_pct": 3.9, "pat_cr": 86, "roa_pct": 1.0 },
+    "capital": { "crar_pct": 18.0 },
+    "news_keywords": ["Nainital Bank"]
+  },
+
+  "tata-capital": {
+    "name": "Tata Capital",
+    "type": "NBFC",
+    "slug": "tata-capital",
+    "as_of": "Q3FY26",
+    "hq": "Mumbai",
+    "note": "Part of Tata Group. Offers home loans, personal loans, business loans, and infrastructure finance. IPO expected in FY26.",
+    "kpis": {
+      "aum_cr": 195000,
+      "pat_cr": 840,
+      "gnpa_pct": 2.0,
+      "nim_pct": 8.5,
+      "roa_pct": 2.5,
+      "roe_pct": 16.0
+    },
+    "balance_sheet": {
+      "aum_cr": 195000,
+      "borrowings_cr": 163000,
+      "net_worth_cr": 28000,
+      "capital_adequacy_pct": 19.0
+    },
+    "asset_quality": { "gnpa_pct": 2.0, "nnpa_pct": 0.9 },
+    "profitability": { "nim_pct": 8.5, "pat_cr": 840, "roa_pct": 2.5, "roe_pct": 16.0, "credit_growth_yoy_pct": 24 },
+    "loan_mix_focus": "Home Loans (28%), Consumer Loans (25%), Business Loans (22%), Infrastructure (15%), SME (10%)",
+    "news_keywords": ["Tata Capital"]
+  },
+
+  "hdb-financial": {
+    "name": "HDB Financial Services",
+    "type": "NBFC",
+    "slug": "hdb-financial",
+    "as_of": "Q3FY26",
+    "hq": "Mumbai",
+    "note": "Subsidiary of HDFC Bank (95% stake). Lends to under-banked borrowers not eligible for HDFC Bank credit. Listed separately.",
+    "kpis": {
+      "aum_cr": 102000,
+      "pat_cr": 628,
+      "gnpa_pct": 3.5,
+      "nim_pct": 10.5,
+      "roa_pct": 2.8,
+      "roe_pct": 18.5
+    },
+    "balance_sheet": {
+      "aum_cr": 102000,
+      "borrowings_cr": 84000,
+      "net_worth_cr": 16500,
+      "capital_adequacy_pct": 19.2
+    },
+    "asset_quality": { "gnpa_pct": 3.5, "nnpa_pct": 1.8, "pcr_pct": 48.0 },
+    "profitability": { "nim_pct": 10.5, "pat_cr": 628, "roa_pct": 2.8, "roe_pct": 18.5, "credit_growth_yoy_pct": 18 },
+    "loan_mix_focus": "Consumer Durables (30%), Personal Loans (25%), CV & Equipment (20%), SME (15%), Gold Loans (10%)",
+    "news_keywords": ["HDB Financial", "HDBFS"]
+  },
+
+  "l-t-finance": {
+    "name": "L&T Finance",
+    "type": "NBFC",
+    "slug": "l-t-finance",
+    "as_of": "Q3FY26",
+    "hq": "Mumbai",
+    "note": "Subsidiary of L&T Group. Undergoing 'Lakshya 2026' transformation to retail-focused portfolio. Exiting infra and wholesale lending.",
+    "kpis": {
+      "aum_cr": 100000,
+      "pat_cr": 696,
+      "gnpa_pct": 3.0,
+      "nim_pct": 10.2,
+      "roa_pct": 3.0,
+      "roe_pct": 15.5
+    },
+    "balance_sheet": {
+      "aum_cr": 100000,
+      "borrowings_cr": 82000,
+      "net_worth_cr": 22000,
+      "capital_adequacy_pct": 22.0
+    },
+    "asset_quality": { "gnpa_pct": 3.0, "nnpa_pct": 0.9 },
+    "profitability": { "nim_pct": 10.2, "pat_cr": 696, "roa_pct": 3.0, "roe_pct": 15.5, "credit_growth_yoy_pct": 28 },
+    "loan_mix_focus": "Farmer Finance (30%), 2W & Personal (28%), Home Loans (22%), SME (12%), Rural B2C (8%)",
+    "news_keywords": ["L&T Finance", "LTF"]
+  },
+
+  "poonawalla-fincorp": {
+    "name": "Poonawalla Fincorp",
+    "type": "NBFC",
+    "slug": "poonawalla-fincorp",
+    "as_of": "Q3FY26",
+    "hq": "Pune",
+    "note": "Acquired by Poonawalla Group (Serum Institute family) from Magma Fincorp in 2021. Fastest-growing NBFC — 38% AUM growth YoY.",
+    "kpis": {
+      "aum_cr": 35000,
+      "pat_cr": 476,
+      "gnpa_pct": 1.1,
+      "nim_pct": 13.5,
+      "roa_pct": 5.5,
+      "roe_pct": 18.0
+    },
+    "balance_sheet": {
+      "aum_cr": 35000,
+      "borrowings_cr": 26000,
+      "net_worth_cr": 12000,
+      "capital_adequacy_pct": 35.0
+    },
+    "asset_quality": { "gnpa_pct": 1.1, "nnpa_pct": 0.4 },
+    "profitability": { "nim_pct": 13.5, "pat_cr": 476, "roa_pct": 5.5, "roe_pct": 18.0, "credit_growth_yoy_pct": 38 },
+    "loan_mix_focus": "Consumer Loans (45%), MSME (30%), Professional Loans (15%), Vehicle Finance (10%)",
+    "digital": {
+      "co_lending_active": true,
+      "note": "Heavy co-lending partnerships with banks. 65% of origination is co-lending. Fintech-first acquisition model."
+    },
+    "news_keywords": ["Poonawalla Fincorp", "Poonawalla Finance"]
+  },
+
+  "manappuram-finance": {
+    "name": "Manappuram Finance",
+    "type": "NBFC",
+    "slug": "manappuram-finance",
+    "as_of": "Q3FY26",
+    "hq": "Valapad, Kerala",
+    "note": "India's second-largest gold loan NBFC. Also operates Asirvad Micro Finance (MFI subsidiary) which faced RBI action in FY25.",
+    "kpis": {
+      "aum_cr": 42000,
+      "pat_cr": 428,
+      "gnpa_pct": 2.4,
+      "nim_pct": 12.8,
+      "roa_pct": 3.8,
+      "roe_pct": 19.5
+    },
+    "balance_sheet": {
+      "aum_cr": 42000,
+      "borrowings_cr": 33000,
+      "net_worth_cr": 9200,
+      "capital_adequacy_pct": 25.5
+    },
+    "asset_quality": { "gnpa_pct": 2.4, "nnpa_pct": 1.1 },
+    "profitability": { "nim_pct": 12.8, "pat_cr": 428, "roa_pct": 3.8, "roe_pct": 19.5 },
+    "loan_mix_focus": "Gold Loans (65%), Microfinance/Asirvad (18%), Home Loans (8%), Vehicle Finance (5%), Others (4%)",
+    "news_keywords": ["Manappuram Finance", "Manappuram"]
   }
 }

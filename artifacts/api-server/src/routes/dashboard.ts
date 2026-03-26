@@ -42,9 +42,27 @@ router.get("/data", (_req, res) => {
   res.json({ cc_monthly, upi_monthly, banks, sfb_banking, scb_aggregate, scb_full, nbfc, macro, dc_ppi, macro_tailwinds, meta });
 });
 
+// Slug aliases: maps alternate slugs → canonical key in bank_profiles.json
+const SLUG_ALIASES: Record<string, string> = {
+  "state-bank-of-india": "sbi",
+  "bank-of-baroda": "bob",
+  "punjab-national-bank": "pnb",
+  "union-bank-of-india": "union-bank",
+  "kotak-mahindra-bank": "kotak-bank",
+  "kotak-mahindra": "kotak-bank",
+  "idfc-first-bank": "idfc-first",
+  "au-sfb-univ": "au-sfb",
+  "au-small-finance-bank-universal-bank": "au-sfb",
+  "indusind": "indusind-bank",
+  "shriram-transport": "shriram-finance",
+  "chola-finance": "cholamandalam",
+  "cifc": "cholamandalam",
+};
+
 router.get("/bank/:slug", (req, res) => {
   const { slug } = req.params;
-  const safeSlug = slug.replace(/[^a-z0-9-]/g, "");
+  const rawSlug = slug.replace(/[^a-z0-9-]/g, "");
+  const safeSlug = SLUG_ALIASES[rawSlug] ?? rawSlug;
 
   // 1. Try individual file first (e.g. bank_hdfc-bank.json — highly detailed)
   const individual = loadJson(`bank_${safeSlug}.json`, null);
