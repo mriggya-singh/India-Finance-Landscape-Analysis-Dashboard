@@ -95,7 +95,7 @@ export default function MacroRegulatory() {
                 filename="Macro_Data"
                 data={data.macro} 
                 columns={[
-                  { header: "Quarter", cell: row => <span className="font-bold">{row.qtr}</span> },
+                  { header: "Quarter", accessorKey: "qtr", cell: row => <span className="font-bold">{row.qtr}</span> },
                   { header: "GDP YoY %", cell: row => formatPercent(row.gdp) },
                   { header: "CPI %", cell: row => formatPercent(row.cpi) },
                   { header: "Repo %", cell: row => formatPercent(row.repo) },

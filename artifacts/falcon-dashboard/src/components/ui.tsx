@@ -172,7 +172,7 @@ export function DataTable<T extends Record<string, any>>({
             value={query}
             onChange={e => setQuery(e.target.value)}
             placeholder={`Search by ${searchLabel}…`}
-            className="w-full h-9 pl-8 pr-3 text-sm rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
+            className="w-full h-9 pl-8 pr-3 text-sm rounded-full border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
           />
         </div>
         <Button variant="outline" size="sm" onClick={() => exportToCSV(data, filename)} className="text-xs shrink-0">

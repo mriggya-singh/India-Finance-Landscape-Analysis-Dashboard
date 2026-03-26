@@ -126,7 +126,7 @@ export default function UPIPayments() {
             filename="UPI_Monthly_Data"
             data={tableData} 
             columns={[
-              { header: "Month", cell: row => <div className="font-medium">{row.m}</div> },
+              { header: "Month", accessorKey: "m", cell: row => <div className="font-medium">{row.m}</div> },
               { header: "Volume (Cr txn)", cell: row => formatCurrency(row.vol, 'cr_bn') },
               { header: "Value (₹ L Cr)", cell: row => formatCurrency(row.value, 'lcr') },
               { header: "Value/Txn (₹)", cell: row => row.vpt ? <span className="font-medium">{row.vpt.toLocaleString('en-IN')}</span> : '-' },

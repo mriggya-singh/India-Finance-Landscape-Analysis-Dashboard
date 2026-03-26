@@ -81,7 +81,7 @@ export default function Banks() {
             filename={`Bank_Scorecards_${tierFilter}`}
             data={filteredBanks} 
             columns={[
-              { header: "Bank", cell: row => (
+              { header: "Bank", accessorKey: "name", cell: row => (
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: row.color }} />
                   <span className="font-medium text-foreground">{row.name}</span>

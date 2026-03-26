@@ -96,7 +96,7 @@ export default function SFBMetrics() {
             filename="SFB_Metrics"
             data={tableData} 
             columns={[
-              { header: "Bank", cell: row => <span className="font-bold text-foreground">{row.name}</span> },
+              { header: "Bank", accessorKey: "name", cell: row => <span className="font-bold text-foreground">{row.name}</span> },
               { header: "Loans (Cr)", cell: row => formatCurrency(row.loans, 'none') },
               { header: "Deposits (Cr)", cell: row => formatCurrency(row.deposits, 'none') },
               { header: "CD Ratio", cell: row => formatPercent(row.cdRatio) },

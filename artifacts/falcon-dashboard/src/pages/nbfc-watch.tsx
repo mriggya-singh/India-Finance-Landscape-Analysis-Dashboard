@@ -160,7 +160,7 @@ export default function NBFCWatch() {
             filename="NBFC_Metrics"
             data={sortedByAum}
             columns={[
-              { header: "NBFC", cell: row => (
+              { header: "NBFC", accessorKey: "name", cell: row => (
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: row.color }} />
                   <span className="font-bold text-foreground">{row.name}</span>

@@ -104,7 +104,7 @@ export default function SCBAggregate() {
             filename="SCB_Aggregate_Summary"
             data={tableData} 
             columns={[
-              { header: "Bank Group", cell: row => <span className={row.group === 'Total SCB' ? 'font-bold text-primary' : 'font-medium'}>{row.group}</span> },
+              { header: "Bank Group", accessorKey: "group", cell: row => <span className={row.group === 'Total SCB' ? 'font-bold text-primary' : 'font-medium'}>{row.group}</span> },
               { header: "No. Banks", accessorKey: "banks" },
               { header: "Credit (L Cr)", cell: row => formatCurrency(row.credit, 'none') },
               { header: "Deposits (L Cr)", cell: row => formatCurrency(row.deposits, 'none') },
@@ -128,7 +128,7 @@ export default function SCBAggregate() {
             filename="Credit_Growth_Trend"
             data={growthTrend} 
             columns={[
-              { header: "Financial Year", cell: row => <span className="font-bold text-foreground">{row.fy}</span> },
+              { header: "Financial Year", accessorKey: "fy", cell: row => <span className="font-bold text-foreground">{row.fy}</span> },
               { header: "System Credit (L Cr)", cell: row => formatCurrency(row.credit, 'none') },
               { header: "System Deposits (L Cr)", cell: row => formatCurrency(row.deposit, 'none') },
               { header: "YoY/CAGR", cell: row => <span className="text-primary font-medium">{row.cagr}</span> }

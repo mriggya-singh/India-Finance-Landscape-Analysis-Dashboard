@@ -113,7 +113,7 @@ export default function CCIndia() {
             filename="CC_Monthly_Data"
             data={data.cc_monthly} 
             columns={[
-              { header: "Month", cell: row => <div className="font-medium">{row.m}</div> },
+              { header: "Month", accessorKey: "m", cell: row => <div className="font-medium">{row.m}</div> },
               { header: "Cards (Cr)", cell: row => formatCurrency(row.cards, 'cr_mn') },
               { header: "Total Spends (₹ Cr)", cell: row => formatCurrency(row.spends, 'cr') },
               { header: "Outstanding (₹ Cr)", cell: row => row.outstanding ? <span className="font-medium">{row.outstanding.toLocaleString('en-IN')}</span> : '-' },
@@ -137,7 +137,7 @@ export default function CCIndia() {
             filename="Bank_Scorecards"
             data={filteredBanks} 
             columns={[
-              { header: "Bank", cell: row => (
+              { header: "Bank", accessorKey: "name", cell: row => (
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full" style={{ backgroundColor: row.color }} />
                   <span className="font-medium text-foreground">{row.name}</span>
