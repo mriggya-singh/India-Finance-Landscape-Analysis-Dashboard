@@ -273,7 +273,7 @@ export function DataTable<T extends Record<string, any>>({
       </div>
       <Table>
         <TableHeader>
-          <TableRow>
+          <TableRow className="hover:bg-navy">
             {columns.map((col, i) => (
               <TableHead key={i} className={cn("font-semibold tracking-wider", col.className)}>
                 <div className="flex items-center gap-1">
