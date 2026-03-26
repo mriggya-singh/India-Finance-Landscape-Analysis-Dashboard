@@ -1,0 +1,27 @@
+{
+  "dc_annual": [
+    { "fy": "FY20", "cards_mn": 820, "spends_cr": 613000, "pos_cr": 62000, "ecom_cr": 78000, "atm_cr": 512000, "vol_mn": 2800, "pos_vol_mn": 530, "avg_spend_mo": 62.3, "yoy_growth": null, "ecom_share": 12.7 },
+    { "fy": "FY21", "cards_mn": 875, "spends_cr": 600000, "pos_cr": 55000, "ecom_cr": 92000, "atm_cr": 480000, "vol_mn": 2600, "pos_vol_mn": 480, "avg_spend_mo": 57.1, "yoy_growth": -2.1, "ecom_share": 15.3 },
+    { "fy": "FY22", "cards_mn": 930, "spends_cr": 680000, "pos_cr": 72000, "ecom_cr": 140000, "atm_cr": 510000, "vol_mn": 3100, "pos_vol_mn": 570, "avg_spend_mo": 60.9, "yoy_growth": 13.3, "ecom_share": 20.6 },
+    { "fy": "FY23", "cards_mn": 970, "spends_cr": 780000, "pos_cr": 90000, "ecom_cr": 200000, "atm_cr": 540000, "vol_mn": 3800, "pos_vol_mn": 690, "avg_spend_mo": 67.0, "yoy_growth": 14.7, "ecom_share": 25.6 },
+    { "fy": "FY24", "cards_mn": 1000, "spends_cr": 870000, "pos_cr": 105000, "ecom_cr": 248000, "atm_cr": 580000, "vol_mn": 4500, "pos_vol_mn": 790, "avg_spend_mo": 72.5, "yoy_growth": 11.5, "ecom_share": 28.5 },
+    { "fy": "FY25E", "cards_mn": 1020, "spends_cr": 940000, "pos_cr": 118000, "ecom_cr": 290000, "atm_cr": 610000, "vol_mn": 5200, "pos_vol_mn": 880, "avg_spend_mo": 76.8, "yoy_growth": 8.0, "ecom_share": 30.9 }
+  ],
+  "ppi_annual": [
+    { "fy": "FY20", "wallet_vol_mn": 5248, "wallet_val_cr": 20665, "ppi_cards_vol_mn": 253, "ppi_cards_val_cr": 3460, "total_val_cr": 24125, "yoy_growth": null },
+    { "fy": "FY21", "wallet_vol_mn": 4950, "wallet_val_cr": 20960, "ppi_cards_vol_mn": 264, "ppi_cards_val_cr": 3520, "total_val_cr": 24480, "yoy_growth": 1.5 },
+    { "fy": "FY22", "wallet_vol_mn": 6432, "wallet_val_cr": 24480, "ppi_cards_vol_mn": 310, "ppi_cards_val_cr": 4180, "total_val_cr": 28660, "yoy_growth": 17.1 },
+    { "fy": "FY23", "wallet_vol_mn": 8190, "wallet_val_cr": 29410, "ppi_cards_vol_mn": 355, "ppi_cards_val_cr": 5100, "total_val_cr": 34510, "yoy_growth": 20.4 },
+    { "fy": "FY24", "wallet_vol_mn": 9280, "wallet_val_cr": 33500, "ppi_cards_vol_mn": 390, "ppi_cards_val_cr": 5900, "total_val_cr": 39400, "yoy_growth": 14.2 },
+    { "fy": "FY25E", "wallet_vol_mn": 10200, "wallet_val_cr": 37000, "ppi_cards_vol_mn": 420, "ppi_cards_val_cr": 6400, "total_val_cr": 43400, "yoy_growth": 10.2 }
+  ],
+  "ppi_issuers": [
+    { "name": "PhonePe Wallet", "type": "Bank-led Wallet", "value_cr": 14000, "share": 38.0, "color": "#5C6BC0", "commentary": "Dominant wallet share; 550mn+ users" },
+    { "name": "Gift Card / Corp", "type": "PPI Cards", "value_cr": 5900, "share": 16.1, "color": "#8D6E63", "commentary": "Qwikcilver, Woohoo, EbixCash, Pine Labs" },
+    { "name": "Paytm Wallet", "type": "Non-bank PPI", "value_cr": 7000, "share": 19.0, "color": "#EF5350", "commentary": "Disrupted by RBI PPBL ban Jan 2024; recovering" },
+    { "name": "Amazon Pay", "type": "Non-bank PPI", "value_cr": 4500, "share": 12.0, "color": "#FF9800", "commentary": "Strong in e-com; tied to Amazon India ecosystem" },
+    { "name": "Airtel Payments", "type": "Payment Bank PPI", "value_cr": 2800, "share": 7.6, "color": "#26A69A", "commentary": "Growing rural + DTH recharge base" },
+    { "name": "NSDL Payments", "type": "Payment Bank PPI", "value_cr": 1200, "share": 3.3, "color": "#78909C", "commentary": "Primarily govt. disbursement & MSME" },
+    { "name": "Others", "type": "Various", "value_cr": 800, "share": 2.0, "color": "#B0BEC5", "commentary": "Smaller PPIs, closed-loop campus cards" }
+  ]
+}

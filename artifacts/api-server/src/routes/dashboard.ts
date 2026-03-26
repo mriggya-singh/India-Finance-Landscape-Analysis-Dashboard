@@ -30,17 +30,19 @@ function loadJson(filename: string, fallback: unknown = null): unknown {
 const router: IRouter = Router();
 
 router.get("/data", (_req, res) => {
-  const cc_monthly   = loadJson("cc_monthly.json",   []);
-  const upi_monthly  = loadJson("upi_monthly.json",  []);
-  const banks        = loadJson("banks.json",         []);
-  const sfb_banking  = loadJson("sfb_banking.json",   []);
-  const scb_aggregate= loadJson("scb_aggregate.json", []);
-  const scb_full     = loadJson("scb_full.json",      []);
-  const nbfc         = loadJson("nbfc.json",           []);
-  const macro        = loadJson("macro.json",         []);
-  const meta         = loadJson("meta.json",          {});
+  const cc_monthly      = loadJson("cc_monthly.json",      []);
+  const upi_monthly     = loadJson("upi_monthly.json",     []);
+  const banks           = loadJson("banks.json",           []);
+  const sfb_banking     = loadJson("sfb_banking.json",     []);
+  const scb_aggregate   = loadJson("scb_aggregate.json",   []);
+  const scb_full        = loadJson("scb_full.json",        []);
+  const nbfc            = loadJson("nbfc.json",            []);
+  const macro           = loadJson("macro.json",           []);
+  const dc_ppi          = loadJson("dc_ppi.json",          {});
+  const macro_tailwinds = loadJson("macro_tailwinds.json", {});
+  const meta            = loadJson("meta.json",            {});
 
-  res.json({ cc_monthly, upi_monthly, banks, sfb_banking, scb_aggregate, scb_full, nbfc, macro, meta });
+  res.json({ cc_monthly, upi_monthly, banks, sfb_banking, scb_aggregate, scb_full, nbfc, macro, dc_ppi, macro_tailwinds, meta });
 });
 
 router.get("/status", (_req, res) => {

@@ -1,0 +1,43 @@
+{
+  "quarterly": [
+    { "qtr": "Q1FY24", "gdp": 8.2, "cpi": 4.8, "repo": 6.5, "internet_mn": 860, "smartphones_mn": 710, "upi_active_mn": 310 },
+    { "qtr": "Q2FY24", "gdp": 8.1, "cpi": 4.9, "repo": 6.5, "internet_mn": 870, "smartphones_mn": 720, "upi_active_mn": 330 },
+    { "qtr": "Q3FY24", "gdp": 8.4, "cpi": 5.1, "repo": 6.5, "internet_mn": 880, "smartphones_mn": 730, "upi_active_mn": 355 },
+    { "qtr": "Q4FY24", "gdp": 7.8, "cpi": 4.9, "repo": 6.5, "internet_mn": 890, "smartphones_mn": 740, "upi_active_mn": 370 },
+    { "qtr": "Q1FY25", "gdp": 6.7, "cpi": 4.5, "repo": 6.5, "internet_mn": 905, "smartphones_mn": 755, "upi_active_mn": 395 },
+    { "qtr": "Q2FY25", "gdp": 5.4, "cpi": 5.5, "repo": 6.5, "internet_mn": 915, "smartphones_mn": 768, "upi_active_mn": 415 },
+    { "qtr": "Q3FY25", "gdp": 6.4, "cpi": 5.2, "repo": 6.5, "internet_mn": 925, "smartphones_mn": 780, "upi_active_mn": 430 },
+    { "qtr": "Q4FY25E", "gdp": 7.0, "cpi": 4.5, "repo": 6.25, "internet_mn": 935, "smartphones_mn": 792, "upi_active_mn": 448 },
+    { "qtr": "Q1FY26E", "gdp": 6.8, "cpi": 4.2, "repo": 6.0, "internet_mn": 948, "smartphones_mn": 805, "upi_active_mn": 465 },
+    { "qtr": "Q2FY26E", "gdp": 7.2, "cpi": 4.0, "repo": 5.75, "internet_mn": 960, "smartphones_mn": 818, "upi_active_mn": 480 },
+    { "qtr": "Q3FY26", "gdp": 6.6, "cpi": 4.0, "repo": 6.25, "internet_mn": 970, "smartphones_mn": 830, "upi_active_mn": 495 }
+  ],
+  "structural_tailwinds": [
+    { "driver": "Internet Penetration", "start": "~52% (700mn users)", "current": "~72% (960mn users)", "why": "+20pp in 5 yrs; rural internet fastest growing segment", "icon": "wifi" },
+    { "driver": "Smartphone Penetration", "start": "~52% (700mn devices)", "current": "~62% (830mn devices)", "why": "+10pp; drives UPI & CC app adoption", "icon": "smartphone" },
+    { "driver": "Formal Employment", "start": "~18% of workforce", "current": "~22% of workforce", "why": "GST + EPFO expansion broadening formal CC eligibility pool", "icon": "briefcase" },
+    { "driver": "Middle Class (HH>₹5L)", "start": "~130mn households", "current": "~200mn households", "why": "Key target for CC spend; discretionary spend multiplier", "icon": "trending-up" },
+    { "driver": "E-commerce GMV", "start": "~$70bn (FY21)", "current": "~$140bn (FY25E)", "why": "2× growth in 4 years; CC biggest payment instrument online", "icon": "shopping-cart" },
+    { "driver": "Contactless PoS Share", "start": "~12% of PoS txns", "current": "~55% of PoS txns", "why": "NFC adoption surged post-COVID; tap-and-pay normalised", "icon": "credit-card" },
+    { "driver": "CC Penetration", "start": "~7% of adults", "current": "~9% of adults", "why": "Low vs. 35%+ global avg; 15%+ in urban metros — massive runway", "icon": "bar-chart" },
+    { "driver": "Aadhaar e-KYC", "start": "430mn+ eKYC done", "current": "600mn+ cumulative", "why": "Reduces onboarding cost & time; critical for fintech CC growth", "icon": "shield" }
+  ],
+  "regulatory": [
+    { "date": "Jan 2022", "authority": "RBI", "event": "Tokenisation Mandate", "impact": "Card-on-file tokenisation mandatory; boosts recurring payment safety" },
+    { "date": "Apr 2022", "authority": "RBI", "event": "CC on UPI Launch", "impact": "RuPay CC linking to UPI enabled; MDR-free interchange pressure begins" },
+    { "date": "Jun 2022", "authority": "RBI", "event": "Digital Lending Guidelines", "impact": "Sourcing, FLDG, co-origination rules tightened; CC sourcing partners affected" },
+    { "date": "Oct 2022", "authority": "NPCI", "event": "UPI Lite Launch", "impact": "Offline UPI for small-value txns (<₹500); expands rural accessibility" },
+    { "date": "Jan 2023", "authority": "RBI", "event": "Co-branding Card Guidelines", "impact": "Enhanced oversight of co-brand CC partnerships; data sharing norms" },
+    { "date": "Mar 2023", "authority": "RBI", "event": "Citi India CC Acquired by Axis", "impact": "2.5mn premium Citi cards migrated to Axis; largest CC book transfer in India" },
+    { "date": "Jan 2024", "authority": "RBI", "event": "Paytm Payments Bank Restrictions", "impact": "RBI imposed business restrictions on PPBL; disrupted PPI wallet market" },
+    { "date": "Apr 2024", "authority": "RBI", "event": "UPI Transaction Limit ₹5L", "impact": "Limit raised to ₹5 lakh for verified medical & education; merchant UPI boost" },
+    { "date": "Aug 2024", "authority": "RBI", "event": "Card-Not-Present AFA Relaxation", "impact": "Risk-based AFA for low-value e-com; reduces checkout friction" },
+    { "date": "Oct 2024", "authority": "NPCI", "event": "UPI One World for Tourists", "impact": "UPI for inbound tourists (non-bank PPI wallet); expands UPI globally" },
+    { "date": "Dec 2024", "authority": "RBI", "event": "RBI DPI reaches 445", "impact": "Digital Payments Index 445 vs 164 (Mar-19); 3× growth in 5 years" },
+    { "date": "Feb 2025", "authority": "RBI", "event": "Repo Rate Cut 25bps → 6.25%", "impact": "First cut in 5 years; boosts credit growth, consumer spend revival" },
+    { "date": "Oct 2025", "authority": "NPCI", "event": "UPI Credit Line on RuPay", "impact": "Credit line on UPI extended to all scheduled banks; near-CC functionality" },
+    { "date": "Jan 2026", "authority": "RBI", "event": "Repo Rate Cut 25bps → 6.00%", "impact": "Further monetary easing; consumer credit conditions improving" },
+    { "date": "Apr 2025", "authority": "RBI", "event": "MDR Rationalisation Review", "impact": "RBI study on MDR restore for UPI; outcome awaited — critical for CC issuers" },
+    { "date": "Mar 2026", "authority": "RBI", "event": "NUE Framework (Expected)", "impact": "New Umbrella Entity for retail payments; potential NPCI competition" }
+  ]
+}

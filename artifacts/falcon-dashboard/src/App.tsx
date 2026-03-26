@@ -14,6 +14,8 @@ import SCBAggregate from "@/pages/scb-aggregate";
 import SCBFull from "@/pages/scb-full";
 import NBFCWatch from "@/pages/nbfc-watch";
 import MacroRegulatory from "@/pages/macro-regulatory";
+import DCAndPPI from "@/pages/dc-ppi";
+import MacroTailwinds from "@/pages/macro-tailwinds";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -38,6 +40,8 @@ function Router() {
         <Route path="/scb-full" component={SCBFull} />
         <Route path="/nbfc" component={NBFCWatch} />
         <Route path="/macro" component={MacroRegulatory} />
+        <Route path="/dc-ppi" component={DCAndPPI} />
+        <Route path="/macro-tailwinds" component={MacroTailwinds} />
         <Route component={NotFound} />
       </Switch>
     </Layout>
