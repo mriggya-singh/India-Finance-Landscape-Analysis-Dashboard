@@ -79,7 +79,8 @@ export default function Banks() {
         <CardContent>
           <DataTable 
             filename={`Bank_Scorecards_${tierFilter}`}
-            data={filteredBanks} 
+            data={filteredBanks}
+            headerActions={<FilterPills options={tiers} value={tierFilter} onChange={setTierFilter} />}
             columns={[
               { header: "Bank", accessorKey: "name", cell: row => (
                 <div className="flex items-center gap-2">

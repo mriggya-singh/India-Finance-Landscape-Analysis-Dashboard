@@ -144,9 +144,9 @@ export interface ColumnDef<T> {
 }
 
 export function DataTable<T extends Record<string, any>>({ 
-  columns, data, filename = "export", className 
+  columns, data, filename = "export", className, headerActions 
 }: { 
-  columns: ColumnDef<T>[], data: T[], filename?: string, className?: string 
+  columns: ColumnDef<T>[], data: T[], filename?: string, className?: string, headerActions?: React.ReactNode
 }) {
   const [query, setQuery] = React.useState("");
 
@@ -164,8 +164,8 @@ export function DataTable<T extends Record<string, any>>({
 
   return (
     <div className={cn("w-full space-y-3", className)}>
-      <div className="flex items-center justify-between gap-3">
-        <div className="relative flex-1 max-w-xs">
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="relative flex-shrink-0 w-52">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground pointer-events-none" />
           <input
             type="text"
@@ -175,7 +175,8 @@ export function DataTable<T extends Record<string, any>>({
             className="w-full h-9 pl-8 pr-3 text-sm rounded-full border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
           />
         </div>
-        <Button variant="outline" size="sm" onClick={() => exportToCSV(data, filename)} className="text-xs shrink-0">
+        {headerActions && <div className="flex-1 min-w-0">{headerActions}</div>}
+        <Button variant="outline" size="sm" onClick={() => exportToCSV(data, filename)} className="text-xs shrink-0 ml-auto">
           <Download className="w-3.5 h-3.5 mr-2" />
           CSV
         </Button>

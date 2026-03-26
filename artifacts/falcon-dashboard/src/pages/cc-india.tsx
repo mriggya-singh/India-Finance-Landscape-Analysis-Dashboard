@@ -128,14 +128,14 @@ export default function CCIndia() {
       </Card>
 
       <Card>
-        <CardHeader className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <CardHeader>
           <CardTitle>Bank Scorecards</CardTitle>
-          <FilterPills options={tiers} value={tierFilter} onChange={setTierFilter} />
         </CardHeader>
         <CardContent>
           <DataTable 
             filename="Bank_Scorecards"
-            data={filteredBanks} 
+            data={filteredBanks}
+            headerActions={<FilterPills options={tiers} value={tierFilter} onChange={setTierFilter} />}
             columns={[
               { header: "Bank", accessorKey: "name", cell: row => (
                 <div className="flex items-center gap-2">

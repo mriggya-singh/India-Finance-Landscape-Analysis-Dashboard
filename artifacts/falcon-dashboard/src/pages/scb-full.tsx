@@ -107,14 +107,14 @@ export default function SCBFull() {
 
       {/* Full Table */}
       <Card>
-        <CardHeader className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <CardHeader>
           <CardTitle>All Scheduled Commercial Banks ({filtered.length})</CardTitle>
-          <FilterPills options={sectors} value={sectorFilter} onChange={setSectorFilter} />
         </CardHeader>
         <CardContent>
           <DataTable
             filename={`SCB_Full_${sectorFilter}`}
             data={filtered}
+            headerActions={<FilterPills options={sectors} value={sectorFilter} onChange={setSectorFilter} />}
             columns={[
               { header: "Bank", accessorKey: "name", cell: row => (
                 <div className="flex items-center gap-2">
